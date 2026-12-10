@@ -11,7 +11,7 @@ book:
   # conteúdo ficar centralizado e os gráficos poderem ocupar as duas margens.
   navbar:
     left:
-      - text: "Tamanho do terreno"
+      - text: "Escala"
         menu:
           - analises/01-universo-empresas.qmd
           - analises/02-empresas-pagando.qmd
@@ -31,7 +31,7 @@ book:
           - analises/12-fraudes.qmd
   chapters:
     - index.qmd
-    - part: "Tamanho do terreno"
+    - part: "Escala"
       chapters:
         - analises/01-universo-empresas.qmd
         - analises/02-empresas-pagando.qmd

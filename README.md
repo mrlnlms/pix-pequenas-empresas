@@ -10,7 +10,7 @@ o crédito que elas usam hoje e como evoluem as fraudes.
 
 | Bloco | Capítulos |
 |---|---|
-| Tamanho do terreno | 1. Universo de MEIs e pequenas empresas · 2. Empresas pagando via Pix · 3. Valor típico de um Pix · 4. Onde as empresas pagam mais do que recebem |
+| Escala | 1. Universo de MEIs e pequenas empresas · 2. Empresas pagando via Pix · 3. Valor típico de um Pix · 4. Onde as empresas pagam mais do que recebem |
 | Momento | 5. Ritmo de adoção do Pix entre empresas · 6. Sazonalidade · 7. Destino e finalidade · 8. Pix entre contas do mesmo titular |
 | Competição | 9. Preço do crédito · 10. Onde há movimento e pouco crédito · 11. Pix contra boleto e TED · 12. Fraudes e contestações |
 

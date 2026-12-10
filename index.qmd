@@ -16,7 +16,7 @@ em que o Pix parcelado entraria e vê até onde os dados públicos conseguem res
 também de contexto para pesquisas com usuários sobre o tema.
 As perguntas estão em três blocos, um capítulo por pergunta, e um quarto uso atravessa todos.
 
-**Escala (tamanho do terreno).** Quantas pequenas empresas existem e quantas já pagam via Pix
+**Escala.** Quantas pequenas empresas existem e quantas já pagam via Pix
 todo mês, para saber se um comportamento observado em entrevistas descreve um nicho ou boa parte do mercado.
 
 1. Quantos MEIs e pequenas empresas ativas existem, onde e em que setores? → [capítulo 1](analises/01-universo-empresas.qmd)

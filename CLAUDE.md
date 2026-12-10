@@ -4,7 +4,7 @@
 
 Estudo com dados públicos sobre o mercado de um Pix parcelado para empresas (crédito em que a
 empresa pagadora parcela e quem recebe vê um Pix comum), com o MEI e as pequenas empresas no papel
-de pagador. Traz o contexto que pesquisa com usuários não alcança — tamanho do terreno, momento e
+de pagador. Traz o contexto que pesquisa com usuários não alcança — escala, momento e
 competição.
 
 Regra de interpretação: os dados abertos quase nunca isolam o MEI como pagador. Falar sempre em
@@ -12,7 +12,7 @@ Regra de interpretação: os dados abertos quase nunca isolam o MEI como pagador
 
 ## Perguntas (cada uma vira um capítulo)
 
-Tamanho do terreno
+Escala
 1. Quantos MEIs e pequenas empresas ativas existem, onde e em que setores? (Receita/CNPJ)
 2. Quantas empresas pagam via Pix por mês, quanto e com que frequência, por UF e município? (BC por município, lado PJ + Receita)
 3. Qual o valor típico de um Pix por porte e setor? (BC CnaePorteRecebedor)
