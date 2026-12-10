@@ -59,8 +59,6 @@ aviso_ipca = (f"O IPCA de {fmt_mes(ultimo)} ainda não tinha sido divulgado; ess
               if ultimo > ultimo_ipca else "")
 ```
 
-**Pergunta.** O Pix entre empresas ainda cresce ou estabilizou?
-
 **Resultado.** Ainda cresce, mas desacelerando: nos 12 meses até `{python} fmt_mes(ultimo)`,
 o número de Pix entre empresas diferentes foi `{python} fmt_pct(g_out.loc[ultimo, "quantidade"])`
 maior que nos 12 meses anteriores — um ano antes, essa alta era de
@@ -144,7 +142,9 @@ tabela(pd.DataFrame({
 
 :::
 
-## Leitura
+::: {.panel-tabset}
+
+## Interpretação
 
 - Em `{python} fmt_mes(ultimo)` foram `{python} fmt_num(q_ult / 1e6, 0)` milhões de Pix entre
   empresas diferentes, `{python} fmt_pct(yoy.loc[ultimo, "quantidade"])` a mais que no mesmo mês
@@ -164,7 +164,6 @@ tabela(pd.DataFrame({
   intermediária: o Pix já é meio de pagamento corrente entre empresas, mas a base ainda se
   expande a taxas de dois dígitos.
 
-::: {.callout-note collapse="true"}
 ## Comparação com a FGV
 
 A série [Geografia do Pix](https://eaesp.fgv.br/node/13938) do FGV Cemif mede o crescimento do Pix pelo lado da
@@ -186,9 +185,7 @@ comparar é o ritmo do lado pagador, entre nov/2024 e out/2025 (os meses do
   empresas ainda se expande mais rápido que o de pessoas, que já está perto do teto de adesão.
 - Os valores em reais desta tabela são nominais, como os da FGV; no resto do capítulo, os valores
   são deflacionados.
-:::
 
-::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - B2B = natureza `B2B` (empresa paga empresa). A natureza é inferida como "quem paga → quem
@@ -202,12 +199,11 @@ comparar é o ritmo do lado pagador, entre nov/2024 e out/2025 (os meses do
 - Valores a preços de `{python} mes_base_ipca()` (IPCA, SGS 433). `{python} aviso_ipca`
 - Comparações mês a mês sempre contra o mesmo mês do ano anterior, para não confundir
   crescimento com sazonalidade.
-:::
 
-::: {.callout-important}
-## Limites
+## Limites de análise
 
 - **Porte só de quem recebe**: o MEI como pagador não aparece separado em nenhuma tabela.
 - **Só Pix liquidado no SPI**; Pix entre clientes do mesmo banco fora do SPI não entra.
 - Valor movimentado não é faturamento nem caixa.
+
 :::

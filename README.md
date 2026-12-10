@@ -29,8 +29,9 @@ Os números dos achados vêm de `analises/_achados.py`, o mesmo código que os c
 | Momento | 5. Ritmo de adoção do Pix entre empresas · 6. Sazonalidade · 7. Destino e finalidade · 8. Pix entre contas do mesmo titular |
 | Competição | 9. Preço do crédito · 10. Onde há movimento e pouco crédito · 11. Pix contra boleto e TED · 12. Fraudes e contestações |
 
-Cada capítulo segue o padrão: pergunta, resultado em uma frase, gráfico, leitura, como foi
-calculado e limites.
+Cada capítulo segue o padrão: o título é a pergunta; abaixo, o resultado em uma frase, um bloco
+de abas com os gráficos e os dados, e um segundo bloco de abas com a interpretação, como foi
+calculado (e a comparação com a FGV, quando houver) e os limites de análise.
 
 ## Fontes
 

@@ -60,9 +60,6 @@ p2b_para_mei = mei_pj.loc[mei_pj["naturezarel"] == "P2B", "vllanliq"].sum()
 rec_mei_total = mei_pj["vllanliq"].sum()
 ```
 
-**Pergunta.** Quanto dinheiro circula entre contas do mesmo titular — sinal de mistura entre
-pessoa e empresa?
-
 **Resultado.** De `{python} periodo12`, `{python} fmt_pct(A["sh_b2b_s"], 0)` do valor do Pix
 entre empresas (R$ `{python} fmt_num(vl_b2b_s / 1e12, 1)` trilhões) foi a empresa transferindo
 para outra conta sua. Mas o dado **não mostra a mistura entre pessoa e empresa**: a marca de
@@ -107,7 +104,9 @@ tabela(tab)
 
 :::
 
-## Leitura
+::: {.panel-tabset}
+
+## Interpretação
 
 - **Quanto maior a empresa recebedora, mais o B2B é movimentação interna**:
   `{python} fmt_pct(s_b2b_porte.loc["Demais", "valor"], 0)` do valor recebido pelas empresas
@@ -129,7 +128,6 @@ tabela(tab)
 - A mistura entre conta pessoal e conta do MEI é pergunta para pesquisa com usuários
   (questionário e entrevistas) e para dados internos dos bancos, que sabem quem é dono de qual MEI.
 
-::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 Fonte: `CnaePorteRecebedor` (visão do recebedor). O BC não publica dicionário; o significado
@@ -147,14 +145,13 @@ dos campos foi **verificado nos dados**:
 - **`vldinespec`** e **`vlcompra`**: no Pix Saque, `vldinespec` é igual ao valor total (dinheiro
   em espécie entregue); no Pix Troco, o valor se divide entre `vlcompra` (a compra) e
   `vldinespec` (o troco). Não são usados nesta análise.
-:::
 
-::: {.callout-important}
-## Limites
+## Limites de análise
 
 - **Não isola a mistura pessoa-empresa**, que é justamente o que a pergunta queria (ver acima).
 - Não se sabe se "mesmo titular" considera o CNPJ completo (mesmo estabelecimento) ou só a raiz
   (matriz e filiais). Para o MEI, que tem um só estabelecimento, isso não muda nada.
 - Valor movimentado não é renda nem caixa; transferência entre contas próprias é justamente o
   mesmo dinheiro contado de novo.
+
 :::

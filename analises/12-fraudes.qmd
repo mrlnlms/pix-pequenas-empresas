@@ -44,8 +44,6 @@ aceita_sobre_contest12 = u12["Qtdecontestacoesaceitas"].sum() / u12["QtdePixcont
 periodo12 = A["periodo12"]
 ```
 
-**Pergunta.** Como evoluem contestações e fraudes no Pix?
-
 **Resultado.** De `{python} periodo12`, houve `{python} fmt_num(taxa12, 1)` contestações por
 fraude aceitas a cada 100 mil Pix (contra `{python} fmt_num(taxa12_ant, 1)` nos 12 meses
 anteriores), e só `{python} fmt_pct(dev12, 0)` do valor dessas fraudes voltou ao pagador.
@@ -110,7 +108,9 @@ tabela(tab)
 
 :::
 
-## Leitura
+::: {.panel-tabset}
+
+## Interpretação
 
 - Nos últimos 12 meses, o valor de contestações aceitas somou R$
   `{python} fmt_num(aceito12 / 1e9, 1)` bilhões, `{python} fmt_pct(aceito12 / pix12, 3)` do valor
@@ -123,7 +123,6 @@ tabela(tab)
   quando o Pix pago com crédito cai num golpe e a devolução via MED não recupera o valor —
   o caso da maioria das contestações aceitas.
 
-::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 O BC não publica dicionário destes campos. As definições abaixo foram **verificadas nos dados**:
@@ -140,10 +139,8 @@ O BC não publica dicionário destes campos. As definições abaixo foram **veri
 
 A série começa em `{python} fmt_mes(f.index.min())`; o BC publica 30 dias após o fim do mês,
 por isso termina em `{python} fmt_mes(ultimo)`.
-:::
 
-::: {.callout-important}
-## Limites
+## Limites de análise
 
 - **Sem recorte PF/PJ**: não dá para saber quanto das fraudes envolve empresas, como pagadoras
   ou recebedoras.
@@ -151,4 +148,5 @@ por isso termina em `{python} fmt_mes(ultimo)`.
   ou contestado por outro canal, não entra.
 - Contestação aceita indica suspeita de fraude aceita no processo do MED, não fraude
   comprovada.
+
 :::

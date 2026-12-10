@@ -75,8 +75,6 @@ part_q = tot["qt_pagadorpj"] / (tot["qt_pagadorpf"] + tot["qt_pagadorpj"])
 part_v = tot["vl_pagadorpj"] / (tot["vl_pagadorpf"] + tot["vl_pagadorpj"])
 ```
 
-**Pergunta.** Quantas empresas pagam via Pix por mês, quanto e com que frequência?
-
 **Resultado.** Em `{python} fmt_mes(ultimo)`, `{python} fmt_num(pag_ult / 1e6, 1)` milhões de empresas
 pagaram pelo menos um Pix (`{python} fmt_pct(pag_ult / pag_ano_ant - 1, 0)` a mais que um ano antes).
 De `{python} periodo12`, cada empresa pagadora fez em média `{python} fmt_num(freq_12, 0)` Pix por mês.
@@ -163,7 +161,9 @@ tabela(t, index=False)
 
 :::
 
-## Leitura
+::: {.panel-tabset}
+
+## Interpretação
 
 - **Cerca de metade das empresas ativas paga via Pix num mês típico**, e a base de pagadoras
   ainda cresce. A
@@ -180,7 +180,6 @@ tabela(t, index=False)
   empresas pagadoras), a média cai para R$ `{python} fmt_num(vl_emp_peq / 1e3, 0)` mil. Ainda é
   média, não mediana, e grandes empresas também têm sede em municípios pequenos.
 
-::: {.callout-note collapse="true"}
 ## Comparação com a FGV
 
 A série [Geografia do Pix](https://eaesp.fgv.br/node/13938) do FGV Cemif usa a mesma tabela do BC (Pix por
@@ -218,9 +217,7 @@ município), mas do **lado da pessoa física pagadora**. No
   (Censo 2022); aqui o denominador é o cadastro de empresas ativas da Receita, que tem os
   problemas descritos nos limites. A adesão de pessoas físicas pela população adulta não foi refeita aqui
   porque o estudo não usa a população adulta por município.
-:::
 
-::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Empresas pagadoras: `QT_PES_PagadorPJ` de `TransacoesPixPorMunicipio` (quantidade de pessoas
@@ -234,10 +231,8 @@ município), mas do **lado da pessoa física pagadora**. No
   pagadoras dos municípios com menos de `{python} fmt_num(POP_PEQ / 1e3, 0)` mil habitantes
   (IBGE, estimativa mais recente), nos últimos 12 meses, nominal.
 - Valores ao longo do tempo a preços de `{python} mes_base_ipca()` (IPCA).
-:::
 
-::: {.callout-important}
-## Limites
+## Limites de análise
 
 - **A razão pagadoras ÷ ativas é aproximada**: o BC não diz se conta o CNPJ completo (cada
   filial) ou o CNPJ básico; a Receita aqui conta só matrizes (contando as filiais, o total de
@@ -249,4 +244,5 @@ município), mas do **lado da pessoa física pagadora**. No
 - Uma empresa que paga em mais de um mês conta em cada mês; a soma de municípios assume que cada
   empresa aparece só no município do seu cadastro.
 - Valor movimentado não é renda nem caixa.
+
 :::

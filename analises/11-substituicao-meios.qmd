@@ -29,8 +29,6 @@ sh_spi = (comp["spi"] / comp["mpv"]).iloc[-12:].mean()
 FONTE = "Fonte: BC, Estatísticas de Meios de Pagamento."
 ```
 
-**Pergunta.** O Pix entre empresas cresce à custa do boleto e da TED?
-
 **Resultado.** Do boleto, não: nos 12 meses até `{python} fmt_mes(ult)`, foram pagos
 `{python} fmt_pct(A["var_boleto_q19"], 0)` mais boletos que em 2019, e o valor real pago por boleto
 subiu `{python} fmt_pct(A["var_boleto_v19"], 0)`. Da TED, só nas transferências pequenas: a
@@ -103,7 +101,9 @@ tabela(pd.DataFrame(linhas).T)
 
 :::
 
-## Leitura
+::: {.panel-tabset}
+
+## Interpretação
 
 - **A TED perdeu as transferências pequenas, não o valor.** A quantidade caiu, mas o valor real
   cresceu, e o valor médio real por TED (média, puxada pelas transferências grandes) foi de R\$ `{python} fmt_num(A["tk_ted19"] / 1e3, 0)` mil
@@ -124,7 +124,6 @@ tabela(pd.DataFrame(linhas).T)
 - **Cheque e DOC** praticamente sumiram: o cheque caiu `{python} fmt_pct(-var_cheque_q19, 0)` em
   quantidade desde 2019, e o DOC foi descontinuado.
 
-::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Fonte: BC, Estatísticas de Meios de Pagamento (`MPV_DadosAbertos`, série mensal). Na fonte,
@@ -135,10 +134,8 @@ tabela(pd.DataFrame(linhas).T)
 - O Pix desta série inclui o Pix liquidado dentro do próprio banco; por isso é maior que o das
   outras tabelas do estudo (o Pix do SPI foi, em média, `{python} fmt_pct(sh_spi, 0)` do total
   desta série nos últimos 12 meses).
-:::
 
-::: {.callout-important}
-## Limites
+## Limites de análise
 
 - **Sem recorte PF/PJ**: nem a série mensal nem a trimestral do BC separam pessoas e empresas.
   Não dá para dizer quanto do boleto é pago por empresas, nem se o Pix entre empresas
@@ -148,4 +145,5 @@ tabela(pd.DataFrame(linhas).T)
 - **Boleto não é crédito**: o prazo do boleto é negociado entre vendedor e comprador e não aparece
   nestes dados.
 - Valor movimentado não é renda nem caixa.
+
 :::

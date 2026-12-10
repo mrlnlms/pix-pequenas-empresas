@@ -43,8 +43,6 @@ reg = t12[(t12["pag_regiao"] != "Nao informado") & (t12["rec_regiao"] != "Nao in
 mesma_reg = reg.loc[reg["pag_regiao"].astype(str) == reg["rec_regiao"].astype(str), "valor"].sum() / reg["valor"].sum()
 ```
 
-**Pergunta.** Quanto do Pix das empresas vai para outras empresas, e com que finalidade?
-
 **Resultado.** De `{python} periodo12`, `{python} fmt_pct(dest12_sh.loc["Outras empresas", "vllanliq"], 0)`
 do valor pago via Pix por empresas foi para outras empresas — e
 `{python} fmt_pct(dest12_sh.loc["Mesmo titular", "vllanliq"], 0)` foi a própria empresa movendo
@@ -130,7 +128,9 @@ tabela(p)
 
 :::
 
-## Leitura
+::: {.panel-tabset}
+
+## Interpretação
 
 - **Só parte do valor que sai é pagamento a outra empresa**: fora as transferências entre
   contas próprias, empresas pagam via Pix a outras empresas
@@ -155,7 +155,6 @@ tabela(p)
 - **Geografia**: `{python} fmt_pct(mesma_reg, 0)` do valor B2B com região informada dos dois lados
   fica dentro da mesma região (B2B total, incluindo mesmo titular: só esta tabela tem região).
 
-::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Empresas pagadoras = naturezas B2B, B2P e B2G. "Mesmo titular" = B2B com `mesmatit = S`
@@ -164,10 +163,8 @@ tabela(p)
 - Fonte: `CnaePorteRecebedor`, cujos totais por natureza batem com `EstatisticasTransacoesPix`.
   A geografia usa `EstatisticasTransacoesPix`, a única com região de pagador e recebedor.
 - Finalidade e forma de iniciação só são informadas a partir de jul/2021.
-:::
 
-::: {.callout-important}
-## Limites
+## Limites de análise
 
 - **Porte só de quem recebe.** Em valor, o lado pagador é dominado por grandes empresas, e não
   há como separar o MEI pagador.
@@ -175,4 +172,5 @@ tabela(p)
   pagamento a sócio.
 - Descrição dos códigos de forma de iniciação é inferida; o BC não publica dicionário.
 - Valor movimentado não é renda nem caixa.
+
 :::

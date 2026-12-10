@@ -83,8 +83,6 @@ inad = u.groupby("porte", observed=True)[["carteira_inadimplencia", "carteira_at
 inad = (inad["carteira_inadimplencia"] / inad["carteira_ativa"]).loc[PORTES]
 ```
 
-**Pergunta.** Quanto custam capital de giro, cheque especial e cartão para empresas, por banco?
-
 **Resultado.** Na semana de `{python} periodo_janela`, a taxa mediana entre os bancos foi de
 `{python} fmt_num(mediana_giro, 2)`% ao mês no capital de giro de até 1 ano
 (`{python} fmt_pct(ao_ano(mediana_giro), 0)` ao ano) e de `{python} fmt_num(mediana_cheque, 2)`% ao
@@ -171,7 +169,9 @@ t.loc["Inadimplência (atraso > 90 dias)"] = inad.map(fmt_pct)
 tabela(t)
 ```
 
-## Leitura
+::: {.panel-tabset}
+
+## Interpretação
 
 - **Cheque especial PJ custa cerca de `{python} fmt_num(mediana_cheque / mediana_giro, 0)` vezes o
   capital de giro**: mediana de `{python} fmt_num(mediana_cheque, 2)`% contra
@@ -200,7 +200,6 @@ tabela(t)
   `{python} fmt_pct(inad["Grande"])` nas grandes. Isso ajuda a entender por que a mediana entre
   bancos, que mistura todos os portes, provavelmente subestima o preço para o pequeno.
 
-::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Taxas: BC, serviço `taxaJuros` (Taxas de juros de operações de crédito, por instituição). As
@@ -216,10 +215,8 @@ tabela(t)
   definido pelo BC no leiaute do SCR (Micro, Pequeno, Médio, Grande). UF = sede da empresa.
 - Inadimplência: carteira com alguma parcela vencida há mais de 90 dias ÷ carteira ativa
   (definição do BC).
-:::
 
-::: {.callout-important}
-## Limites
+## Limites de análise
 
 - **Taxa sem recorte de porte**: grandes empresas tomam capital de giro mais barato e puxam as
   medianas para baixo; o preço para o MEI provavelmente é maior.
@@ -233,4 +230,5 @@ tabela(t)
   cheque especial PJ, foi de `{python} fmt_num(osc["Cheque especial (PJ)"].iloc[0], 2)`% na janela
   iniciada em `{python} f"{osc.index[0]:%d/%m}"` para `{python} fmt_num(osc["Cheque especial (PJ)"].iloc[-1], 2)`%
   na de `{python} f"{osc.index[-1]:%d/%m}"`. Leia os níveis, não a casa decimal.
+
 :::

@@ -48,8 +48,6 @@ top_mei = sec_sh["MEI"].sort_values(ascending=False)
 setores = sec_sh.loc[top_mei.index[:10]]
 ```
 
-**Pergunta.** Quantos MEIs e pequenas empresas ativas existem, onde e em que setores?
-
 **Resultado.** São `{python} fmt_num(total / 1e6, 1)` milhões de empresas ativas no Brasil, das quais
 `{python} fmt_num(n_mei / 1e6, 1)` milhões (`{python} fmt_pct(n_mei / total, 0)`) são MEI e
 `{python} fmt_pct(peq / total, 0)` são MEI, micro ou pequenas. Há
@@ -147,7 +145,9 @@ tabela(t)
 
 :::
 
-## Leitura
+::: {.panel-tabset}
+
+## Interpretação
 
 - **O MEI é a maior parte do universo**: `{python} fmt_pct(n_mei / total, 0)` das empresas ativas. Por
   estado, vai de `{python} fmt_num(uf["mei_mil"].iloc[0], 0)` MEIs por mil habitantes
@@ -160,7 +160,6 @@ tabela(t)
 - Este é o universo por trás de qualquer percentual de uma pesquisa com MEIs: a amostra pode
   ser comparada com estas distribuições por estado e setor.
 
-::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Fonte: dados abertos do CNPJ (Receita Federal), arquivo mais recente. **Empresa ativa** =
@@ -176,13 +175,12 @@ tabela(t)
   (`{python} fmt_num(sem_mun, 0)` empresas ficaram sem município, inclusive as do exterior).
 - Setor: seção CNAE da atividade principal da matriz.
 - População: IBGE, estimativa 2026.
-:::
 
-::: {.callout-important}
-## Limites
+## Limites de análise
 
 - **"Ativa" no cadastro não quer dizer operando**: muitas empresas ativas não têm movimento.
   O capítulo 2 compara com as que pagam via Pix.
 - **Não diz de que banco cada empresa é cliente.**
 - O porte da Receita é declaratório (enquadramento) e não se atualiza com o faturamento real.
+
 :::

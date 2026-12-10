@@ -18,8 +18,6 @@ d, nac, nac_mp, baixo, alto = A["d"], A["nac"], A["nac_mp"], A["baixo"], A["alto
 d_mp = d.sort_values("razao_mp")
 ```
 
-**Pergunta.** Onde as empresas movimentam muito via Pix e tomam pouco crédito?
-
 **Resultado.** No país, o saldo de crédito das empresas equivale a
 `{python} fmt_pct(nac, 1)` do que elas pagaram via Pix em 12 meses. Os estados com menos crédito
 para o que movimentam são `{python} ", ".join(titulo(e) for e in baixo["estado"])` (de
@@ -79,7 +77,9 @@ tabela(t, index=False)
 
 :::
 
-## Leitura
+::: {.panel-tabset}
+
+## Interpretação
 
 - **Para o recorte das micro e pequenas, a ordem muda**: os menores valores ficam em
   `{python} ", ".join(titulo(e) for e in d_mp["estado"].head(3))`
@@ -87,9 +87,8 @@ tabela(t, index=False)
   porte, então nesses estados o denominador inclui as grandes empresas sediadas lá.
 - Estados em que a razão é baixa têm muito dinheiro saindo via Pix e pouco saldo de crédito. Uma
   hipótese é que haja lugar para mais crédito ali; os dados não mostram se existe demanda, só que
-  o crédito tomado é pequeno em relação ao que as empresas movimentam (ver limites).
+  o crédito tomado é pequeno em relação ao que as empresas movimentam (ver a aba Limites de análise).
 
-::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Pix: `TransacoesPixPorMunicipio`, `VL_PagadorPJ` somado por estado de
@@ -99,10 +98,8 @@ tabela(t, index=False)
   Micro e pequenas = porte "Micro" + "Pequeno" do SCR.
 - Razão = estoque de crédito ÷ fluxo de Pix pago. Não é taxa de uso de crédito; serve para
   comparar estados entre si.
-:::
 
-::: {.callout-important}
-## Limites
+## Limites de análise
 
 - **Cruzamento só por estado.** O SCR não abre por município.
 - **Fluxo contra estoque.** Uma empresa pode pagar o mesmo valor várias vezes no ano via Pix;
@@ -114,4 +111,5 @@ tabela(t, index=False)
 - O Pix das empresas inclui transferências entre contas próprias (a tabela por município não
   separa).
 - Valor movimentado não é renda nem caixa.
+
 :::

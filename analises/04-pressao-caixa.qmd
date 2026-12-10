@@ -43,8 +43,6 @@ por_faixa = g.groupby(faixas, observed=True)[["vl_pagadorpj", "vl_recebedorpj"]]
 por_faixa = por_faixa["vl_pagadorpj"] / por_faixa["vl_recebedorpj"]
 ```
 
-**Pergunta.** Onde as empresas pagam mais do que recebem via Pix?
-
 **Resultado.** No Brasil como um todo, as empresas pagam e recebem praticamente o mesmo via Pix
 (razão `{python} fmt_num(razao_nac, 2)` de `{python} periodo12`), mas em
 `{python} fmt_pct(sh_mun_paga_mais, 0)` dos municípios as empresas locais pagaram mais do que
@@ -121,7 +119,9 @@ tabela(pd.DataFrame({
 
 :::
 
-## Leitura
+::: {.panel-tabset}
+
+## Interpretação
 
 - **Por tamanho de município**, a razão é: `{python} "; ".join(f"{k} {fmt_num(v, 2)}" for k, v in por_faixa.items())`. A mediana
   dos municípios é `{python} fmt_num(mediana, 2)`.
@@ -136,9 +136,8 @@ tabela(pd.DataFrame({
   Receita) pode ajudar a explicar.
 - Para o Pix Parcelado PJ, os municípios em vermelho são candidatos a lugares onde o Pix de
   saída das empresas é relativamente grande — um Pix parcelado atua justamente na saída. Mas a razão
-  não diz que essas empresas estão apertadas: ver limites.
+  não diz que essas empresas estão apertadas: ver a aba Limites de análise.
 
-::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Fonte: `TransacoesPixPorMunicipio`, colunas `VL_PagadorPJ` e `VL_RecebedorPJ` somadas nos
@@ -151,10 +150,8 @@ tabela(pd.DataFrame({
 - População: IBGE, estimativa 2026. Empresas: ativas no cadastro da Receita (capítulo 1).
 - Proporção ponderada = soma da população (ou das empresas) dos municípios em que as empresas
   pagam mais do que recebem ÷ total. Capitais e interior: razão de somas de cada grupo.
-:::
 
-::: {.callout-important}
-## Limites
+## Limites de análise
 
 - **Pix é só parte do caixa**: uma empresa que recebe por cartão ou boleto e paga por Pix
   aparece "pagando mais" sem estar apertada. A razão mede o lado Pix, não o saldo de caixa.
@@ -164,4 +161,5 @@ tabela(pd.DataFrame({
 - **Empresa é um bloco só**: sem recorte de porte por município. Municípios pequenos têm poucas
   empresas e a razão oscila mais.
 - Valor movimentado não é renda nem caixa.
+
 :::
