@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Pix e pequenas empresas</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./analises/01-universo-empresas.html" rel="next">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Pix e pequenas empresas</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-tamanho-do-terreno" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Tamanho do terreno</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-tamanho-do-terreno">    
+        <li>
+    <a class="dropdown-item" href="./analises/01-universo-empresas.html">
+ <span class="dropdown-text">1. Quantos MEIs e pequenas empresas existem, onde e em que setores?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analises/02-empresas-pagando.html">
+ <span class="dropdown-text">2. Quantas empresas pagam via Pix por mês?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analises/03-valor-tipico.html">
+ <span class="dropdown-text">3. Qual o valor típico de um Pix por porte e setor?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analises/04-pressao-caixa.html">
+ <span class="dropdown-text">4. Onde as empresas pagam mais do que recebem via Pix?</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-momento" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Momento</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-momento">    
+        <li>
+    <a class="dropdown-item" href="./analises/05-ritmo-adocao.html">
+ <span class="dropdown-text">5. O Pix entre empresas ainda cresce?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analises/06-sazonalidade.html">
+ <span class="dropdown-text">6. Há meses de pico no pagamento por empresas?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analises/07-destino-finalidade.html">
+ <span class="dropdown-text">7. Para quem as empresas pagam via Pix?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analises/08-mesma-titularidade.html">
+ <span class="dropdown-text">8. Quanto circula entre contas do mesmo titular?</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-competição" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Competição</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-competição">    
+        <li>
+    <a class="dropdown-item" href="./analises/09-preco-credito.html">
+ <span class="dropdown-text">9. Quanto custam as alternativas de crédito da empresa?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analises/10-demanda-sem-credito.html">
+ <span class="dropdown-text">10. Onde as empresas movimentam muito e tomam pouco crédito?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analises/11-substituicao-meios.html">
+ <span class="dropdown-text">11. O Pix cresce à custa do boleto e da TED?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./analises/12-fraudes.html">
+ <span class="dropdown-text">12. Como evoluem contestações e fraudes no Pix?</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Apresentação</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Apresentação</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Tamanho do terreno</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analises/01-universo-empresas.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1. Quantos MEIs e pequenas empresas existem, onde e em que setores?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analises/02-empresas-pagando.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2. Quantas empresas pagam via Pix por mês?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analises/03-valor-tipico.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3. Qual o valor típico de um Pix por porte e setor?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analises/04-pressao-caixa.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4. Onde as empresas pagam mais do que recebem via Pix?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Momento</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analises/05-ritmo-adocao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5. O Pix entre empresas ainda cresce?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analises/06-sazonalidade.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6. Há meses de pico no pagamento por empresas?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analises/07-destino-finalidade.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">7. Para quem as empresas pagam via Pix?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analises/08-mesma-titularidade.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8. Quanto circula entre contas do mesmo titular?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Competição</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analises/09-preco-credito.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9. Quanto custam as alternativas de crédito da empresa?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analises/10-demanda-sem-credito.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10. Onde as empresas movimentam muito e tomam pouco crédito?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analises/11-substituicao-meios.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11. O Pix cresce à custa do boleto e da TED?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analises/12-fraudes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">12. Como evoluem contestações e fraudes no Pix?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Pix e pequenas empresas</h1>
+<p class="subtitle lead">Análises com dados abertos — o mercado do Pix Parcelado PJ</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Data de Publicação</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">10 de dezembro de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="apresentação" class="level1 unnumbered">
+<h1 class="unnumbered">Apresentação</h1>
+<p>Este estudo olha, com dados públicos, o mercado em que um Pix parcelado para empresas atuaria: crédito em que a empresa pagadora parcela e quem recebe vê um Pix comum, com o MEI e as pequenas empresas no papel de pagador.</p>
+<section id="sobre-o-estudo" class="level2">
+<h2 class="anchored" data-anchor-id="sobre-o-estudo">Sobre o estudo</h2>
+<p>O ponto de partida foi uma descoberta: o Banco Central publica dados abertos detalhados sobre o Pix, inclusive do lado das empresas, mês a mês desde 2020 e por município. Somados ao cadastro de CNPJ da Receita Federal, às séries de crédito e de meios de pagamento do BC e à população do IBGE, eles permitem olhar o mercado de pequenas empresas no Pix sem depender de dado interno.</p>
+<p>O trabalho é exploratório. Não parte de hipóteses fechadas: faz doze perguntas sobre o mercado em que o Pix parcelado entraria e vê até onde os dados públicos conseguem responder. Serve também de contexto para pesquisas com usuários sobre o tema. As perguntas estão em três blocos, um capítulo por pergunta, e um quarto uso atravessa todos.</p>
+<p><strong>Escala (tamanho do terreno).</strong> Quantas pequenas empresas existem e quantas já pagam via Pix todo mês, para saber se um comportamento observado em entrevistas descreve um nicho ou boa parte do mercado.</p>
+<ol type="1">
+<li>Quantos MEIs e pequenas empresas ativas existem, onde e em que setores? → <a href="./analises/01-universo-empresas.html">capítulo 1</a></li>
+<li>Quantas empresas pagam via Pix por mês, quanto e com que frequência, por UF e município? → <a href="./analises/02-empresas-pagando.html">capítulo 2</a></li>
+<li>Qual o valor típico de um Pix por porte e setor? → <a href="./analises/03-valor-tipico.html">capítulo 3</a></li>
+<li>Onde as empresas pagam mais do que recebem via Pix? → <a href="./analises/04-pressao-caixa.html">capítulo 4</a></li>
+</ol>
+<p><strong>Momento.</strong> Se o Pix entre empresas ainda cresce e em que meses o pagamento aperta, para situar a oferta no tempo e não confundir sazonalidade com tendência.</p>
+<ol start="5" type="1">
+<li>O Pix entre empresas ainda cresce ou estabilizou? → <a href="./analises/05-ritmo-adocao.html">capítulo 5</a></li>
+<li>Há meses previsíveis de pico de pagamento por empresas? → <a href="./analises/06-sazonalidade.html">capítulo 6</a></li>
+<li>Quanto do Pix das empresas vai para outras empresas, e com que finalidade? → <a href="./analises/07-destino-finalidade.html">capítulo 7</a></li>
+<li>Quanto circula entre contas do mesmo titular? → <a href="./analises/08-mesma-titularidade.html">capítulo 8</a></li>
+</ol>
+<p><strong>Competição.</strong> Quanto custam capital de giro, cheque especial e cartão PJ, e o que o Pix já tirou de boleto e TED, para ter uma referência concreta do que o parcelamento substituiria. E o risco de fraude que acompanha o meio.</p>
+<ol start="9" type="1">
+<li>Quanto custam capital de giro, cheque especial PJ e cartão PJ, por banco? → <a href="./analises/09-preco-credito.html">capítulo 9</a></li>
+<li>Onde as empresas movimentam muito e tomam pouco crédito? → <a href="./analises/10-demanda-sem-credito.html">capítulo 10</a></li>
+<li>O Pix entre empresas cresce à custa do boleto e da TED? → <a href="./analises/11-substituicao-meios.html">capítulo 11</a></li>
+<li>Como evoluem contestações e fraudes no Pix? → <a href="./analises/12-fraudes.html">capítulo 12</a></li>
+</ol>
+<p><strong>Onde olhar.</strong> Atravessa os três blocos: os recortes por UF, município e setor (capítulos <a href="./analises/01-universo-empresas.html">1</a>, <a href="./analises/02-empresas-pagando.html">2</a>, <a href="./analises/04-pressao-caixa.html">4</a> e <a href="./analises/10-demanda-sem-credito.html">10</a>) mostram onde há mais pequenas empresas, onde elas pagam mais do que recebem e onde movimentam muito e tomam pouco crédito, o que ajuda a escolher onde olhar com mais atenção.</p>
+<p>Os números descrevem o mercado de pequenas empresas no Pix, não especificamente o MEI pagador: os dados quase nunca isolam o MEI como pagador (ver <a href="#limites-gerais">Limites gerais</a>).</p>
+</section>
+<section id="fontes" class="level2">
+<h2 class="anchored" data-anchor-id="fontes">Fontes</h2>
+<p>Todos os dados são públicos e baixados pelos scripts em <code>scripts/download_*.py</code>. Os capítulos só leem as tabelas já preparadas em <code>data/processed/</code>, nunca chamam as APIs.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Visão geral</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Banco Central</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Receita Federal</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">IBGE</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 24%">
+<col style="width: 44%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Origem</th>
+<th>Conjunto</th>
+<th>O que é</th>
+<th>Período usado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Banco Central</td>
+<td>Estatísticas do Pix</td>
+<td>Transações liquidadas no SPI, por perfil, município e setor; fraudes (MED)</td>
+<td>nov/2020 a nov/2026</td>
+</tr>
+<tr class="even">
+<td>Banco Central</td>
+<td>Taxas de juros por instituição</td>
+<td>Taxa média de cada banco por modalidade de crédito</td>
+<td>nov/2020 a nov/2026</td>
+</tr>
+<tr class="odd">
+<td>Banco Central</td>
+<td>SCR.data</td>
+<td>Carteira de crédito agregada por UF, porte e modalidade</td>
+<td>jan/2020 a out/2026</td>
+</tr>
+<tr class="even">
+<td>Banco Central</td>
+<td>Estatísticas de meios de pagamento</td>
+<td>Quantidade e valor mensais de Pix, TED, boleto, DOC, TEC e cheque</td>
+<td>jan/2019 a out/2026</td>
+</tr>
+<tr class="odd">
+<td>Banco Central</td>
+<td>IPCA (SGS 433)</td>
+<td>Inflação mensal, usada para deflacionar valores</td>
+<td>jan/2019 a out/2026</td>
+</tr>
+<tr class="even">
+<td>Receita Federal</td>
+<td>Dados abertos do CNPJ</td>
+<td>Cadastro de todas as empresas e estabelecimentos</td>
+<td>retrato de nov/2026</td>
+</tr>
+<tr class="odd">
+<td>IBGE</td>
+<td>Estimativas de população</td>
+<td>População estimada por município</td>
+<td>2026</td>
+</tr>
+<tr class="even">
+<td>IBGE</td>
+<td>Malhas territoriais</td>
+<td>Contornos de municípios e UFs para os mapas</td>
+<td>versão atual da API</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<section id="pix" class="level4">
+<h4 class="anchored" data-anchor-id="pix">Estatísticas do Pix</h4>
+<p>Conjunto oficial do Banco Central com as transações Pix liquidadas no Sistema de Pagamentos Instantâneos (SPI). Não inclui Pix entre clientes do mesmo banco liquidado nos livros do próprio banco. Quatro tabelas, baixadas mês a mês (uma chamada por mês, de nov/2020 até o último mês completo):</p>
+<ul>
+<li><strong><code>EstatisticasTransacoesPix</code></strong>: valor e quantidade por tipo de pagador e de recebedor (PF ou PJ), região, faixa de idade, forma de iniciação (chave, QR Code, manual…), natureza e finalidade. É a base da série nacional de Pix entre empresas (capítulos 5, 6 e 7).</li>
+<li><strong><code>TransacoesPixPorMunicipio</code></strong>: por município, valor, quantidade e número de pessoas pagando e recebendo, separados em PF e PJ. É a única tabela que conta <em>quantas empresas</em> pagam (capítulos 2, 4 e 10).</li>
+<li><strong><code>CnaePorteRecebedor</code></strong>: transações por perfil de <strong>quem recebe</strong>: porte, se é MEI, seção CNAE e se pagador e recebedor são o mesmo titular (capítulos 3 e 8).</li>
+<li><strong><code>EstatisticasFraudesPix</code></strong>: contestações, devoluções pelo Mecanismo Especial de Devolução (MED) e marcações de fraude em usuários e chaves; série a partir de jan/2022 (capítulo 12).</li>
+</ul>
+<p>Usado nos capítulos <a href="./analises/02-empresas-pagando.html">2</a>, <a href="./analises/03-valor-tipico.html">3</a>, <a href="./analises/04-pressao-caixa.html">4</a>, <a href="./analises/05-ritmo-adocao.html">5</a>, <a href="./analises/06-sazonalidade.html">6</a>, <a href="./analises/07-destino-finalidade.html">7</a>, <a href="./analises/08-mesma-titularidade.html">8</a>, <a href="./analises/10-demanda-sem-credito.html">10</a>, <a href="./analises/12-fraudes.html">12</a>.</p>
+<p>Links: <a href="https://dadosabertos.bcb.gov.br/dataset/pix">catálogo</a> · <a href="https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/documentacao">documentação da API</a> · <a href="https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/aplicacao#!/">navegador de dados</a> · <a href="https://www.bcb.gov.br/estabilidadefinanceira/estatisticaspix">página do BC</a></p>
+</section>
+<section id="juros" class="level4">
+<h4 class="anchored" data-anchor-id="juros">Taxas de juros por instituição</h4>
+<p>Taxa média cobrada por cada instituição financeira, por modalidade de crédito, calculada sobre janelas móveis de 5 dias úteis. Usamos as modalidades PJ (capital de giro, cheque especial, conta garantida, desconto de duplicatas e de cheques, antecipação de faturas de cartão, vendor) e, para comparação, as de PF. Como as janelas vizinhas se sobrepõem, o script baixa uma janela por mês desde nov/2020, mais a mais recente (223 instituições no total).</p>
+<p>Usado no capítulo <a href="./analises/09-preco-credito.html">9</a>.</p>
+<p>Links: <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito">catálogo</a> · <a href="https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/documentacao">documentação da API</a> · <a href="https://www.bcb.gov.br/estatisticas/txjuros">página do BC</a></p>
+</section>
+<section id="scr" class="level4">
+<h4 class="anchored" data-anchor-id="scr">SCR.data</h4>
+<p>Dados agregados do Sistema de Informações de Créditos (SCR): saldo da carteira ativa, inadimplência e ativo problemático, abertos por UF, tipo de cliente (PF/PJ), porte, modalidade, segmento da instituição e CNAE. Usamos a versão 2, um arquivo zip por ano, só as linhas de clientes PJ. O BC publica cada mês com cerca de 30 dias de defasagem.</p>
+<p>Usado nos capítulos <a href="./analises/09-preco-credito.html">9</a>, <a href="./analises/10-demanda-sem-credito.html">10</a>.</p>
+<p>Links: <a href="https://dadosabertos.bcb.gov.br/dataset/scr_data">catálogo</a> · <a href="https://www.bcb.gov.br/pda/desig/metodologia_versao2.pdf">metodologia (PDF)</a> · <a href="https://www.bcb.gov.br/content/estabilidadefinanceira/scr/scr.data/tutorial.pdf">tutorial (PDF)</a></p>
+</section>
+<section id="meios" class="level4">
+<h4 class="anchored" data-anchor-id="meios">Estatísticas de meios de pagamento</h4>
+<p>Série mensal com quantidade (em milhares) e valor (em R$ milhões) de cada instrumento: Pix, TED, boleto, DOC, TEC e cheque. Não separa PF de PJ e, diferente das tabelas do Pix, inclui o Pix liquidado dentro do mesmo banco. Usada só para comparar instrumentos entre si (capítulo 11).</p>
+<p>Usado no capítulo <a href="./analises/11-substituicao-meios.html">11</a>.</p>
+<p>Links: <a href="https://dadosabertos.bcb.gov.br/dataset/estatisticas-meios-pagamentos">catálogo</a> · <a href="https://olinda.bcb.gov.br/olinda/servico/MPV_DadosAbertos/versao/v1/documentacao">documentação da API</a> · <a href="https://www.bcb.gov.br/estatisticas/spbadendos">página do BC</a></p>
+</section>
+<section id="ipca" class="level4">
+<h4 class="anchored" data-anchor-id="ipca">IPCA (SGS 433)</h4>
+<p>Variação mensal do IPCA, do Sistema Gerenciador de Séries Temporais do BC. Serve de deflator: valores ao longo do tempo aparecem a preços do último mês com IPCA divulgado.</p>
+<p>Usado nos capítulos <a href="./analises/02-empresas-pagando.html">2</a>, <a href="./analises/03-valor-tipico.html">3</a>, <a href="./analises/05-ritmo-adocao.html">5</a>, <a href="./analises/06-sazonalidade.html">6</a>, <a href="./analises/11-substituicao-meios.html">11</a>.</p>
+<p>Links: <a href="https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&amp;dataInicial=01/01/2019">série na API do SGS</a> · <a href="https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries">busca de séries do SGS</a></p>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<section id="cnpj" class="level4">
+<h4 class="anchored" data-anchor-id="cnpj">Dados abertos do CNPJ</h4>
+<p>Cadastro público de todos os CNPJs, publicado mensalmente em arquivos zip. Baixamos só o necessário (cerca de 7 GB): <strong>Estabelecimentos</strong> (situação cadastral, CNAE, município), <strong>Empresas</strong> (natureza jurídica e porte), <strong>Simples</strong> (opção pelo Simples e pelo MEI) e as tabelas de municípios e CNAEs. Filtramos para situação ativa e para natureza jurídica de entidade empresarial (o que exclui órgãos públicos, entidades sem fins lucrativos e produtor rural pessoa física). O código de município da Receita não é o do IBGE; a conversão é feita pelo nome, dentro de cada UF (detalhes em <code>scripts/prepare_receita_cnpj.py</code>).</p>
+<p>Usado nos capítulos <a href="./analises/01-universo-empresas.html">1</a>, <a href="./analises/02-empresas-pagando.html">2</a>.</p>
+<p>Links: <a href="https://dados.gov.br/dados/conjuntos-dados/cadastro-nacional-da-pessoa-juridica---cnpj">conjunto no dados.gov.br</a> · <a href="https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9">arquivos da Receita</a></p>
+</section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<section id="populacao" class="level4">
+<h4 class="anchored" data-anchor-id="populacao">Estimativas de população</h4>
+<p>População residente estimada por município, publicada anualmente pelo IBGE (tabela 6579 do SIDRA; usamos o ano mais recente, 2026). Serve de denominador nas taxas por habitante, como MEIs por mil habitantes.</p>
+<p>Usado nos capítulos <a href="./analises/01-universo-empresas.html">1</a>, <a href="./analises/02-empresas-pagando.html">2</a>, <a href="./analises/04-pressao-caixa.html">4</a>.</p>
+<p>Links: <a href="https://www.ibge.gov.br/estatisticas/sociais/populacao/9103-estimativas-de-populacao.html">página das estimativas</a> · <a href="https://sidra.ibge.gov.br/tabela/6579">tabela 6579 no SIDRA</a> · <a href="https://servicodados.ibge.gov.br/api/docs/agregados?versao=3">API de dados agregados</a></p>
+</section>
+<section id="malhas" class="level4">
+<h4 class="anchored" data-anchor-id="malhas">Malhas territoriais</h4>
+<p>Contornos dos municípios e das UFs em GeoJSON, na qualidade mínima (traçado simplificado, suficiente para mapas do país inteiro), usados para desenhar os mapas dos capítulos.</p>
+<p>Usado nos capítulos <a href="./analises/01-universo-empresas.html">1</a>, <a href="./analises/02-empresas-pagando.html">2</a>, <a href="./analises/04-pressao-caixa.html">4</a>, <a href="./analises/10-demanda-sem-credito.html">10</a>.</p>
+<p>Links: <a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html">página da malha municipal</a> · <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">API de malhas</a></p>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section id="limites-gerais" class="level2">
+<h2 class="anchored" data-anchor-id="limites-gerais">Limites gerais</h2>
+<ul>
+<li><strong>Os dados abertos quase nunca isolam o MEI como pagador.</strong> As tabelas de transações tratam “empresa” como um bloco só (todas as pessoas jurídicas, de MEI a grande empresa); o recorte MEI existe apenas do lado de quem recebe. Por isso o texto fala de <strong>empresas / PJ no Pix</strong> como contexto, nunca como dado do MEI pagador.</li>
+<li><strong>Boa parte do “Pix entre empresas” é a empresa movendo o próprio dinheiro</strong> entre contas suas (cerca de metade do valor; <a href="./analises/08-mesma-titularidade.html">capítulo 8</a>). Os capítulos que falam de pagamento tiram essa parcela quando a tabela permite.</li>
+<li><strong>Valor movimentado não é renda nem caixa.</strong> O mesmo dinheiro pode circular várias vezes.</li>
+<li><strong>Só Pix liquidado no SPI.</strong> Segundo o catálogo do BC, as estatísticas de transações “não incluem Pix liquidados nos livros do participante”, isto é, transações entre clientes do mesmo banco que não passam pelo SPI. Exceção: a série de meios de pagamento (<a href="./analises/11-substituicao-meios.html">capítulo 11</a>), que inclui esse Pix.</li>
+<li><strong>Sem dicionário de dados oficial.</strong> O catálogo do BC (conferido em 10/12/2026) não publica a definição dos campos do Pix. Onde o significado de um campo foi verificado nos próprios dados, o capítulo diz como; onde é inferido, diz que é inferido.</li>
+</ul>
+</section>
+<section id="reprodução" class="level2">
+<h2 class="anchored" data-anchor-id="reprodução">Reprodução</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Como baixar os dados e gerar o estudo
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Os scripts de download só baixam o que falta; os de preparo geram <code>data/processed/</code>. Os capítulos só leem <code>data/processed/</code>.</p>
+<pre><code>.venv/bin/python scripts/download_ipca.py
+.venv/bin/python scripts/download_ibge.py
+.venv/bin/python scripts/download_bcb_pix.py
+.venv/bin/python scripts/download_bcb_juros.py
+.venv/bin/python scripts/download_bcb_scr.py
+.venv/bin/python scripts/download_bcb_meios_pagamento.py
+.venv/bin/python scripts/download_receita_cnpj.py     # ~7 GB
+
+.venv/bin/python scripts/prepare_bcb_pix.py            # Pix, fraudes e IPCA
+.venv/bin/python scripts/prepare_ibge.py
+.venv/bin/python scripts/prepare_bcb_credito.py        # SCR e juros
+.venv/bin/python scripts/prepare_bcb_meios_pagamento.py
+.venv/bin/python scripts/prepare_receita_cnpj.py       # depois de prepare_bcb_pix (usa os nomes de município)
+
+QUARTO_PYTHON=.venv/bin/python quarto render</code></pre>
+</div>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./analises/01-universo-empresas.html" class="pagination-link" aria-label="1. Quantos MEIs e pequenas empresas existem, onde e em que setores?">
+        <span class="nav-page-text"><span class="chapter-title">1. Quantos MEIs e pequenas empresas existem, onde e em que setores?</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

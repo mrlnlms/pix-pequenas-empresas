@@ -1,0 +1,38 @@
+/* Menu lateral escondido: a navegação fica no menu do topo (book.navbar em _quarto.yml).
+   Sem ele, o texto fica centralizado na página. */
+#quarto-sidebar,
+#quarto-sidebar-glass,
+.quarto-secondary-nav {
+  display: none !important;
+}
+
+/* Figuras ocupam as duas margens (fig-column: page), centralizadas, e nunca passam da altura da
+   tela: um gráfico inteiro cabe sem rolar. */
+main img.figure-img {
+  display: block;
+  max-height: 85vh;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Tabelas largas (5+ colunas) ocupam a mesma largura das figuras; as estreitas ficam na coluna do
+   texto. Tabelas geradas como markdown não recebem tbl-column, por isso via CSS. */
+main > .cell:has(table th:nth-child(5)) {
+  grid-column: page-start / page-end;
+}
+
+/* Grade simétrica. Num projeto Quarto do tipo book com menu lateral e sem índice, o Quarto reserva ~250px à esquerda
+   para o menu (mesmo escondido) e nada à direita, o que empurra o texto para a direita. Aqui as
+   duas margens são iguais: texto até 750px no centro, figuras e tabelas largas até 1150px.
+   Abaixo de 992px vale o layout do próprio Quarto (o menu lateral já some nessa largura). */
+@media (min-width: 992px) {
+  body .page-columns {
+    grid-template-columns:
+      [screen-start] 1.5em [screen-start-inset] 1fr
+      [page-start] 100px [page-start-inset] 50px [body-start-outset] 25px [body-start] 25px
+      [body-content-start] minmax(450px, 750px) [body-content-end]
+      25px [body-end] 25px [body-end-outset] 50px [page-end-inset] 100px [page-end]
+      1fr [screen-end-inset] 1.5em [screen-end] !important;
+  }
+}
