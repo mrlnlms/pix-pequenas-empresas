@@ -149,6 +149,9 @@ hipóteses que só a pesquisa com usuários pode confirmar:
   o prazo negociado.
 :::
 
+[]{#fontes}
+
+::: {.callout-note collapse="true"}
 ## Fontes
 
 Todos os dados são públicos e baixados pelos scripts em `scripts/download_*.py`. Os capítulos
@@ -296,6 +299,7 @@ Usado nos capítulos [1](analises/01-universo-empresas.qmd), [2](analises/02-emp
 Links: [página da malha municipal](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html) ·
 [API de malhas](https://servicodados.ibge.gov.br/api/docs/malhas?versao=3)
 
+:::
 :::
 
 []{#limites-gerais}

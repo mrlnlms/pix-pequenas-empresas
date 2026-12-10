@@ -6,6 +6,21 @@ o crédito que elas usam hoje e como evoluem as fraudes.
 
 **Versão online:** https://mrlnlms.github.io/pix-pequenas-empresas/
 
+## Página inicial
+
+A página inicial segue esta ordem:
+
+1. **Apresentação**: para que serve o estudo.
+2. **Dados e método**: fontes combinadas, período, deflação e comparação com a série Geografia do
+   Pix (FGV Cemif).
+3. **Perguntas & Principais achados**: as doze perguntas, cada uma com link para o capítulo e o
+   achado principal logo abaixo. Em seguida, num bloco fechado, as hipóteses para a pesquisa com
+   usuários.
+4. **Fontes**: detalhes e período de cada fonte, num bloco fechado.
+5. **Limites gerais**: num bloco fechado.
+
+Os números dos achados vêm de `analises/_achados.py`, o mesmo código que os capítulos usam.
+
 ## Perguntas
 
 | Bloco | Capítulos |
@@ -14,7 +29,8 @@ o crédito que elas usam hoje e como evoluem as fraudes.
 | Momento | 5. Ritmo de adoção do Pix entre empresas · 6. Sazonalidade · 7. Destino e finalidade · 8. Pix entre contas do mesmo titular |
 | Competição | 9. Preço do crédito · 10. Onde há movimento e pouco crédito · 11. Pix contra boleto e TED · 12. Fraudes e contestações |
 
-Cada capítulo abre com a pergunta, o resultado em uma frase, o gráfico e os limites.
+Cada capítulo segue o padrão: pergunta, resultado em uma frase, gráfico, leitura, como foi
+calculado e limites.
 
 ## Fontes
 
@@ -25,7 +41,7 @@ Cada capítulo abre com a pergunta, o resultado em uma frase, o gráfico e os li
 | Receita Federal | Dados abertos do CNPJ (empresas, estabelecimentos, Simples/MEI) |
 | IBGE | Estimativas de população por município, malhas territoriais |
 
-Detalhes de cada fonte, período usado e limites gerais estão na apresentação do estudo.
+Detalhes de cada fonte, período usado e limites gerais estão na página inicial do estudo.
 
 ## Como reproduzir
 
@@ -81,9 +97,10 @@ QUARTO_PYTHON=.venv/bin/python quarto publish gh-pages --no-prompt
 
 ```
 _quarto.yml            configuração do Quarto
-index.qmd              apresentação, perguntas, fontes e limites gerais
+index.qmd              página inicial (ordem acima)
 analises/NN-tema.qmd   um capítulo por pergunta
 analises/_comum.py     funções de leitura, formatação e gráficos usadas pelos capítulos
+analises/_achados.py   números principais de cada capítulo, usados também na página inicial
 scripts/download_*.py  baixam para data/raw/
 scripts/prepare_*.py   geram data/processed/*.parquet
 ```
