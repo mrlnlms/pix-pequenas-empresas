@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import numpy as np
 import pandas as pd
+from _achados import cap01
 from _comum import (tabela, titulo, ler, fmt_num, fmt_pct, mapa, SEQUENCIAL, SECOES_CNAE, UF_NOME,
                     ORDEM_PORTE, AZUL, LARANJA, VERDE_AGUA, AMARELO, CINZA)
 
@@ -17,10 +18,9 @@ e = todas[todas["grupo_natureza"] == "Entidade empresarial"]
 pop = ler("populacao")
 ufs = UF_NOME
 
-total = e["empresas"].sum()
 por_porte = e.groupby("porte_classe")["empresas"].sum()
-n_mei = por_porte.get("MEI", 0)
-peq = por_porte.reindex(["MEI", "Micro (exceto MEI)", "Pequeno porte"]).sum()
+A = cap01()  # número principal: mesmo cálculo da página inicial
+total, n_mei, peq = A["total"], A["n_mei"], A["peq"]
 sem_mun = e.loc[e["municipio_ibge"].isna(), "empresas"].sum()
 
 # Por município: MEIs e pequenas por mil habitantes
@@ -29,7 +29,7 @@ em["municipio_ibge"] = em["municipio_ibge"].astype(int)
 mun = em.pivot_table(index="municipio_ibge", columns="porte_classe", values="empresas", aggfunc="sum", fill_value=0)
 mun = mun.join(pop.set_index("municipio_ibge")["populacao"], how="inner")
 mun["mei_mil"] = mun["MEI"] / mun["populacao"] * 1e3
-mei_mil_br = n_mei / pop["populacao"].sum() * 1e3
+mei_mil_br = A["mei_mil_br"]
 
 # Por UF
 uf = em.assign(cod_uf=em["municipio_ibge"] // 100000).pivot_table(

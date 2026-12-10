@@ -6,26 +6,19 @@ sys.path.insert(0, ".")
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import pandas as pd
+from _achados import cap11
 from _comum import (tabela, ler, transacoes, deflacionar, mes_base_ipca, fmt_mes, fmt_num, fmt_pct,
                     eixo_anos, rotular_fins, AZUL, LARANJA, VERDE_AGUA, AMARELO, CINZA)
 
-mp = ler("meios_pagamento")
-mp = mp[mp["instrumento"] != "TEC"]  # TEC é residual e foi extinta
-mp["valor_real"] = deflacionar(mp)
-q = mp.pivot(index="mes", columns="instrumento", values="quantidade")
-v = mp.pivot(index="mes", columns="instrumento", values="valor_real")
-q12 = q.rolling(12).sum().dropna()
-v12 = v.rolling(12).sum().dropna()
-ult = q12.index.max()
+A = cap11()  # número principal: mesmo cálculo da página inicial
+q, v, q12, v12, ult = A["q"], A["v"], A["q12"], A["v12"], A["ult"]
 
 def em(df, ano):  # 12 meses encerrados em dezembro do ano
     return df.loc[pd.Timestamp(ano, 12, 1)]
 
-pico_boleto = q12["Boleto"].idxmax()
-var_boleto_q = q12["Boleto"].iloc[-1] / q12["Boleto"].max() - 1
+pico_boleto, var_boleto_q = A["pico_boleto"], A["var_boleto_q"]
 var_boleto_v = v12["Boleto"].iloc[-1] / em(v12, 2020)["Boleto"] - 1
-pico_ted = q12["TED"].idxmax()
-var_ted_q = q12["TED"].iloc[-1] / q12["TED"].max() - 1
+pico_ted, var_ted_q = A["pico_ted"], A["var_ted_q"]
 ticket_ted = v12["TED"] / q12["TED"]
 ticket_boleto = v12["Boleto"] / q12["Boleto"]
 

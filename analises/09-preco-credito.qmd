@@ -7,36 +7,41 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import numpy as np
 import pandas as pd
+from _achados import cap09, ao_ano
 from _comum import (tabela, ler, fmt_mes, fmt_num, fmt_pct, eixo_anos, rotular_fins,
-                    AZUL, LARANJA, VERDE_AGUA, AMARELO, CINZA, TEXTO)
+                    AZUL, LARANJA, VERDE_AGUA, AMARELO, CINZA, TEXTO, VERMELHO)
 
-j = ler("juros")
-ult = j["inicio"].max()
-janela = j[j["inicio"] == ult]
-periodo_janela = f"{janela['inicio'].iloc[0]:%d/%m/%Y} a {janela['fim'].iloc[0]:%d/%m/%Y}"
+A = cap09()  # número principal: mesmo cálculo da página inicial
+j, ult, janela, ORDEM = A["j"], A["ult"], A["janela"], A["ordem"]
+periodo_janela, resumo, caixa = A["periodo_janela"], A["resumo"], A["caixa"]
 
-# Modalidades PJ prefixadas que competem com crédito de curto prazo, + duas PF de referência
-MODS = {
-    ("PESSOA JURÍDICA", "Capital de giro com prazo até 365 dias - Prefixado"): "Capital de giro até 1 ano (PJ)",
-    ("PESSOA JURÍDICA", "Capital de giro com prazo superior a 365 dias - Prefixado"): "Capital de giro acima de 1 ano (PJ)",
-    ("PESSOA JURÍDICA", "Desconto de duplicatas - Prefixado"): "Desconto de duplicatas (PJ)",
-    ("PESSOA JURÍDICA", "Antecipação de faturas de cartão de crédito - Prefixado"): "Antecipação de fatura de cartão (PJ)",
-    ("PESSOA JURÍDICA", "Conta garantida - Prefixado"): "Conta garantida (PJ)",
-    ("PESSOA JURÍDICA", "Cheque especial - Prefixado"): "Cheque especial (PJ)",
-    ("PESSOA FÍSICA", "Crédito pessoal não consignado - Prefixado"): "Crédito pessoal não consignado (PF)",
-    ("PESSOA FÍSICA", "Cartão de crédito - parcelado - Prefixado"): "Cartão de crédito parcelado (PF)",
-}
-ORDEM = list(MODS.values())
-j["mod"] = [MODS.get((s, m)) for s, m in zip(j["segmento"], j["modalidade"])]
-j = j.dropna(subset=["mod"])
-janela = j[j["inicio"] == ult]
+def faixa_caixa(m):
+    """Onde a taxa da CAIXA cai na distribuição entre os bancos da modalidade."""
+    if m not in caixa.index:
+        return None
+    v, r = caixa.loc[m, "taxa_mes"], resumo.loc[m]
+    if v < r["25%"]:
+        return "abaixo do 1º quartil"
+    if v < r["50%"]:
+        return "entre o 1º quartil e a mediana"
+    if v <= r["75%"]:
+        return "entre a mediana e o 3º quartil"
+    return "acima do 3º quartil"
 
-resumo = janela.groupby("mod")["taxa_mes"].describe(percentiles=[.25, .5, .75]).loc[ORDEM]
-mediana_giro = resumo.loc["Capital de giro até 1 ano (PJ)", "50%"]
-mediana_cheque = resumo.loc["Cheque especial (PJ)", "50%"]
+MODS_CAIXA = ["Capital de giro até 1 ano (PJ)", "Cheque especial (PJ)",
+              "Crédito pessoal não consignado (PF)", "Cartão de crédito parcelado (PF)"]
 
-def ao_ano(taxa_mes):
-    return (1 + taxa_mes / 100) ** 12 - 1
+def txt_caixa(m):
+    nome = m[0].lower() + m[1:]
+    if m not in caixa.index:
+        return f"{nome}: não informa"
+    return (f"{nome}: {fmt_num(caixa.loc[m, 'taxa_mes'], 2)}% ao mês, {faixa_caixa(m)} "
+            f"(mediana {fmt_num(resumo.loc[m, '50%'], 2)}%; {int(caixa.loc[m, 'posicao'])}ª menor taxa "
+            f"entre {int(resumo.loc[m, 'count'])} instituições)")
+
+leitura_caixa = "; ".join(txt_caixa(m) for m in MODS_CAIXA)
+mediana_giro, mediana_cheque = A["mediana_giro"], A["mediana_cheque"]
+
 
 # Evolução da mediana entre bancos: a última janela baixada de cada mês
 mensal = j.copy()
@@ -89,7 +94,7 @@ crédito PJ não tem taxa publicada** pelo BC, e o Pix parcelado não aparece co
 
 ```{python}
 #| label: fig-bancos
-#| fig-cap: "Taxa de juros ao mês por instituição (cada ponto é um banco), semana mais recente publicada. Traço: mediana entre os bancos."
+#| fig-cap: "Taxa de juros ao mês por instituição (cada ponto é um banco), semana mais recente publicada. Traço: mediana entre os bancos. Losango vermelho: CAIXA."
 fig, ax = plt.subplots(figsize=(8, 5))
 rng = np.random.default_rng(0)
 for i, mod in enumerate(ORDEM):
@@ -97,6 +102,11 @@ for i, mod in enumerate(ORDEM):
     ax.scatter(v, i + rng.uniform(-0.18, 0.18, len(v)), s=14, color=AZUL if "(PJ)" in mod else LARANJA,
                alpha=0.6, linewidths=0, zorder=2)
     ax.plot([v.median()] * 2, [i - 0.3, i + 0.3], color=TEXTO, linewidth=1.5, zorder=3)
+    if mod in caixa.index:
+        vc = caixa.loc[mod, "taxa_mes"]
+        ax.scatter(vc, i, marker="D", s=46, color=VERMELHO, edgecolor="white", linewidth=0.8, zorder=4)
+        ax.annotate("CAIXA", (vc, i), xytext=(0, 7), textcoords="offset points", ha="center",
+                    fontsize=8, color=VERMELHO)
 ax.set_yticks(range(len(ORDEM)), ORDEM)
 ax.invert_yaxis()
 ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
@@ -115,6 +125,8 @@ tab = pd.DataFrame({
     "Mediana": resumo["50%"].map(lambda v: fmt_num(v, 2) + "%"),
     "3º quartil": resumo["75%"].map(lambda v: fmt_num(v, 2) + "%"),
     "Mediana ao ano": resumo["50%"].map(lambda v: fmt_pct(ao_ano(v), 0)),
+    "CAIXA": [f"{fmt_num(caixa.loc[m, 'taxa_mes'], 2)}% ({int(caixa.loc[m, 'posicao'])}º de {int(resumo.loc[m, 'count'])})"
+              if m in caixa.index else "não informa" for m in ORDEM],
 })
 tabela(tab)
 ```
@@ -164,6 +176,14 @@ tabela(t)
   recorre ao crédito pessoal, a referência é o crédito pessoal não consignado
   (`{python} fmt_num(resumo.loc["Crédito pessoal não consignado (PF)", "50%"], 2)`% ao mês de mediana)
   e o cartão parcelado PF (`{python} fmt_num(resumo.loc["Cartão de crédito parcelado (PF)", "50%"], 2)`%).
+- **Onde a CAIXA fica na faixa do mercado**: `{python} leitura_caixa`.
+- **Pix parcelado da CAIXA**: a página oficial do produto
+  ([Parcelar Pix](https://www.caixa.gov.br/pix/parcelar/Paginas/default.aspx), consultada em
+  10/12/2026) não publica a taxa. Diz que a taxa de juros, o IOF e o CET aparecem para o cliente
+  antes de confirmar a contratação, e descreve o produto como um empréstimo pessoal contratado
+  durante o Pix, para pessoa física, em Pix de R\$ 300 a R\$ 50 mil. A taxa de crédito pessoal não
+  consignado da CAIXA acima é a referência pública mais próxima, mas o BC não informa se o
+  Parcelar Pix entra nessa modalidade.
 - **Cartão de crédito PJ** é `{python} fmt_pct(cart_sh.loc["Cartão de crédito", "Micro"], 0)` do saldo
   de crédito das microempresas, mas o BC não publica sua taxa. É o concorrente sem preço
   visível.
@@ -179,6 +199,9 @@ tabela(t)
   instituição na janela, como publicada; mediana entre as instituições **sem ponderar** pelo
   volume de cada uma (o serviço não traz volume).
 - Taxa ao ano = (1 + taxa ao mês)^12 − 1, calculada aqui; o BC também publica a taxa anual.
+- CAIXA: Caixa Econômica Federal, identificada pela raiz do CNPJ (00.360.305) na base de taxas.
+  Posição = ranking publicado pelo BC na modalidade (1ª = menor taxa). Faixa = em que intervalo
+  entre os quartis dos bancos a taxa da CAIXA cai.
 - Carteira: SCR.data v2, `{python} fmt_mes(mes_scr)`, clientes PJ. Porte do tomador como
   definido pelo BC no leiaute do SCR (Micro, Pequeno, Médio, Grande). UF = sede da empresa.
 - Inadimplência: carteira com alguma parcela vencida há mais de 90 dias ÷ carteira ativa
@@ -188,8 +211,10 @@ tabela(t)
 
 - **Taxa sem recorte de porte**: grandes empresas tomam capital de giro mais barato e puxam as
   medianas para baixo; o preço para o MEI provavelmente é maior.
-- **Sem cartão PJ e sem Pix parcelado** na base de taxas. O produto PF de Pix parcelado também
-  não aparece como modalidade própria.
+- **Sem cartão PJ e sem Pix parcelado** na base de taxas. O Pix parcelado PF também não aparece
+  como modalidade própria, e a CAIXA não publica a taxa do seu Parcelar Pix.
+- **Taxa da CAIXA é a média da semana** para todos os clientes da modalidade; a taxa oferecida a
+  cada cliente depende da análise de crédito.
 - **MEI dentro de "Micro"** no SCR: não há corte para MEI.
 - Taxas prefixadas apenas; modalidades pós-fixadas ficam de fora da comparação.
 - **A mediana oscila de uma semana para outra** (são cerca de 30 bancos por modalidade): no

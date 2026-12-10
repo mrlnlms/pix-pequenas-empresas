@@ -6,26 +6,20 @@ sys.path.insert(0, ".")
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import pandas as pd
+from _achados import cap07
 from _comum import (tabela, titulo, rotular_fins, transacoes, ler, fmt_mes, fmt_num, fmt_pct, rotular_fim, eixo_anos,
                     AZUL, LARANJA, VERDE_AGUA, AMARELO, NAT_EMPRESA_PAGA, porte_recebedor, ORDEM_PORTE)
 
 # Destino com mesma titularidade: CnaePorteRecebedor (totais por natureza batem com
 # EstatisticasTransacoesPix)
-c = ler("cnae_porte")
-emp = c[c["naturezarel"].isin(NAT_EMPRESA_PAGA)].copy()
-nat = emp["naturezarel"].astype(str)
-emp["destino"] = nat.map({"B2B": "Outras empresas", "B2P": "Pessoas", "B2G": "Governo"})
-emp.loc[(nat == "B2B") & (emp["mesmatit"] == "S"), "destino"] = "Mesmo titular"
+A = cap07()  # número principal: mesmo cálculo da página inicial
+emp = A["emp"]
 DESTINOS = ["Outras empresas", "Mesmo titular", "Pessoas", "Governo"]
-
-ultimo = emp["mes"].max()
-ini12 = ultimo - pd.DateOffset(months=11)
+ultimo, ini12, periodo12 = A["ultimo"], A["ini12"], A["periodo12"]
 u12 = emp[emp["mes"] >= ini12]
-periodo12 = f"{fmt_mes(ini12)} a {fmt_mes(ultimo)}"
 
 # Participação por destino: razão de somas (nominal, mesmo período)
-dest12 = u12.groupby("destino")[["vllanliq", "qtlanliq"]].sum().loc[DESTINOS]
-dest12_sh = dest12 / dest12.sum()
+dest12, dest12_sh = A["dest12"], A["dest12_sh"]
 ticket12 = dest12["vllanliq"] / dest12["qtlanliq"]
 
 serie = emp.groupby(["mes", "destino"])["vllanliq"].sum().unstack("destino")

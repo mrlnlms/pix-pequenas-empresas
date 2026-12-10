@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import numpy as np
 import pandas as pd
+from _achados import cap03
 from _comum import (tabela, titulo, ler, deflacionar, mes_base_ipca, fmt_mes, fmt_num, fmt_pct, eixo_anos, rotular_fim,
                     AZUL, LARANJA, VERDE_AGUA, AMARELO, CINZA, porte_recebedor, ORDEM_PORTE, SECOES_CNAE, rotular_fins)
 
@@ -27,7 +28,7 @@ def ticket(df, by):
     g = df.groupby(by, observed=True)[["vllanliq", "qtlanliq"]].sum()
     return g["vllanliq"] / g["qtlanliq"]
 
-tk_porte = ticket(u12, ["porte_rec", "origem"]).unstack("origem")
+tk_porte = cap03()["tk_porte"]  # número principal: mesmo cálculo da página inicial
 qtd_porte = u12.groupby(["porte_rec", "origem"], observed=True)["qtlanliq"].sum().unstack("origem")
 
 # Setor: só pequenas (MEI, micro, pequeno porte), pagamentos de outras empresas e de pessoas

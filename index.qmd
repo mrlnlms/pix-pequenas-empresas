@@ -1,20 +1,105 @@
 # Apresentação {.unnumbered}
 
-Este estudo olha, com dados públicos, o mercado em que um Pix parcelado para empresas atuaria:
-crédito em que a empresa pagadora parcela e quem recebe vê um Pix comum, com o MEI e as pequenas
-empresas no papel de pagador.
+Este estudo reúne dados públicos sobre pequenas empresas no Pix para dimensionar o mercado de um
+crédito parcelado no momento do pagamento: a empresa faz um Pix, parcela o valor, e quem recebe vê
+um pagamento comum, à vista.
 
-## Sobre o estudo
+As análises respondem a doze perguntas, organizadas em três blocos (escala, momento e
+competição), e servem de contexto para pesquisas com usuários sobre o tema. O público de interesse
+é o MEI e a pequena empresa no papel de pagador. Como os dados públicos raramente isolam esse
+público, os resultados descrevem o conjunto das empresas, e cada capítulo indica quando um recorte
+por porte é possível.
 
-O ponto de partida foi uma descoberta: o Banco Central publica dados abertos detalhados sobre o
-Pix, inclusive do lado das empresas, mês a mês desde 2020 e por município. Somados ao cadastro de
-CNPJ da Receita Federal, às séries de crédito e de meios de pagamento do BC e à população do
-IBGE, eles permitem olhar o mercado de pequenas empresas no Pix sem depender de dado interno.
+A série [Geografia do Pix](https://eaesp.fgv.br/node/13938), do FGV Cemif, usa as mesmas
+estatísticas do BC e já cobre o lado da pessoa física (adesão, transações por usuário e valor
+médio por região, estado e município); o [relatório de setembro de 2026](https://hdl.handle.net/10438/42967) passa a
+incluir a participação de pessoas jurídicas nas transações. Este estudo acrescenta as empresas no papel de pagadoras, a
+separação entre pagamentos a outras empresas e transferências entre contas do mesmo titular, o
+preço do crédito por banco e o cruzamento com a carteira de crédito do SCR. Os capítulos
+[2](analises/02-empresas-pagando.qmd) e [5](analises/05-ritmo-adocao.qmd) comparam os números.
 
-O trabalho é exploratório. Não parte de hipóteses fechadas: faz doze perguntas sobre o mercado
-em que o Pix parcelado entraria e vê até onde os dados públicos conseguem responder. Serve
-também de contexto para pesquisas com usuários sobre o tema.
-As perguntas estão em três blocos, um capítulo por pergunta.
+```{python}
+#| echo: false
+import sys
+sys.path.insert(0, "analises")
+from _achados import cap01, cap02, cap03, cap04, cap05, cap06, cap07, cap08, cap09, cap10, cap11, cap12, ao_ano
+from _comum import fmt_num, fmt_pct, fmt_mes, titulo, MESES_PT
+
+a1, a2, a3, a4, a5, a6 = cap01(), cap02(), cap03(), cap04(), cap05(), cap06()
+a7, a8, a9, a10, a11, a12 = cap07(), cap08(), cap09(), cap10(), cap11(), cap12()
+mes = lambda m: MESES_PT[m - 1]
+x6, y6 = fmt_pct(a6["pa"][a6["topo"]] - 1, 0), fmt_pct(a6["pa"][a6["topo2"]] - 1, 0)
+topo6 = f"ficam ambos {x6}" if x6 == y6 else f"ficam {x6} e {y6}"
+```
+
+## Principais achados
+
+**Escala**
+
+- Há `{python} fmt_num(a1["total"] / 1e6, 1)` milhões de empresas ativas no Brasil;
+  `{python} fmt_pct(a1["n_mei"] / a1["total"], 0)` são MEI e
+  `{python} fmt_pct(a1["peq"] / a1["total"], 0)` são MEI, micro ou pequenas.
+  [Capítulo 1](analises/01-universo-empresas.qmd)
+- Em `{python} fmt_mes(a2["ultimo"])`, `{python} fmt_num(a2["pag_ult"] / 1e6, 1)` milhões de
+  empresas pagaram ao menos um Pix (`{python} fmt_pct(a2["pag_ult"] / a2["pag_ano_ant"] - 1, 0)` a
+  mais que um ano antes): cerca de `{python} fmt_num(100 * a2["taxa_br"], 0)` a cada 100 empresas
+  ativas num mês típico. [Capítulo 2](analises/02-empresas-pagando.qmd)
+- Um MEI recebe em média R\$ `{python} fmt_num(a3["tk_porte"].loc["MEI", "De empresas"], 0)` por Pix
+  vindo de outra empresa e R\$ `{python} fmt_num(a3["tk_porte"].loc["MEI", "De pessoas"], 0)` por Pix
+  vindo de pessoa. [Capítulo 3](analises/03-valor-tipico.qmd)
+- No país, as empresas pagam e recebem quase o mesmo via Pix (razão
+  `{python} fmt_num(a4["razao_nac"], 2)`), mas em `{python} fmt_pct(a4["sh_mun_paga_mais"], 0)` dos
+  municípios as empresas locais pagam mais do que recebem.
+  [Capítulo 4](analises/04-pressao-caixa.qmd)
+
+**Momento**
+
+- O número de Pix entre empresas diferentes cresceu
+  `{python} fmt_pct(a5["g_out"].loc[a5["ultimo"], "quantidade"], 0)` nos 12 meses até
+  `{python} fmt_mes(a5["ultimo"])`, contra `{python} fmt_pct(a5["g_out"].loc[a5["um_ano"], "quantidade"], 0)`
+  um ano antes: ainda cresce, mas desacelera. [Capítulo 5](analises/05-ritmo-adocao.qmd)
+- Nos pagamentos a outras empresas, corrigidos por dias úteis, `{python} mes(a6["topo"])` e
+  `{python} mes(a6["topo2"])` `{python} topo6` acima do normal; o calendário pesa menos do que
+  o total de pagamentos sugere. [Capítulo 6](analises/06-sazonalidade.qmd)
+- Do valor pago via Pix por empresas, `{python} fmt_pct(a7["dest12_sh"].loc["Outras empresas", "vllanliq"], 0)`
+  vai para outras empresas e `{python} fmt_pct(a7["dest12_sh"].loc["Mesmo titular", "vllanliq"], 0)`
+  é a empresa movendo dinheiro entre contas suas. [Capítulo 7](analises/07-destino-finalidade.qmd)
+- `{python} fmt_pct(a8["sh_b2b_s"], 0)` do valor do Pix entre empresas
+  (R\$ `{python} fmt_num(a8["vl_b2b_s"] / 1e12, 1)` trilhões em 12 meses) é transferência entre
+  contas do mesmo titular; o dado não mostra a mistura entre o CPF do dono e o CNPJ do MEI.
+  [Capítulo 8](analises/08-mesma-titularidade.qmd)
+
+**Competição**
+
+- A taxa mediana entre os bancos é de `{python} fmt_num(a9["mediana_giro"], 2)`% ao mês no capital
+  de giro de até 1 ano e de `{python} fmt_num(a9["mediana_cheque"], 2)`% ao mês
+  (`{python} fmt_pct(ao_ano(a9["mediana_cheque"]), 0)` ao ano) no cheque especial PJ; cartão de
+  crédito PJ não tem taxa publicada. [Capítulo 9](analises/09-preco-credito.qmd)
+- O saldo de crédito das empresas equivale a `{python} fmt_pct(a10["nac"], 1)` do que elas pagam
+  via Pix em 12 meses; `{python} titulo(a10["baixo"]["estado"].iloc[0])` tem a menor relação
+  (`{python} fmt_pct(a10["baixo"]["razao"].iloc[0], 1)`).
+  [Capítulo 10](analises/10-demanda-sem-credito.qmd)
+- O Pix tomou o lugar da TED (`{python} fmt_pct(-a11["var_ted_q"], 0)` abaixo do pico), mas
+  quase não do boleto (`{python} fmt_pct(-a11["var_boleto_q"], 0)` abaixo do pico), o formato
+  natural do "compra agora, paga depois" entre empresas.
+  [Capítulo 11](analises/11-substituicao-meios.qmd)
+- Houve `{python} fmt_num(a12["taxa12"], 1)` contestações por fraude aceitas a cada 100 mil Pix
+  em 12 meses, e só `{python} fmt_pct(a12["dev12"], 0)` do valor dessas fraudes voltou ao pagador.
+  [Capítulo 12](analises/12-fraudes.qmd)
+
+Limite central: os dados públicos quase nunca isolam o MEI como pagador. Os números acima
+descrevem o conjunto das empresas (ver [Limites gerais](#limites-gerais)).
+
+## Dados e método
+
+O estudo combina as estatísticas do Pix do Banco Central, mensais desde novembro de 2020, com o
+cadastro de CNPJ da Receita Federal, as séries de crédito, juros e meios de pagamento do BC e a
+população do IBGE. Os dados do Pix vão até `{python} fmt_mes(a2["ultimo"])`; o período de cada fonte está em
+[Fontes](#fontes). Valores comparados ao longo do tempo são deflacionados pelo IPCA. O código e o
+passo a passo para reproduzir estão no
+[repositório](https://github.com/mrlnlms/pix-pequenas-empresas#como-reproduzir).
+
+## Perguntas
 
 **Escala.** Quantas pequenas empresas existem e quantas já pagam via Pix
 todo mês, para saber se um comportamento observado em entrevistas descreve um nicho ou boa parte do mercado.
@@ -41,6 +126,8 @@ risco de fraude que acompanha o meio.
 11. [O Pix entre empresas cresce à custa do boleto e da TED?](analises/11-substituicao-meios.qmd)
 12. [Como evoluem contestações e fraudes no Pix?](analises/12-fraudes.qmd)
 
+[]{#limites-gerais}
+
 ::: {.callout-important collapse="true"}
 ## Limites gerais
 
@@ -64,8 +151,7 @@ risco de fraude que acompanha o meio.
 ## Fontes
 
 Todos os dados são públicos e baixados pelos scripts em `scripts/download_*.py`. Os capítulos
-só leem as tabelas já preparadas em `data/processed/`, nunca chamam as APIs. O passo a passo para
-baixar os dados e gerar o estudo está no [README do repositório](https://github.com/mrlnlms/pix-pequenas-empresas#como-reproduzir).
+só leem as tabelas já preparadas em `data/processed/`, nunca chamam as APIs.
 
 ::: {.panel-tabset}
 

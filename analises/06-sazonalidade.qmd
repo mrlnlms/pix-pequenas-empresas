@@ -7,99 +7,144 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import numpy as np
 import pandas as pd
-from _comum import (tabela, titulo, transacoes, deflacionar, fmt_mes, fmt_num, fmt_pct, MESES_PT,
-                    AZUL, CINZA, TEXTO_2, NAT_EMPRESA_PAGA)
+from _achados import cap06
+from _comum import (tabela, transacoes, ler, deflacionar, fmt_mes, fmt_num, fmt_pct, MESES_PT,
+                    AZUL, CINZA, NAT_EMPRESA_PAGA)
 
+A = cap06()  # número principal: mesmo cálculo da página inicial
+c, s, DESTINOS, INICIO = A["c"], A["s"], A["destinos"], A["inicio"]
+
+# Checagem: totais por natureza batem com EstatisticasTransacoesPix (mesma checagem do capítulo 8)
 t = transacoes()
-t = t[t["natureza"].isin(NAT_EMPRESA_PAGA)].copy()
-t["valor_real"] = deflacionar(t)
-s = t.groupby("mes")[["quantidade", "valor_real"]].sum()
+t = t[t["natureza"].isin(NAT_EMPRESA_PAGA)]
+tot_t = t.groupby(["mes", "natureza"])["valor"].sum().unstack()[NAT_EMPRESA_PAGA]
+tot_c = c.groupby(["mes", "naturezarel"], observed=True)["vllanliq"].sum().unstack()[NAT_EMPRESA_PAGA]
+dif = (tot_c / tot_t - 1).abs()
+dif = dif[dif.index >= INICIO].max()
 
-# Razão para a média móvel centrada de 12 meses (2x12): tira a tendência de crescimento,
-# sobra o efeito do mês. Só meses com janela completa entram.
-mm = s.rolling(12, center=True).mean().rolling(2).mean().shift(-1)
-razao = (s / mm).dropna()
-razao["ano"] = razao.index.year
-razao["m"] = razao.index.month
+r_mes, r_du, r_carn = A["r_mes"], A["r_du"], A["r_carn"]
+p_mes, p_du, p_carn = A["p_mes"], A["p_du"], A["p_carn"]
+periodo = A["periodo"]
 
-# Começa em 2022: em 2021 o Pix ainda estava em implantação acelerada
-razao = razao[razao.index >= "2022-01-01"]
-perfil = razao.groupby("m")[["quantidade", "valor_real"]].mean()
-anos = sorted(razao["ano"].unique())
-periodo = f"{fmt_mes(razao.index.min())} a {fmt_mes(razao.index.max())}"
+# Recorte principal: B2B entre empresas diferentes, por dia útil
+alvo = r_du["Outras empresas"]
+pa = A["pa"]
+anos_mes = alvo.groupby(alvo.index.month).size()
+acima = alvo.groupby(alvo.index.month).apply(lambda x: (x > 1).sum())
+abaixo = alvo.groupby(alvo.index.month).apply(lambda x: (x < 1).sum())
+topo, topo2, fundo, fundo2 = A["topo"], A["topo2"], A["fundo"], A["fundo2"]
+amplitude = (pa.min(), pa.max())
 
-topo_v = perfil["valor_real"].idxmax()
-fundo_v = perfil["valor_real"].idxmin()
-topo_q = perfil["quantidade"].idxmax()
-fundo_q = perfil["quantidade"].idxmin()
+# De onde vinha o pico de dezembro: contribuição de cada destino ao índice do total do mês
+# = peso do destino no valor x (índice do destino - 1). A soma aproxima o índice do total.
+peso = s.loc[s.index >= INICIO, DESTINOS].sum()
+peso = peso / peso.sum()
+contrib_dez = peso * (p_mes.loc[12, DESTINOS] - 1)
+contrib_fev = peso * (p_mes.loc[2, DESTINOS] - 1)
+nome_mes = lambda m: MESES_PT[m - 1]
+a, b = fmt_pct(pa[topo] - 1, 0), fmt_pct(pa[topo2] - 1, 0)
+txt_topo = f"ficam ambos {a}" if a == b else f"ficam {a} e {b}"
 ```
 
 **Pergunta.** Há meses previsíveis de pico de pagamento por empresas?
 
-**Resultado.** Sim. Descontada a tendência de crescimento, o valor pago via Pix por empresas
-fica em média `{python} fmt_pct(perfil.loc[topo_v, "valor_real"] - 1, 0)` acima do normal em
-`{python} MESES_PT[topo_v - 1]` e `{python} fmt_pct(1 - perfil.loc[fundo_v, "valor_real"], 0)`
-abaixo em `{python} MESES_PT[fundo_v - 1]` (média de `{python} periodo`).
+**Resultado.** Nos pagamentos a outras empresas, já sem as transferências entre contas próprias e
+corrigidos pelo número de dias úteis, `{python} nome_mes(topo)` e `{python} nome_mes(topo2)`
+`{python} txt_topo` acima do normal, e
+`{python} nome_mes(fundo)` fica `{python} fmt_pct(1 - pa[fundo], 0)` abaixo — vale que cai para
+`{python} fmt_pct(1 - p_carn.loc[fundo, "Outras empresas"], 0)` quando o Carnaval conta como dia
+não útil (média de `{python} periodo`).
 
 ```{python}
 #| label: fig-perfil
-#| fig-cap: "Valor real pago via Pix por empresas, em relação à média móvel de 12 meses (1 = mês típico). Barras: média dos anos; pontos: cada ano."
-def grafico(col, rotulo):
-    fig, ax = plt.subplots()
-    x = np.arange(1, 13)
-    ax.bar(x, perfil[col] - 1, bottom=1, color=AZUL, width=0.6)
-    for ano in anos:
-        r = razao[razao["ano"] == ano]
-        ax.scatter(r["m"], r[col], s=14, color=CINZA, zorder=3, linewidths=0)
-    ax.axhline(1, color="#bdbdbd", linewidth=0.8)
-    ax.set_xticks(x, MESES_PT)
-    ax.yaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: fmt_num(v, 2)))
-    ax.set_ylabel(rotulo)
-    plt.show()
-
-grafico("valor_real", "Valor / média móvel")
+#| fig-cap: "Pix pago por empresas a outras empresas (sem mesma titularidade), valor real por dia útil, em relação à média móvel de 12 meses (1 = mês típico). Barras: média dos anos; pontos: cada ano."
+fig, ax = plt.subplots()
+x = np.arange(1, 13)
+ax.bar(x, pa - 1, bottom=1, color=AZUL, width=0.6)
+ax.scatter(alvo.index.month, alvo, s=14, color=CINZA, zorder=3, linewidths=0)
+ax.axhline(1, color="#bdbdbd", linewidth=0.8)
+ax.set_xticks(x, MESES_PT)
+ax.yaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: fmt_num(v, 2)))
+ax.set_ylabel("Valor por dia útil / média móvel")
+plt.show()
 ```
 
 ```{python}
-#| label: fig-perfil-qtd
-#| fig-cap: "Quantidade de Pix pagos por empresas, em relação à média móvel de 12 meses."
-grafico("quantidade", "Quantidade / média móvel")
-```
-
-```{python}
-#| label: tbl-perfil
-#| tbl-cap: "Índice sazonal médio (1,00 = mês típico)."
-tab = perfil.rename(columns={"quantidade": "Quantidade", "valor_real": "Valor real"})
+#| label: tbl-destinos
+#| tbl-cap: "Índice sazonal médio por destino do pagamento (1,00 = mês típico). As quatro primeiras colunas e o total por dia útil dividem o valor do mês pelos dias úteis; a última repete o cálculo da versão anterior do capítulo (total do mês, sem separar destinos)."
+tab = p_du[DESTINOS + ["Total"]].rename(columns={"Total": "Total por dia útil"})
+tab["Total do mês (versão anterior)"] = p_mes["Total"]
 tab.index = MESES_PT
-tab = tab.map(lambda v: fmt_num(v, 2))
-tabela(tab)
+tabela(tab.map(lambda v: fmt_num(v, 2)))
 ```
 
 ## Leitura
 
-- Em valor, o mês mais forte é `{python} MESES_PT[topo_v - 1]` e o mais fraco é
-  `{python} MESES_PT[fundo_v - 1]`. Em quantidade, o pico é `{python} MESES_PT[topo_q - 1]` e
-  o vale, `{python} MESES_PT[fundo_q - 1]`.
-- Pontos próximos da barra indicam que o padrão se repete todo ano — é isso que o torna
-  previsível. Pontos espalhados indicam um mês que varia de ano para ano.
-- Para o Pix Parcelado PJ, os meses acima de 1 são candidatos a momento de aperto de caixa
-  (mais pagamentos saindo). Só pesquisa com as empresas confirma se o aperto acontece nesses
-  meses.
+- **De onde vinha o pico de dezembro.** Na versão anterior do capítulo, o total pago por
+  empresas ficava `{python} fmt_pct(p_mes.loc[12, "Total"] - 1, 0)` acima do normal em dezembro.
+  Desse excesso, `{python} fmt_num(100 * contrib_dez["Mesmo titular"], 1)` pontos vinham de
+  transferências entre contas do mesmo titular, `{python} fmt_num(100 * contrib_dez["Pessoas (B2P)"], 1)`
+  de pagamentos a pessoas (salários, 13º, bônus) e `{python} fmt_num(100 * contrib_dez["Outras empresas"], 1)`
+  de pagamentos a outras empresas. O índice de pagamentos a pessoas em dezembro é
+  `{python} fmt_num(p_mes.loc[12, "Pessoas (B2P)"], 2)`, o maior entre os destinos, coerente com o 13º.
+- **Dias úteis mexem pouco em dezembro** (`{python} fmt_num(p_mes.loc[12, "Outras empresas"], 2)`
+  no total do mês contra `{python} fmt_num(p_du.loc[12, "Outras empresas"], 2)` por dia útil, para
+  outras empresas), **mas explicam boa parte de fevereiro**:
+  `{python} fmt_num(p_mes.loc[2, "Outras empresas"], 2)` no total do mês,
+  `{python} fmt_num(p_du.loc[2, "Outras empresas"], 2)` por dia útil e
+  `{python} fmt_num(p_carn.loc[2, "Outras empresas"], 2)` quando o Carnaval também conta como dia
+  não útil. O vale de fevereiro da versão anterior era, em grande parte, mês curto mais Carnaval.
+- **Novembro só aparece como pico depois da correção por dia útil**: no total do mês, o índice de
+  pagamentos a outras empresas é `{python} fmt_num(p_mes.loc[11, "Outras empresas"], 2)`; por dia
+  útil, `{python} fmt_num(p_du.loc[11, "Outras empresas"], 2)`. Novembro tem feriados nacionais
+  (Finados, Proclamação da República e, desde 2024, Consciência Negra), então o mesmo valor se
+  concentra em menos dias. Ficou acima de 1 em
+  `{python} int(acima[11])` de `{python} int(anos_mes[11])` anos; dezembro, em
+  `{python} int(acima[12])` de `{python} int(anos_mes[12])`.
+- **O que sobra para pagamentos a fornecedores** é um fim de ano mais forte
+  (`{python} nome_mes(topo)` e `{python} nome_mes(topo2)`) e um início de ano mais fraco
+  (`{python} nome_mes(fundo)` e `{python} nome_mes(fundo2)`), com todos os meses entre
+  `{python} fmt_num(amplitude[0], 2)` e `{python} fmt_num(amplitude[1], 2)`. Com o Carnaval fora
+  dos dias úteis, o mês mais fraco passa a ser `{python} nome_mes(p_carn["Outras empresas"].idxmin())`
+  (`{python} fmt_num(p_carn["Outras empresas"].min(), 2)`).
+- Pontos próximos da barra indicam que o padrão se repete todo ano; pontos espalhados indicam um
+  mês que varia de ano para ano.
+- Para o Pix Parcelado PJ, o fim do ano é o candidato a momento de mais pagamentos a outras
+  empresas, mas com efeito menor do que o total sugeria (`{python} fmt_pct(pa[12] - 1, 0)` contra
+  `{python} fmt_pct(p_mes.loc[12, "Total"] - 1, 0)` em dezembro). Só pesquisa com as empresas
+  confirma se há aperto nesse período ou em datas que o dado mensal não mostra (ver limites).
 
 ## Como foi calculado
 
-- "Pago por empresas" = naturezas B2B, B2P e B2G (empresa pagando empresa, pessoa ou governo).
+- Fonte: Pix por CNAE e porte do recebedor (CnaePorteRecebedor), que separa mesma titularidade.
+  Destinos: **outras empresas** = natureza B2B sem mesma titularidade (`mesmatit` ≠ S), o mesmo
+  recorte do [capítulo 7](07-destino-finalidade.qmd); **mesmo titular** = B2B com `mesmatit` = S;
+  **pessoas** = B2P; **governo** = B2G.
+- Checagem: os totais por natureza desta tabela batem com as Estatísticas de Transações Pix desde
+  jan/2022 (diferença máxima mensal de `{python} fmt_pct(dif["B2B"], 1)` no B2B,
+  `{python} fmt_pct(dif["B2P"], 2)` no B2P e `{python} fmt_pct(dif["B2G"], 1)` no B2G, que é
+  `{python} fmt_pct(peso["Governo (B2G)"], 1)` do valor).
 - Valores deflacionados pelo IPCA antes de calcular o índice.
 - Índice sazonal = valor do mês ÷ média móvel centrada de 12 meses (2×12). Retira a tendência
   de crescimento, que de outro modo faria todo mês do fim do ano parecer "pico". Média dos
   meses de `{python} periodo`; os primeiros meses do Pix (2020–2021) ficam de fora por estarem
-  em implantação.
+  em implantação, e os últimos seis meses publicados ficam de fora porque a média móvel ainda
+  não está completa.
+- **Por dia útil**: o valor do mês é dividido pelo número de dias úteis (segunda a sexta, menos os
+  feriados nacionais do pacote `holidays`) antes de calcular a razão com a média móvel. A versão
+  com Carnaval soma a segunda e a terça de Carnaval aos dias não úteis.
+- Contribuição de cada destino ao pico do total = peso do destino no valor do período × (índice do
+  destino − 1). A soma das contribuições aproxima o índice do total.
 
 ## Limites
 
 - **Dado mensal**: não mostra o dia do vencimento (dia 5, dia 20, fim de mês), que é onde o
   aperto de caixa costuma se concentrar.
-- **Número de dias úteis** muda de mês para mês e explica parte da diferença (fevereiro,
-  por exemplo, é mais curto). O índice não corrige isso.
+- **Dias úteis só com feriados nacionais.** Feriados estaduais e municipais não entram, e o Pix
+  funciona todos os dias: a correção supõe que pagamentos entre empresas se concentram em dias
+  úteis. O Carnaval não é feriado nacional; por isso aparece como versão à parte.
+- **"Outras empresas" não é só fornecedor**: inclui qualquer pagamento a outro CNPJ (aluguel,
+  serviços, repasses entre empresas de um mesmo grupo com CNPJs diferentes).
 - **Empresa é um bloco só**: o calendário do MEI pode ser diferente do das grandes empresas.
-- Pagamento de salários (B2P) e impostos (B2G) entram no total — são parte do caixa que sai.
+- Poucos anos completos (`{python} int(anos_mes.min())` a `{python} int(anos_mes.max())` por mês):
+  a média de cada mês é sensível a um ano atípico.

@@ -6,6 +6,7 @@ sys.path.insert(0, ".")
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import pandas as pd
+from _achados import cap08
 from _comum import (tabela, titulo, rotular_fins, ler, transacoes, fmt_mes, fmt_num, fmt_pct, rotular_fim, eixo_anos,
                     AZUL, LARANJA, VERDE_AGUA, AMARELO, porte_recebedor, ORDEM_PORTE)
 
@@ -44,7 +45,8 @@ s_b2b = parcela_s(b2b12)
 s_b2b_porte = parcela_s(b2b12, "porte_rec")
 s_p2p = parcela_s(p2p12)
 s_p2p_mei = parcela_s(p2p12, "mei").loc[["N", "S"]]
-vl_b2b_s = b2b12.loc[b2b12["mesmatit"] == "S", "vllanliq"].sum()
+A = cap08()  # número principal: mesmo cálculo da página inicial
+vl_b2b_s = A["vl_b2b_s"]
 
 serie = (c[c["naturezarel"] == "B2B"].groupby(["mes", "porte_rec", "mesmatit"], observed=True)["vllanliq"]
            .sum().unstack("mesmatit"))
@@ -61,7 +63,7 @@ rec_mei_total = mei_pj["vllanliq"].sum()
 **Pergunta.** Quanto dinheiro circula entre contas do mesmo titular — sinal de mistura entre
 pessoa e empresa?
 
-**Resultado.** De `{python} periodo12`, `{python} fmt_pct(s_b2b["valor"], 0)` do valor do Pix
+**Resultado.** De `{python} periodo12`, `{python} fmt_pct(A["sh_b2b_s"], 0)` do valor do Pix
 entre empresas (R$ `{python} fmt_num(vl_b2b_s / 1e12, 1)` trilhões) foi a empresa transferindo
 para outra conta sua. Mas o dado **não mostra a mistura entre pessoa e empresa**: a marca de
 "mesma titularidade" só aparece quando os dois lados são do mesmo tipo (empresa→empresa ou

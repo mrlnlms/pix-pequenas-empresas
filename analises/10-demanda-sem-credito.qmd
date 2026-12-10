@@ -8,37 +8,13 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import numpy as np
 import pandas as pd
+from _achados import cap10
 from _comum import (tabela, titulo, ler, fmt_mes, fmt_num, fmt_pct, mapa, SEQUENCIAL, UF_IBGE,
                     AZUL, LARANJA, TEXTO)
 
-m = ler("municipio")
-s = ler("scr_pj")
-
-ult_pix = m["mes"].max()
-ini_pix = ult_pix - pd.DateOffset(months=11)
-ult_scr = s["mes"].max()
-ini_scr = ult_scr - pd.DateOffset(months=11)
-
-u = m[(m["mes"] >= ini_pix) & (m["estado"] != "NAO INFORMADO")]
-pix = u.groupby(["estado_ibge", "estado"])[["vl_pagadorpj", "vl_recebedorpj"]].sum().reset_index()
-
-sc = s[s["mes"] >= ini_scr]
-# saldo médio dos 12 meses (estoque), por UF da sede
-cart = sc.groupby(["mes", "uf"], observed=True)["carteira_ativa"].sum().groupby("uf").mean()
-cart_mp = (sc[sc["porte"].isin(["Micro", "Pequeno"])]
-             .groupby(["mes", "uf"], observed=True)["carteira_ativa"].sum().groupby("uf").mean())
-cred = pd.DataFrame({"carteira": cart, "carteira_mp": cart_mp})
-cred["estado_ibge"] = cred.index.map(UF_IBGE)
-cred["sigla"] = cred.index.astype(str)
-
-d = pix.merge(cred, on="estado_ibge")
-d["razao"] = d["carteira"] / d["vl_pagadorpj"]
-d["razao_mp"] = d["carteira_mp"] / d["vl_pagadorpj"]
-d = d.sort_values("razao")
-nac = d["carteira"].sum() / d["vl_pagadorpj"].sum()
-nac_mp = d["carteira_mp"].sum() / d["vl_pagadorpj"].sum()
-baixo = d.head(5)
-alto = d.tail(5).iloc[::-1]
+A = cap10()  # número principal: mesmo cálculo da página inicial
+ult_pix, ini_pix, ult_scr, ini_scr = A["ult_pix"], A["ini_pix"], A["ult_scr"], A["ini_scr"]
+d, nac, nac_mp, baixo, alto = A["d"], A["nac"], A["nac_mp"], A["baixo"], A["alto"]
 d_mp = d.sort_values("razao_mp")
 ```
 

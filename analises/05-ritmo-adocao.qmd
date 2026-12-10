@@ -6,6 +6,7 @@ sys.path.insert(0, ".")
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import pandas as pd
+from _achados import cap05
 from _comum import (transacoes, ler, deflacionar, mes_base_ipca, ipca, fmt_mes, fmt_num, fmt_pct,
                     rotular_fim, eixo_anos, AZUL, LARANJA, VERDE_AGUA, AMARELO, NAT_EMPRESA_PAGA,
                     porte_recebedor, ORDEM_PORTE, rotular_fins)
@@ -17,27 +18,12 @@ emp = t[t["natureza"].isin(NAT_EMPRESA_PAGA)].groupby("mes")[["quantidade", "val
 
 # B2B separado por mesma titularidade (CnaePorteRecebedor; os totais B2B batem com
 # EstatisticasTransacoesPix)
-c = ler("cnae_porte")
-c = c[c["naturezarel"] == "B2B"].copy()
-c["valor_real"] = deflacionar(c, col="vllanliq")
+A = cap05()  # número principal: mesmo cálculo da página inicial
+c = A["c"].copy()
 c["porte_rec"] = porte_recebedor(c)
-tit = (c.groupby(["mes", "mesmatit"], observed=True)[["qtlanliq", "valor_real"]].sum()
-         .unstack("mesmatit"))
-outras = pd.DataFrame({"quantidade": tit["qtlanliq"]["N"], "valor_real": tit["valor_real"]["N"]})
-proprias = pd.DataFrame({"quantidade": tit["qtlanliq"]["S"], "valor_real": tit["valor_real"]["S"]})
-
-ultimo = outras.index.max()
-um_ano = ultimo - pd.DateOffset(years=1)
-
-
-def cresc12(df):
-    """Crescimento dos 12 meses acumulados contra os 12 meses anteriores."""
-    a = df.rolling(12).sum()
-    return a / a.shift(12) - 1
-
-
-g_out = cresc12(outras)
-g_pro = cresc12(proprias)
+outras, proprias, cresc12 = A["outras"], A["proprias"], A["cresc12"]
+ultimo, um_ano = A["ultimo"], A["um_ano"]
+g_out, g_pro = A["g_out"], A["g_pro"]
 yoy = outras / outras.shift(12) - 1
 
 # Por porte de quem recebe (só entre empresas diferentes)
@@ -53,6 +39,22 @@ part_b2b_v = (proprias + outras).loc[ultimo, "valor_real"] / total.loc[ultimo, "
 part_emp_v = emp.loc[ultimo, "valor_real"] / total.loc[ultimo, "valor_real"]
 
 ultimo_ipca = ipca()["mes"].max()
+# Comparação com a FGV ("5 anos do Pix", nov/2025): números publicados por eles, lado pessoa física
+FGV_INI, FGV_FIM = pd.Timestamp("2024-11-01"), pd.Timestamp("2025-10-01")
+FGV = {"adesao": {FGV_INI: 0.860, FGV_FIM: 0.909}, "tx_usuario": {FGV_INI: 34, FGV_FIM: 39},
+       "ticket": {FGV_INI: 191.86, FGV_FIM: 188.26}}
+mun = ler("municipio")
+mun = (mun[mun["mes"].isin([FGV_INI, FGV_FIM])].groupby("mes")
+          [["qt_pagadorpf", "qt_pes_pagadorpf", "vl_pagadorpf", "qt_pagadorpj", "qt_pes_pagadorpj", "vl_pagadorpj"]].sum())
+cmp = pd.DataFrame({
+    "pf_tx": mun["qt_pagadorpf"] / mun["qt_pes_pagadorpf"],
+    "pj_tx": mun["qt_pagadorpj"] / mun["qt_pes_pagadorpj"],
+    "pj_pag": mun["qt_pes_pagadorpj"],
+    "pf_pag": mun["qt_pes_pagadorpf"],
+    "pf_ticket": mun["vl_pagadorpf"] / mun["qt_pagadorpf"],
+    "pj_ticket": mun["vl_pagadorpj"] / mun["qt_pagadorpj"],
+})
+var = cmp.loc[FGV_FIM] / cmp.loc[FGV_INI] - 1
 aviso_ipca = (f"O IPCA de {fmt_mes(ultimo)} ainda não tinha sido divulgado; esse mês aparece sem correção."
               if ultimo > ultimo_ipca else "")
 ```
@@ -130,9 +132,31 @@ plt.show()
   total do mês) e muito em valor (`{python} fmt_pct(part_b2b_v)`). Somando todo Pix pago por
   empresas (para empresas, pessoas e governo), as empresas respondem por
   `{python} fmt_pct(part_emp_v)` do valor.
-- A pergunta do projeto — "entrar cedo ou disputar um hábito consolidado?" — tem resposta
+- A pergunta "entrar cedo ou disputar um hábito consolidado?" tem resposta
   intermediária: o Pix já é meio de pagamento corrente entre empresas, mas a base ainda se
   expande a taxas de dois dígitos.
+
+## Comparação com a FGV
+
+A série [Geografia do Pix](https://eaesp.fgv.br/node/13938) do FGV Cemif mede o crescimento do Pix pelo lado da
+**pessoa física pagadora**, com a mesma tabela do BC (Pix por município). Não tem métrica de Pix
+entre empresas, então o crescimento do B2B deste capítulo não tem equivalente lá. O que dá para
+comparar é o ritmo do lado pagador, entre nov/2024 e out/2025 (os meses do
+[5 anos do Pix: 10 perguntas](https://eaesp.fgv.br/sites/default/files/arq-publicacao/2026-08/5-anos-do-pix-10-perguntas-para-entender-como-ele-se-espalhou-pelo-brasil-1.pdf)):
+
+| De nov/2024 a out/2025 | FGV (pessoa física) | Este estudo, pessoa física | Este estudo, empresas |
+|---|---|---|---|
+| Transações por pagador no mês | `{python} fmt_num(FGV["tx_usuario"][FGV_INI], 0)` → `{python} fmt_num(FGV["tx_usuario"][FGV_FIM], 0)` (rótulos arredondados do gráfico) | `{python} fmt_num(cmp.loc[FGV_INI, "pf_tx"], 1)` → `{python} fmt_num(cmp.loc[FGV_FIM, "pf_tx"], 1)` (`{python} fmt_pct(var["pf_tx"], 0)`) | `{python} fmt_num(cmp.loc[FGV_INI, "pj_tx"], 1)` → `{python} fmt_num(cmp.loc[FGV_FIM, "pj_tx"], 1)` (`{python} fmt_pct(var["pj_tx"], 0)`) |
+| Pagadores no mês | adesão de `{python} fmt_pct(FGV["adesao"][FGV_INI], 1)` → `{python} fmt_pct(FGV["adesao"][FGV_FIM], 1)` dos adultos | `{python} fmt_pct(var["pf_pag"], 0)` | `{python} fmt_pct(var["pj_pag"], 0)` |
+| Valor médio por transação (nominal) | R\$ `{python} fmt_num(FGV["ticket"][FGV_INI], 2)` → R\$ `{python} fmt_num(FGV["ticket"][FGV_FIM], 2)` | R\$ `{python} fmt_num(cmp.loc[FGV_INI, "pf_ticket"], 2)` → R\$ `{python} fmt_num(cmp.loc[FGV_FIM, "pf_ticket"], 2)` | R\$ `{python} fmt_num(cmp.loc[FGV_INI, "pj_ticket"], 2)` → R\$ `{python} fmt_num(cmp.loc[FGV_FIM, "pj_ticket"], 2)` |
+
+- **Do lado da pessoa física**, a FGV descreve um Pix maduro: adesão perto do teto, valor médio
+  estável e frequência ainda subindo. Os nossos números para pessoa física reproduzem os dela.
+- **Do lado da empresa**, a base de pagadoras cresceu mais que a de pessoas físicas no mesmo
+  período, e a frequência também. Isso é coerente com o resultado deste capítulo: o Pix pago por
+  empresas ainda se expande mais rápido que o de pessoas, que já está perto do teto de adesão.
+- Os valores em reais desta tabela são nominais, como os da FGV; no resto do capítulo, os valores
+  são deflacionados.
 
 ## Como foi calculado
 

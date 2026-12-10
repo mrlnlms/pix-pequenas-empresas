@@ -13,6 +13,7 @@ PROC = Path(__file__).resolve().parent.parent / "data" / "processed"
 # Paleta categórica de referência (ordem fixa, validada para daltonismo nos pares adjacentes)
 AZUL, LARANJA, VERDE_AGUA, AMARELO = "#257de0", "#f47230", "#00b894", "#f2a600"
 CINZA = "#9c9c9c"
+VERMELHO = "#c62828"  # destaque de um item (ex.: um banco) sobre a série em cinza/azul
 TEXTO, TEXTO_2 = "#191919", "#666666"
 
 MESES_PT = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]

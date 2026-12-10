@@ -8,3 +8,4 @@ nbclient
 pyyaml
 tabulate
 duckdb
+holidays

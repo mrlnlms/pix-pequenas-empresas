@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import numpy as np
 import pandas as pd
+from _achados import cap04
 from _comum import (tabela, titulo, ler, fmt_mes, fmt_num, fmt_pct, mapa, DIVERGENTE, AZUL, LARANJA, CINZA)
 
 m = ler("municipio")
@@ -27,14 +28,12 @@ g = (u.groupby(["municipio_ibge", "municipio", "estado", "estado_ibge"])[cols].s
 g["razao"] = g["vl_pagadorpj"] / g["vl_recebedorpj"]
 
 nac = u[cols].sum()
-razao_nac = nac["vl_pagadorpj"] / nac["vl_recebedorpj"]
-sh_mun_paga_mais = (g["razao"] > 1).mean()
+A = cap04()  # número principal: mesmo cálculo da página inicial
+razao_nac, sh_mun_paga_mais = A["razao_nac"], A["sh_mun_paga_mais"]
 mediana = g["razao"].median()
 pop_paga_mais = g.loc[g["razao"] > 1, "populacao"].sum() / g["populacao"].sum()
 
-uf = u.groupby(["estado", "estado_ibge"])[["vl_pagadorpj", "vl_recebedorpj"]].sum().reset_index()
-uf["razao"] = uf["vl_pagadorpj"] / uf["vl_recebedorpj"]
-uf = uf.sort_values("razao")
+uf = A["uf"]
 
 grandes = g[g["populacao"] >= 100_000].sort_values("razao")
 
