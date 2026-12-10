@@ -1,4 +1,4 @@
-/* Menu lateral do livro escondido: a navegação fica no menu do topo (book.navbar em _quarto.yml).
+/* Menu lateral escondido: a navegação fica no menu do topo (book.navbar em _quarto.yml).
    Sem ele, o texto fica centralizado na página. */
 #quarto-sidebar,
 #quarto-sidebar-glass,
@@ -22,7 +22,7 @@ main > .cell:has(table th:nth-child(5)) {
   grid-column: page-start / page-end;
 }
 
-/* Grade simétrica. Num livro com menu lateral e sem índice, o Quarto reserva ~250px à esquerda
+/* Grade simétrica. Num projeto Quarto do tipo book com menu lateral e sem índice, o Quarto reserva ~250px à esquerda
    para o menu (mesmo escondido) e nada à direita, o que empurra o texto para a direita. Aqui as
    duas margens são iguais: texto até 750px no centro, figuras e tabelas largas até 1150px.
    Abaixo de 992px vale o layout do próprio Quarto (o menu lateral já some nessa largura). */

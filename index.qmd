@@ -212,7 +212,7 @@ Links: [página da malha municipal](https://www.ibge.gov.br/geociencias/organiza
 ## Reprodução
 
 ::: {.callout-note collapse="true"}
-## Como baixar os dados e gerar o livro
+## Como baixar os dados e gerar o estudo
 
 Os scripts de download só baixam o que falta; os de preparo geram `data/processed/`. Os
 capítulos só leem `data/processed/`.

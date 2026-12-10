@@ -7,7 +7,7 @@ book:
   subtitle: "Análises com dados abertos — o mercado do Pix Parcelado PJ"
   date: last-modified
   language: pt
-  # Navegação pelo menu no topo; o menu lateral do livro é escondido em styles.css para o
+  # Navegação pelo menu no topo; o menu lateral padrão do Quarto é escondido em styles.css para o
   # conteúdo ficar centralizado e os gráficos poderem ocupar as duas margens.
   navbar:
     left:
