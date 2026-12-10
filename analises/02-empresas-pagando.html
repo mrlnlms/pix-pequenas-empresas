@@ -312,7 +312,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p><strong>Pergunta.</strong> Quantas empresas pagam via Pix por mês, quanto e com que frequência?</p>
-<p><strong>Resultado.</strong> Em nov/2026, 13,5 milhões de empresas pagaram pelo menos um Pix (16% a mais que um ano antes). De dez/2025 a nov/2026, cada empresa pagadora fez em média 75 Pix por mês, somando R$ 151 mil. Para cada 100 empresas ativas na Receita, há cerca de 50 pagando via Pix num mês típico.</p>
+<p><strong>Resultado.</strong> Em nov/2026, 13,5 milhões de empresas pagaram pelo menos um Pix (16% a mais que um ano antes). De dez/2025 a nov/2026, cada empresa pagadora fez em média 75 Pix por mês. Para cada 100 empresas ativas na Receita, há cerca de 50 pagando via Pix num mês típico.</p>
 <div id="cell-fig-serie" class="cell page-columns page-full" data-execution_count="2">
 <div class="cell-output cell-output-display page-columns page-full">
 <div id="fig-serie" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -611,7 +611,54 @@ Tabela&nbsp;1: Empresas pagadoras via Pix por estado (média mensal dos últimos
 <ul>
 <li><strong>Cerca de metade das empresas ativas paga via Pix num mês típico</strong>, e a base de pagadoras ainda cresce. A frequência também subiu: de 19 Pix por empresa pagadora em nov/2021 para 74 em nov/2026.</li>
 <li><strong>Por estado</strong>, a razão entre pagadoras e ativas vai de 43% (Rio de Janeiro) a 58% (Rondônia).</li>
-<li>O valor médio por empresa pagadora (R$ 151 mil por mês) é puxado pelas grandes; a mediana seria muito menor, mas a tabela não permite calcular.</li>
+<li><strong>O valor médio por empresa pagadora, R$ 151 mil por mês, não representa a empresa típica</strong>: é uma média puxada pelas grandes, e a tabela do BC não traz a mediana. Uma aproximação com menos peso das grandes: nos municípios com menos de 20 mil habitantes (9% das empresas pagadoras), a média cai para R$ 74 mil. Ainda é média, não mediana, e grandes empresas também têm sede em municípios pequenos.</li>
+</ul>
+</section>
+<section id="comparação-com-a-fgv" class="level2">
+<h2 class="anchored" data-anchor-id="comparação-com-a-fgv">Comparação com a FGV</h2>
+<p>A série <a href="https://eaesp.fgv.br/node/13938">Geografia do Pix</a> do FGV Cemif usa a mesma tabela do BC (Pix por município), mas do <strong>lado da pessoa física pagadora</strong>. No <a href="https://eaesp.fgv.br/sites/default/files/arq-publicacao/2026-08/5-anos-do-pix-10-perguntas-para-entender-como-ele-se-espalhou-pelo-brasil-1.pdf">5 anos do Pix: 10 perguntas</a> (nov/2025), para out/2025:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Métrica</th>
+<th>FGV (pessoa física)</th>
+<th>Este estudo, pessoa física</th>
+<th>Este estudo, empresas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Transações por pagador no mês</td>
+<td>39</td>
+<td>38,6</td>
+<td>70,1</td>
+</tr>
+<tr class="even">
+<td>Valor médio por transação</td>
+<td>R$ 188,26</td>
+<td>R$ 187,84</td>
+<td>R$ 2.009,46</td>
+</tr>
+<tr class="odd">
+<td>Adesão</td>
+<td>90,9% dos adultos</td>
+<td>não calculada</td>
+<td>45% das empresas ativas</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>As definições batem</strong>: refazendo a conta da FGV com os nossos dados (transações ÷ pessoas pagadoras; valor ÷ transações), o lado pessoa física dá praticamente os mesmos números. A pequena diferença em out/2025 pode vir de revisões do BC na tabela depois da consulta da FGV ou de recorte: aqui ficam fora as transações sem município informado.</li>
+<li><strong>A empresa pagadora faz cerca de 1,8 vezes mais Pix por mês que a pessoa física</strong>, e cada Pix de empresa vale em média cerca de 11 vezes o de pessoa física.</li>
+<li><strong>Participação das empresas</strong>: o <a href="https://hdl.handle.net/10438/42967">relatório de setembro de 2026</a> mede, pela primeira vez na série, a parcela das transações Pix feitas por empresas: 13,8% em set/2026, contra 13,0% um ano antes. Com os nossos dados, a mesma conta dá 13,8% e 13,0%, e 13,7% em nov/2026. <strong>Em valor, a parcela das empresas é bem maior</strong>: 65% do valor pago via Pix em set/2026. A empresa faz poucos Pix em relação às pessoas, mas de valor alto.</li>
+<li><strong>No relatório de setembro, a FGV trocou o denominador da adesão</strong> para a população total (68,9% em set/2026, que os nossos dados reproduzem), em vez da população adulta usada no “5 anos do Pix”. O valor médio (R$ 230,24) e as transações por usuário (32,17) desse relatório <strong>não foram reproduzidos</strong> com a tabela do BC: nenhuma combinação das colunas chega a esses números, e o relatório não detalha o cálculo além da definição. Por isso a tabela acima usa os números do “5 anos do Pix”.</li>
+<li><strong>Adesão não é comparável</strong>: a FGV divide as pessoas que pagaram via Pix pela população adulta (Censo 2022); aqui o denominador é o cadastro de empresas ativas da Receita, que tem os problemas descritos nos limites. A adesão de pessoas físicas pela população adulta não foi refeita aqui porque o estudo não usa a população adulta por município.</li>
 </ul>
 </section>
 <section id="como-foi-calculado" class="level2">
@@ -620,6 +667,7 @@ Tabela&nbsp;1: Empresas pagadoras via Pix por estado (média mensal dos últimos
 <li>Empresas pagadoras: <code>QT_PES_PagadorPJ</code> de <code>TransacoesPixPorMunicipio</code> (quantidade de pessoas jurídicas pagadoras no mês), somada entre municípios. Frequência = <code>QT_PagadorPJ</code> ÷ <code>QT_PES_PagadorPJ</code> (razão de somas).</li>
 <li>Empresas ativas: matrizes de entidades empresariais com situação “ativa” na base do CNPJ (capítulo 1).</li>
 <li>Razão pagadoras ÷ ativas: média mensal das pagadoras nos últimos 12 meses ÷ ativas no cadastro mais recente.</li>
+<li>Valor por empresa pagadora em municípios pequenos: soma do valor pago ÷ soma das empresas pagadoras dos municípios com menos de 20 mil habitantes (IBGE, estimativa mais recente), nos últimos 12 meses, nominal.</li>
 <li>Valores ao longo do tempo a preços de out/2026 (IPCA).</li>
 </ul>
 </section>

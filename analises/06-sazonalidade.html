@@ -312,7 +312,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p><strong>Pergunta.</strong> Há meses previsíveis de pico de pagamento por empresas?</p>
-<p><strong>Resultado.</strong> Sim. Descontada a tendência de crescimento, o valor pago via Pix por empresas fica em média 9% acima do normal em dez e 12% abaixo em fev (média de jan/2022 a mai/2026).</p>
+<p><strong>Resultado.</strong> Nos pagamentos a outras empresas, já sem as transferências entre contas próprias e corrigidos pelo número de dias úteis, nov e dez ficam ambos 7% acima do normal, e fev fica 9% abaixo — vale que cai para 3% quando o Carnaval conta como dia não útil (média de jan/2022 a mai/2026).</p>
 <div id="cell-fig-perfil" class="cell page-columns page-full" data-execution_count="2">
 <div class="cell-output cell-output-display page-columns page-full">
 <div id="fig-perfil" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -321,101 +321,148 @@ ul.task-list li input[type="checkbox"] {
 <img src="06-sazonalidade_files/figure-html/fig-perfil-output-1.png" width="1052" height="551" class="figure-img column-page">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-perfil-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;1: Valor real pago via Pix por empresas, em relação à média móvel de 12 meses (1 = mês típico). Barras: média dos anos; pontos: cada ano.
+Figura&nbsp;1: Pix pago por empresas a outras empresas (sem mesma titularidade), valor real por dia útil, em relação à média móvel de 12 meses (1 = mês típico). Barras: média dos anos; pontos: cada ano.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="cell-fig-perfil-qtd" class="cell page-columns page-full" data-execution_count="3">
-<div class="cell-output cell-output-display page-columns page-full">
-<div id="fig-perfil-qtd" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
-<figure class="quarto-float quarto-float-fig figure page-columns page-full">
-<div aria-describedby="fig-perfil-qtd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="06-sazonalidade_files/figure-html/fig-perfil-qtd-output-1.png" width="1052" height="551" class="figure-img column-page">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-perfil-qtd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2: Quantidade de Pix pagos por empresas, em relação à média móvel de 12 meses.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell" data-execution_count="4">
-<div id="tbl-perfil" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4">
+<div class="cell" data-execution_count="3">
+<div id="tbl-destinos" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-perfil-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;1: Índice sazonal médio (1,00 = mês típico).
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-destinos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;1: Índice sazonal médio por destino do pagamento (1,00 = mês típico). As quatro primeiras colunas e o total por dia útil dividem o valor do mês pelos dias úteis; a última repete o cálculo da versão anterior do capítulo (total do mês, sem separar destinos).
 </figcaption>
-<div aria-describedby="tbl-perfil-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="4">
+<div aria-describedby="tbl-destinos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="3">
 <table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 3%">
+<col style="width: 14%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 16%">
+<col style="width: 25%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;"></th>
-<th style="text-align: left;">Quantidade</th>
-<th style="text-align: left;">Valor real</th>
+<th style="text-align: left;">Outras empresas</th>
+<th style="text-align: left;">Mesmo titular</th>
+<th style="text-align: left;">Pessoas (B2P)</th>
+<th style="text-align: left;">Governo (B2G)</th>
+<th style="text-align: left;">Total por dia útil</th>
+<th style="text-align: left;">Total do mês (versão anterior)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">jan</td>
-<td style="text-align: left;">0,96</td>
+<td style="text-align: left;">0,95</td>
+<td style="text-align: left;">0,95</td>
+<td style="text-align: left;">0,92</td>
+<td style="text-align: left;">1,12</td>
+<td style="text-align: left;">0,94</td>
 <td style="text-align: left;">0,96</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">fev</td>
 <td style="text-align: left;">0,91</td>
+<td style="text-align: left;">0,93</td>
+<td style="text-align: left;">0,94</td>
+<td style="text-align: left;">0,90</td>
+<td style="text-align: left;">0,93</td>
 <td style="text-align: left;">0,88</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">mar</td>
-<td style="text-align: left;">1,02</td>
+<td style="text-align: left;">0,96</td>
+<td style="text-align: left;">1,01</td>
+<td style="text-align: left;">0,96</td>
+<td style="text-align: left;">0,84</td>
+<td style="text-align: left;">0,98</td>
 <td style="text-align: left;">1,01</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">abr</td>
-<td style="text-align: left;">0,98</td>
+<td style="text-align: left;">1,03</td>
+<td style="text-align: left;">1,05</td>
+<td style="text-align: left;">1,05</td>
+<td style="text-align: left;">1,10</td>
+<td style="text-align: left;">1,04</td>
 <td style="text-align: left;">0,97</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">mai</td>
-<td style="text-align: left;">1,01</td>
+<td style="text-align: left;">0,99</td>
+<td style="text-align: left;">0,98</td>
+<td style="text-align: left;">0,99</td>
+<td style="text-align: left;">1,00</td>
+<td style="text-align: left;">0,99</td>
 <td style="text-align: left;">1,00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">jun</td>
 <td style="text-align: left;">0,98</td>
+<td style="text-align: left;">0,97</td>
+<td style="text-align: left;">0,97</td>
+<td style="text-align: left;">0,95</td>
+<td style="text-align: left;">0,97</td>
 <td style="text-align: left;">0,98</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">jul</td>
-<td style="text-align: left;">1,00</td>
+<td style="text-align: left;">0,98</td>
+<td style="text-align: left;">0,98</td>
+<td style="text-align: left;">0,97</td>
+<td style="text-align: left;">0,98</td>
+<td style="text-align: left;">0,98</td>
 <td style="text-align: left;">1,02</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ago</td>
-<td style="text-align: left;">1,03</td>
+<td style="text-align: left;">0,98</td>
+<td style="text-align: left;">0,98</td>
+<td style="text-align: left;">0,99</td>
+<td style="text-align: left;">0,91</td>
+<td style="text-align: left;">0,98</td>
 <td style="text-align: left;">1,03</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">set</td>
+<td style="text-align: left;">1,03</td>
 <td style="text-align: left;">1,00</td>
+<td style="text-align: left;">1,02</td>
+<td style="text-align: left;">0,93</td>
+<td style="text-align: left;">1,02</td>
 <td style="text-align: left;">1,01</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">out</td>
 <td style="text-align: left;">1,01</td>
+<td style="text-align: left;">1,01</td>
+<td style="text-align: left;">1,00</td>
+<td style="text-align: left;">1,00</td>
+<td style="text-align: left;">1,01</td>
 <td style="text-align: left;">1,03</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">nov</td>
-<td style="text-align: left;">0,99</td>
+<td style="text-align: left;">1,07</td>
+<td style="text-align: left;">1,05</td>
+<td style="text-align: left;">1,09</td>
+<td style="text-align: left;">0,98</td>
+<td style="text-align: left;">1,07</td>
 <td style="text-align: left;">0,99</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">dez</td>
-<td style="text-align: left;">1,05</td>
+<td style="text-align: left;">1,07</td>
+<td style="text-align: left;">1,08</td>
+<td style="text-align: left;">1,12</td>
+<td style="text-align: left;">1,07</td>
+<td style="text-align: left;">1,08</td>
 <td style="text-align: left;">1,09</td>
 </tr>
 </tbody>
@@ -428,26 +475,33 @@ Tabela&nbsp;1: Índice sazonal médio (1,00 = mês típico).
 <section id="leitura" class="level2">
 <h2 class="anchored" data-anchor-id="leitura">Leitura</h2>
 <ul>
-<li>Em valor, o mês mais forte é dez e o mais fraco é fev. Em quantidade, o pico é dez e o vale, fev.</li>
-<li>Pontos próximos da barra indicam que o padrão se repete todo ano — é isso que o torna previsível. Pontos espalhados indicam um mês que varia de ano para ano.</li>
-<li>Para o Pix Parcelado PJ, os meses acima de 1 são candidatos a momento de aperto de caixa (mais pagamentos saindo). Só pesquisa com as empresas confirma se o aperto acontece nesses meses.</li>
+<li><strong>De onde vinha o pico de dezembro.</strong> Na versão anterior do capítulo, o total pago por empresas ficava 9% acima do normal em dezembro. Desse excesso, 3,5 pontos vinham de transferências entre contas do mesmo titular, 2,7 de pagamentos a pessoas (salários, 13º, bônus) e 2,6 de pagamentos a outras empresas. O índice de pagamentos a pessoas em dezembro é 1,13, o maior entre os destinos, coerente com o 13º.</li>
+<li><strong>Dias úteis mexem pouco em dezembro</strong> (1,07 no total do mês contra 1,07 por dia útil, para outras empresas), <strong>mas explicam boa parte de fevereiro</strong>: 0,87 no total do mês, 0,91 por dia útil e 0,97 quando o Carnaval também conta como dia não útil. O vale de fevereiro da versão anterior era, em grande parte, mês curto mais Carnaval.</li>
+<li><strong>Novembro só aparece como pico depois da correção por dia útil</strong>: no total do mês, o índice de pagamentos a outras empresas é 0,99; por dia útil, 1,07. Novembro tem feriados nacionais (Finados, Proclamação da República e, desde 2024, Consciência Negra), então o mesmo valor se concentra em menos dias. Ficou acima de 1 em 4 de 4 anos; dezembro, em 3 de 4.</li>
+<li><strong>O que sobra para pagamentos a fornecedores</strong> é um fim de ano mais forte (nov e dez) e um início de ano mais fraco (fev e jan), com todos os meses entre 0,91 e 1,07. Com o Carnaval fora dos dias úteis, o mês mais fraco passa a ser jan (0,94).</li>
+<li>Pontos próximos da barra indicam que o padrão se repete todo ano; pontos espalhados indicam um mês que varia de ano para ano.</li>
+<li>Para o Pix Parcelado PJ, o fim do ano é o candidato a momento de mais pagamentos a outras empresas, mas com efeito menor do que o total sugeria (7% contra 9% em dezembro). Só pesquisa com as empresas confirma se há aperto nesse período ou em datas que o dado mensal não mostra (ver limites).</li>
 </ul>
 </section>
 <section id="como-foi-calculado" class="level2">
 <h2 class="anchored" data-anchor-id="como-foi-calculado">Como foi calculado</h2>
 <ul>
-<li>“Pago por empresas” = naturezas B2B, B2P e B2G (empresa pagando empresa, pessoa ou governo).</li>
+<li>Fonte: Pix por CNAE e porte do recebedor (CnaePorteRecebedor), que separa mesma titularidade. Destinos: <strong>outras empresas</strong> = natureza B2B sem mesma titularidade (<code>mesmatit</code> ≠ S), o mesmo recorte do <a href="../analises/07-destino-finalidade.html">capítulo 7</a>; <strong>mesmo titular</strong> = B2B com <code>mesmatit</code> = S; <strong>pessoas</strong> = B2P; <strong>governo</strong> = B2G.</li>
+<li>Checagem: os totais por natureza desta tabela batem com as Estatísticas de Transações Pix desde jan/2022 (diferença máxima mensal de 0,1% no B2B, 0,00% no B2P e 1,4% no B2G, que é 0,7% do valor).</li>
 <li>Valores deflacionados pelo IPCA antes de calcular o índice.</li>
-<li>Índice sazonal = valor do mês ÷ média móvel centrada de 12 meses (2×12). Retira a tendência de crescimento, que de outro modo faria todo mês do fim do ano parecer “pico”. Média dos meses de jan/2022 a mai/2026; os primeiros meses do Pix (2020–2021) ficam de fora por estarem em implantação.</li>
+<li>Índice sazonal = valor do mês ÷ média móvel centrada de 12 meses (2×12). Retira a tendência de crescimento, que de outro modo faria todo mês do fim do ano parecer “pico”. Média dos meses de jan/2022 a mai/2026; os primeiros meses do Pix (2020–2021) ficam de fora por estarem em implantação, e os últimos seis meses publicados ficam de fora porque a média móvel ainda não está completa.</li>
+<li><strong>Por dia útil</strong>: o valor do mês é dividido pelo número de dias úteis (segunda a sexta, menos os feriados nacionais do pacote <code>holidays</code>) antes de calcular a razão com a média móvel. A versão com Carnaval soma a segunda e a terça de Carnaval aos dias não úteis.</li>
+<li>Contribuição de cada destino ao pico do total = peso do destino no valor do período × (índice do destino − 1). A soma das contribuições aproxima o índice do total.</li>
 </ul>
 </section>
 <section id="limites" class="level2">
 <h2 class="anchored" data-anchor-id="limites">Limites</h2>
 <ul>
 <li><strong>Dado mensal</strong>: não mostra o dia do vencimento (dia 5, dia 20, fim de mês), que é onde o aperto de caixa costuma se concentrar.</li>
-<li><strong>Número de dias úteis</strong> muda de mês para mês e explica parte da diferença (fevereiro, por exemplo, é mais curto). O índice não corrige isso.</li>
+<li><strong>Dias úteis só com feriados nacionais.</strong> Feriados estaduais e municipais não entram, e o Pix funciona todos os dias: a correção supõe que pagamentos entre empresas se concentram em dias úteis. O Carnaval não é feriado nacional; por isso aparece como versão à parte.</li>
+<li><strong>“Outras empresas” não é só fornecedor</strong>: inclui qualquer pagamento a outro CNPJ (aluguel, serviços, repasses entre empresas de um mesmo grupo com CNPJs diferentes).</li>
 <li><strong>Empresa é um bloco só</strong>: o calendário do MEI pode ser diferente do das grandes empresas.</li>
-<li>Pagamento de salários (B2P) e impostos (B2G) entram no total — são parte do caixa que sai.</li>
+<li>Poucos anos completos (4 a 5 por mês): a média de cada mês é sensível a um ano atípico.</li>
 </ul>
 
 
