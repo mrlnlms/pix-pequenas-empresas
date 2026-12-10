@@ -53,7 +53,7 @@ fornecedor: ela só separa Pix comum, Pix Saque e Pix Troco.
 
 ```{python}
 #| label: fig-destino
-#| fig-cap: "Pix pago por empresas: participação de cada destino no valor do mês (nominal)."
+#| fig-cap: "Pix pago por empresas: participação de cada destino no valor do mês (nominal). Fonte: BC, Pix por CNAE e porte do recebedor."
 fig, ax = plt.subplots()
 cores = dict(zip(DESTINOS, [AZUL, LARANJA, VERDE_AGUA, AMARELO]))
 for d in DESTINOS:
@@ -122,8 +122,9 @@ tabela(p)
   `{python} fmt_pct(dest12_sh.loc["Pessoas", "vllanliq"], 0)`. Em quantidade, a ordem se inverte:
   `{python} fmt_pct(dest12_sh.loc["Pessoas", "qtlanliq"], 0)` das transações vão para pessoas
   (a tabela não separa salário, pagamento a autônomo ou retirada do dono).
-- **Valor médio**: R$ `{python} fmt_num(ticket12["Outras empresas"], 0)` por Pix para outra empresa,
-  contra R$ `{python} fmt_num(ticket12["Pessoas"], 0)` por Pix para pessoa.
+- **Valor médio**: R\$ `{python} fmt_num(ticket12["Outras empresas"], 0)` por Pix para outra empresa,
+  contra R\$ `{python} fmt_num(ticket12["Pessoas"], 0)` por Pix para pessoa. São médias puxadas pelos
+  pagamentos das grandes empresas; a tabela não permite calcular a mediana.
 - **Finalidade**: nos pagamentos a outras empresas, `{python} fmt_pct(fin.loc["Pix", "vllanliq"])`
   do valor está como "Pix" comum. O campo não ajuda a responder "pagar fornecedor".
 - **Forma de iniciação**: QR Code dinâmico responde por
@@ -154,3 +155,4 @@ tabela(p)
 - **"Finalidade" não é finalidade econômica.** Não há como separar fornecedor, aluguel ou
   pagamento a sócio.
 - Descrição dos códigos de forma de iniciação é inferida; o BC não publica dicionário.
+- Valor movimentado não é renda nem caixa.

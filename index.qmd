@@ -10,14 +10,8 @@ competição), e servem de contexto para pesquisas com usuários sobre o tema. O
 público, os resultados descrevem o conjunto das empresas, e cada capítulo indica quando um recorte
 por porte é possível.
 
-A série [Geografia do Pix](https://eaesp.fgv.br/node/13938), do FGV Cemif, usa as mesmas
-estatísticas do BC e já cobre o lado da pessoa física (adesão, transações por usuário e valor
-médio por região, estado e município); o [relatório de setembro de 2026](https://hdl.handle.net/10438/42967) passa a
-incluir a participação de pessoas jurídicas nas transações. Este estudo acrescenta as empresas no papel de pagadoras, a
-separação entre pagamentos a outras empresas e transferências entre contas do mesmo titular, o
-preço do crédito por banco e o cruzamento com a carteira de crédito do SCR. A comparação está nos
-capítulos sobre [empresas pagadoras](analises/02-empresas-pagando.qmd) e
-[ritmo de adoção](analises/05-ritmo-adocao.qmd).
+O estudo complementa a série [Geografia do Pix](https://eaesp.fgv.br/node/13938), do FGV Cemif,
+olhando as empresas no papel de pagadoras.
 
 ```{python}
 #| echo: false
@@ -31,6 +25,17 @@ a7, a8, a9, a10, a11, a12 = cap07(), cap08(), cap09(), cap10(), cap11(), cap12()
 mes = lambda m: MESES_PT[m - 1]
 x6, y6 = fmt_pct(a6["pa"][a6["topo"]] - 1, 0), fmt_pct(a6["pa"][a6["topo2"]] - 1, 0)
 topo6 = f"ficam ambos {x6}" if x6 == y6 else f"ficam {x6} e {y6}"
+fundo6 = fmt_pct(1 - a6["pa"][a6["fundo"]], 0)
+fundo6_carn = fmt_pct(1 - a6["p_carn"].loc[a6["fundo"], "Outras empresas"], 0)
+d7 = a7["dest12_sh"]["vllanliq"]
+
+def caixa9(m, nome):
+    """Taxa da CAIXA e posição dela entre as instituições da modalidade (mesmos valores do cap. 9)."""
+    if m not in a9["caixa"].index:
+        return f"não informa a taxa de {nome}"
+    c = a9["caixa"].loc[m]
+    return (f"{fmt_num(c['taxa_mes'], 2)}% ao mês no {nome} ({int(c['posicao'])}ª menor taxa "
+            f"entre {int(a9['resumo'].loc[m, 'count'])} instituições)")
 ```
 
 ## Principais achados
@@ -46,7 +51,8 @@ topo6 = f"ficam ambos {x6}" if x6 == y6 else f"ficam {x6} e {y6}"
   ativas num mês típico.
 - Um MEI recebe [em média](analises/03-valor-tipico.qmd) R\$ `{python} fmt_num(a3["tk_porte"].loc["MEI", "De empresas"], 0)` por Pix
   vindo de outra empresa e R\$ `{python} fmt_num(a3["tk_porte"].loc["MEI", "De pessoas"], 0)` por Pix
-  vindo de pessoa.
+  vindo de pessoa. É o MEI recebendo, não pagando: os dados não mostram o lado de quem paga, e
+  este número é a única pista pública do valor que circula entre empresas pequenas.
 - No país, as empresas pagam e recebem quase o mesmo via Pix (razão
   `{python} fmt_num(a4["razao_nac"], 2)`), mas em `{python} fmt_pct(a4["sh_mun_paga_mais"], 0)` dos
   municípios as empresas locais [pagam mais do que recebem](analises/04-pressao-caixa.qmd).
@@ -54,37 +60,58 @@ topo6 = f"ficam ambos {x6}" if x6 == y6 else f"ficam {x6} e {y6}"
 **Momento**
 
 - O número de [Pix entre empresas diferentes](analises/05-ritmo-adocao.qmd) cresceu
-  `{python} fmt_pct(a5["g_out"].loc[a5["ultimo"], "quantidade"], 0)` nos 12 meses até
-  `{python} fmt_mes(a5["ultimo"])`, contra `{python} fmt_pct(a5["g_out"].loc[a5["um_ano"], "quantidade"], 0)`
+  `{python} fmt_pct(a5["g_out"].loc[a5["ultimo"], "quantidade"])` nos 12 meses até
+  `{python} fmt_mes(a5["ultimo"])`, contra `{python} fmt_pct(a5["g_out"].loc[a5["um_ano"], "quantidade"])`
   um ano antes: ainda cresce, mas desacelera.
-- Nos pagamentos a outras empresas, corrigidos por dias úteis, `{python} mes(a6["topo"])` e
-  `{python} mes(a6["topo2"])` `{python} topo6` acima do normal; o [calendário](analises/06-sazonalidade.qmd) pesa menos do que
-  o total de pagamentos sugere.
-- Do valor pago via Pix por empresas, `{python} fmt_pct(a7["dest12_sh"].loc["Outras empresas", "vllanliq"], 0)`
-  vai para [outras empresas](analises/07-destino-finalidade.qmd) e `{python} fmt_pct(a7["dest12_sh"].loc["Mesmo titular", "vllanliq"], 0)`
-  é a empresa movendo dinheiro entre contas suas.
-- `{python} fmt_pct(a8["sh_b2b_s"], 0)` do valor do Pix entre empresas
-  (R\$ `{python} fmt_num(a8["vl_b2b_s"] / 1e12, 1)` trilhões em 12 meses) é [transferência entre
-  contas do mesmo titular](analises/08-mesma-titularidade.qmd); o dado não mostra a mistura entre
-  o CPF do dono e o CNPJ do MEI.
+- Nos pagamentos a outras empresas (sem contas próprias, por dia útil), há um
+  [pico modesto no fim do ano](analises/06-sazonalidade.qmd): `{python} mes(a6["topo"])` e
+  `{python} mes(a6["topo2"])` `{python} topo6` acima do normal. O vale é
+  `{python} mes(a6["fundo"])`, `{python} fundo6` abaixo (`{python} fundo6_carn` quando o Carnaval
+  conta como dia não útil).
+- Do [valor pago via Pix por empresas](analises/07-destino-finalidade.qmd) em 12 meses,
+  `{python} fmt_pct(d7["Mesmo titular"], 0)` é a empresa movendo dinheiro entre
+  [contas suas](analises/08-mesma-titularidade.qmd), `{python} fmt_pct(d7["Outras empresas"], 0)` vai
+  para outras empresas, `{python} fmt_pct(d7["Pessoas"], 0)` para pessoas e
+  `{python} fmt_pct(d7["Governo"], 0)` para o governo.
 
 **Competição**
 
+- Desde 2019, o [boleto não perdeu espaço](analises/11-substituicao-meios.qmd); a TED perdeu as
+  transferências pequenas, não o valor. Nos 12 meses até `{python} fmt_mes(a11["ult"])`, foram pagos
+  `{python} fmt_pct(a11["var_boleto_q19"], 0)` mais boletos que em 2019, com valor real
+  `{python} fmt_pct(a11["var_boleto_v19"], 0)` maior; a TED caiu
+  `{python} fmt_pct(-a11["var_ted_q19"], 0)` em quantidade, mas subiu
+  `{python} fmt_pct(a11["var_ted_v19"], 0)` em valor real. A série não separa o que é pago por empresas.
 - A [taxa mediana entre os bancos](analises/09-preco-credito.qmd) é de `{python} fmt_num(a9["mediana_giro"], 2)`% ao mês no capital
   de giro de até 1 ano e de `{python} fmt_num(a9["mediana_cheque"], 2)`% ao mês
   (`{python} fmt_pct(ao_ano(a9["mediana_cheque"]), 0)` ao ano) no cheque especial PJ; cartão de
-  crédito PJ não tem taxa publicada.
-- O [saldo de crédito das empresas](analises/10-demanda-sem-credito.qmd) equivale a `{python} fmt_pct(a10["nac"], 1)` do que elas pagam
-  via Pix em 12 meses; `{python} titulo(a10["baixo"]["estado"].iloc[0])` tem a menor relação
-  (`{python} fmt_pct(a10["baixo"]["razao"].iloc[0], 1)`).
-- O Pix [tomou o lugar da TED](analises/11-substituicao-meios.qmd) (`{python} fmt_pct(-a11["var_ted_q"], 0)` abaixo do pico), mas
-  quase não do boleto (`{python} fmt_pct(-a11["var_boleto_q"], 0)` abaixo do pico), o formato
-  natural do "compra agora, paga depois" entre empresas.
+  crédito PJ não tem taxa publicada. Na CAIXA:
+  `{python} caixa9("Capital de giro até 1 ano (PJ)", "capital de giro")`;
+  `{python} caixa9("Cheque especial (PJ)", "cheque especial PJ")`.
+- Os estados onde as empresas movimentam mais via Pix em relação ao
+  [crédito que tomam](analises/10-demanda-sem-credito.qmd) são
+  `{python} ", ".join(titulo(e) for e in a10["baixo"]["estado"].iloc[:2])` e
+  `{python} titulo(a10["baixo"]["estado"].iloc[2])`.
 - Houve `{python} fmt_num(a12["taxa12"], 1)` [contestações por fraude](analises/12-fraudes.qmd) aceitas a cada 100 mil Pix
   em 12 meses, e só `{python} fmt_pct(a12["dev12"], 0)` do valor dessas fraudes voltou ao pagador.
 
 Limite central: os dados públicos quase nunca isolam o MEI como pagador. Os números acima
 descrevem o conjunto das empresas (ver [Limites gerais](#limites-gerais)).
+
+## Hipóteses para a pesquisa com usuários
+
+Os dados abertos não dizem se existe demanda por um crédito parcelado no Pix. Eles sugerem
+hipóteses que só a pesquisa com usuários pode confirmar:
+
+- **O público é grande e ainda cresce.** Cerca de `{python} fmt_num(100 * a2["taxa_br"], 0)` a
+  cada 100 empresas ativas pagam via Pix num mês típico, e o número de pagadoras cresceu
+  `{python} fmt_pct(a2["pag_ult"] / a2["pag_ano_ant"] - 1, 0)` em um ano.
+- **Se houver necessidade de parcelar, ela tende a ser irregular, não sazonal.** Os pagamentos a
+  outras empresas variam pouco ao longo do ano (`{python} mes(a6["topo"])` e
+  `{python} mes(a6["topo2"])` `{python} topo6` acima do normal).
+- **O concorrente de um crédito parcelado entre empresas pode ser o boleto com vencimento.** O
+  boleto não perdeu espaço com o Pix; os dados não separam o boleto pago por empresas nem mostram
+  o prazo negociado.
 
 ## Dados e método
 
@@ -94,6 +121,15 @@ população do IBGE. Os dados do Pix vão até `{python} fmt_mes(a2["ultimo"])`;
 [Fontes](#fontes). Valores comparados ao longo do tempo são deflacionados pelo IPCA. O código e o
 passo a passo para reproduzir estão no
 [repositório](https://github.com/mrlnlms/pix-pequenas-empresas#como-reproduzir).
+
+A série Geografia do Pix, do FGV Cemif, usa as mesmas
+estatísticas do BC e já cobre o lado da pessoa física (adesão, transações por usuário e valor
+médio por região, estado e município); o [relatório de setembro de 2026](https://hdl.handle.net/10438/42967) passa a
+incluir a participação de pessoas jurídicas nas transações. Este estudo acrescenta as empresas no papel de pagadoras, a
+separação entre pagamentos a outras empresas e transferências entre contas do mesmo titular, o
+preço do crédito por banco e o cruzamento com a carteira de crédito do SCR. A comparação está nos
+capítulos sobre [empresas pagadoras](analises/02-empresas-pagando.qmd) e
+[ritmo de adoção](analises/05-ritmo-adocao.qmd).
 
 ## Perguntas
 

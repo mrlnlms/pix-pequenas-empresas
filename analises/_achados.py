@@ -77,11 +77,24 @@ def cap04() -> dict:
     ini12, periodo12 = _janela12(ultimo)
     u = m[(m["mes"] >= ini12) & (m["estado"] != "NAO INFORMADO")]
     g = u.groupby("municipio_ibge")[["vl_pagadorpj", "vl_recebedorpj"]].sum()
+    # Efeito de sede: a mesma proporção ponderada por população e por número de empresas, e a
+    # razão das capitais contra o interior
+    from _comum import CAPITAIS_IBGE
+    e = ler("empresas_municipio")
+    e = e[e["grupo_natureza"] == "Entidade empresarial"].dropna(subset=["municipio_ibge"])
+    g = (g.join(ler("populacao").set_index("municipio_ibge")["populacao"])
+          .join(e.groupby(e["municipio_ibge"].astype(int))["empresas"].sum()))
+    paga_mais = g["vl_pagadorpj"] > g["vl_recebedorpj"]
+    cap = g.index.isin(CAPITAIS_IBGE)
+    razao = lambda x: x["vl_pagadorpj"].sum() / x["vl_recebedorpj"].sum()
     uf = u.groupby(["estado", "estado_ibge"])[["vl_pagadorpj", "vl_recebedorpj"]].sum().reset_index()
     uf["razao"] = uf["vl_pagadorpj"] / uf["vl_recebedorpj"]
     return {"periodo12": periodo12,
             "razao_nac": u["vl_pagadorpj"].sum() / u["vl_recebedorpj"].sum(),
-            "sh_mun_paga_mais": (g["vl_pagadorpj"] / g["vl_recebedorpj"] > 1).mean(),
+            "sh_mun_paga_mais": paga_mais.mean(),
+            "sh_pop_paga_mais": g.loc[paga_mais, "populacao"].sum() / g["populacao"].sum(),
+            "sh_emp_paga_mais": g.loc[paga_mais, "empresas"].sum() / g["empresas"].sum(),
+            "razao_capitais": razao(g[cap]), "razao_interior": razao(g[~cap]),
             "uf": uf.sort_values("razao").reset_index(drop=True)}
 
 
@@ -252,11 +265,21 @@ def cap11() -> dict:
     v = mp.pivot(index="mes", columns="instrumento", values="valor_real")
     q12 = q.rolling(12).sum().dropna()
     v12 = v.rolling(12).sum().dropna()
-    return {"q": q, "v": v, "q12": q12, "v12": v12, "ult": q12.index.max(),
+    # Base 2019 (12 meses até dez/2019): antes do Pix e da pandemia. O pico de cada meio cai em
+    # datas diferentes e o da TED (mar/2021) foi inflado pela pandemia, por isso não é a base.
+    b19 = pd.Timestamp("2019-12-01")
+    var19 = lambda df, i: df[i].iloc[-1] / df.loc[b19, i] - 1
+    tk = v12 / q12
+    return {"q": q, "v": v, "q12": q12, "v12": v12, "ult": q12.index.max(), "base19": b19,
+            "var_boleto_q19": var19(q12, "Boleto"), "var_boleto_v19": var19(v12, "Boleto"),
+            "var_ted_q19": var19(q12, "TED"), "var_ted_v19": var19(v12, "TED"),
+            "tk_ted19": tk.loc[b19, "TED"], "tk_ted": tk["TED"].iloc[-1],
+            "tk_boleto19": tk.loc[b19, "Boleto"], "tk_boleto": tk["Boleto"].iloc[-1],
             "pico_boleto": q12["Boleto"].idxmax(),
             "var_boleto_q": q12["Boleto"].iloc[-1] / q12["Boleto"].max() - 1,
             "pico_ted": q12["TED"].idxmax(),
-            "var_ted_q": q12["TED"].iloc[-1] / q12["TED"].max() - 1}
+            "var_ted_q": q12["TED"].iloc[-1] / q12["TED"].max() - 1,
+            "var_ted_v_pico": v12["TED"].iloc[-1] / v12["TED"].max() - 1}
 
 
 @cache

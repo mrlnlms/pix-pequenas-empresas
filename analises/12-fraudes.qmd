@@ -52,7 +52,7 @@ anteriores), e só `{python} fmt_pct(dev12, 0)` do valor dessas fraudes voltou a
 
 ```{python}
 #| label: fig-taxa
-#| fig-cap: "Contestações aceitas (suspeita de fraude, via MED) a cada 100 mil Pix liquidados no mês."
+#| fig-cap: "Contestações aceitas (suspeita de fraude, via MED) a cada 100 mil Pix liquidados no mês. Fonte: BC, Estatísticas de Fraudes Pix e Estatísticas de Transações Pix."
 fig, ax = plt.subplots()
 ax.plot(taxa.index, taxa, color=AZUL)
 rotular_fim(ax, ultimo, taxa.iloc[-1], fmt_num(taxa.iloc[-1], 1))
@@ -64,7 +64,7 @@ plt.show()
 
 ```{python}
 #| label: fig-devol
-#| fig-cap: "Parcela do valor das contestações aceitas que foi devolvida ao pagador (integral ou parcialmente), por mês."
+#| fig-cap: "Parcela do valor das contestações aceitas que foi devolvida ao pagador (integral ou parcialmente), por mês. Fonte: BC, Estatísticas de Fraudes Pix."
 fig, ax = plt.subplots()
 ax.plot(f.index, f["PercentualdeDevolucao"] / 100, color=LARANJA)
 rotular_fim(ax, ultimo, f["PercentualdeDevolucao"].iloc[-1] / 100, fmt_pct(f["PercentualdeDevolucao"].iloc[-1] / 100, 0))

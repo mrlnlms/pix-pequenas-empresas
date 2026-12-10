@@ -66,7 +66,7 @@ tabela(t)
 
 ```{python}
 #| label: fig-mapa
-#| fig-cap: "MEIs ativos por mil habitantes, por município."
+#| fig-cap: "MEIs ativos por mil habitantes, por município. Fonte: Receita Federal (CNPJ); IBGE (população)."
 fig, ax = plt.subplots(figsize=(7.5, 7))
 lim = mun["mei_mil"].quantile(0.98)
 mapa(ax, mun["mei_mil"].clip(upper=lim), nivel="municipio", cmap=SEQUENCIAL,
@@ -77,7 +77,7 @@ plt.show()
 
 ```{python}
 #| label: fig-uf
-#| fig-cap: "MEIs ativos por mil habitantes, por estado."
+#| fig-cap: "MEIs ativos por mil habitantes, por estado. Fonte: Receita Federal (CNPJ); IBGE (população)."
 fig, ax = plt.subplots(figsize=(8, 6.2))
 y = np.arange(len(uf))
 ax.barh(y, uf["mei_mil"], color=AZUL, height=0.6)
@@ -93,7 +93,7 @@ plt.show()
 
 ```{python}
 #| label: fig-setor
-#| fig-cap: "Distribuição por setor (seção CNAE da atividade principal): os 10 setores com mais MEIs. Participação no total de cada porte."
+#| fig-cap: "Distribuição por setor (seção CNAE da atividade principal): os 10 setores com mais MEIs. Participação no total de cada porte. Fonte: Receita Federal (CNPJ)."
 mostrar = ["MEI", "Micro (exceto MEI)", "Pequeno porte"]
 cores = dict(zip(mostrar, [AZUL, LARANJA, VERDE_AGUA]))
 fig, ax = plt.subplots(figsize=(8, 5.2))
@@ -106,6 +106,7 @@ ax.invert_yaxis()
 ax.xaxis.set_major_formatter(mtick.PercentFormatter(1.0, decimals=0))
 ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
 ax.tick_params(axis="y", length=0)
+ax.set_xlabel("Participação no total de empresas do porte")
 ax.legend(loc="lower right")
 plt.show()
 ```

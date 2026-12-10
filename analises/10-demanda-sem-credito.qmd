@@ -29,7 +29,7 @@ outro extremo, `{python} titulo(alto["estado"].iloc[0])` chega a
 
 ```{python}
 #| label: fig-uf
-#| fig-cap: "Saldo de crédito ÷ Pix pago por empresas em 12 meses, por estado. Azul: crédito de todas as empresas; laranja: só micro e pequenas."
+#| fig-cap: "Saldo de crédito ÷ Pix pago por empresas em 12 meses, por estado. Azul: crédito de todas as empresas; laranja: só micro e pequenas. Fonte: BC, Transações Pix por Município e SCR.data."
 fig, ax = plt.subplots(figsize=(8, 6.4))
 y = np.arange(len(d))
 for yy, (_, r) in zip(y, d.iterrows()):
@@ -49,7 +49,7 @@ plt.show()
 
 ```{python}
 #| label: fig-mapa
-#| fig-cap: "Saldo de crédito PJ ÷ Pix pago por empresas em 12 meses (todas as empresas). Mais claro: menos crédito para o que movimentam."
+#| fig-cap: "Saldo de crédito PJ ÷ Pix pago por empresas em 12 meses (todas as empresas). Mais claro: menos crédito para o que movimentam. Fonte: BC, Transações Pix por Município e SCR.data."
 fig, ax = plt.subplots(figsize=(7, 6.3))
 mapa(ax, d.set_index("estado_ibge")["razao"], nivel="uf", cmap=SEQUENCIAL,
      rotulo_barra="Crédito ÷ Pix pago", formato_barra=mtick.PercentFormatter(1.0, decimals=0))
@@ -75,8 +75,9 @@ tabela(t, index=False)
   `{python} ", ".join(titulo(e) for e in d_mp["estado"].head(3))`
   (`{python} ", ".join(fmt_pct(v, 1) for v in d_mp["razao_mp"].head(3))`). O Pix não tem recorte de
   porte, então nesses estados o denominador inclui as grandes empresas sediadas lá.
-- Estados em que a razão é baixa são candidatos a "demanda sem crédito": muito dinheiro saindo
-  via Pix e pouco saldo de crédito. É lacuna de oferta **possível**, não comprovada — ver limites.
+- Estados em que a razão é baixa têm muito dinheiro saindo via Pix e pouco saldo de crédito. Uma
+  hipótese é que haja lugar para mais crédito ali; os dados não mostram se existe demanda, só que
+  o crédito tomado é pequeno em relação ao que as empresas movimentam (ver limites).
 
 ## Como foi calculado
 
@@ -99,3 +100,4 @@ tabela(t, index=False)
   empresas.
 - O Pix das empresas inclui transferências entre contas próprias (a tabela por município não
   separa).
+- Valor movimentado não é renda nem caixa.

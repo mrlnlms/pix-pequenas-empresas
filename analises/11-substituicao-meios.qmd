@@ -17,10 +17,8 @@ def em(df, ano):  # 12 meses encerrados em dezembro do ano
     return df.loc[pd.Timestamp(ano, 12, 1)]
 
 pico_boleto, var_boleto_q = A["pico_boleto"], A["var_boleto_q"]
-var_boleto_v = v12["Boleto"].iloc[-1] / em(v12, 2020)["Boleto"] - 1
 pico_ted, var_ted_q = A["pico_ted"], A["var_ted_q"]
-ticket_ted = v12["TED"] / q12["TED"]
-ticket_boleto = v12["Boleto"] / q12["Boleto"]
+var_cheque_q19 = q12["Cheque"].iloc[-1] / em(q12, 2019)["Cheque"] - 1
 
 # Pix SPI vs Pix total (MPV inclui Pix dentro do mesmo banco)
 t = transacoes()
@@ -28,19 +26,20 @@ spi = t.groupby("mes")["quantidade"].sum()
 comp = pd.DataFrame({"mpv": q["Pix"], "spi": spi}).dropna()
 comp = comp[comp.index >= "2021-01-01"]
 sh_spi = (comp["spi"] / comp["mpv"]).iloc[-12:].mean()
+FONTE = "Fonte: BC, Estatísticas de Meios de Pagamento."
 ```
 
 **Pergunta.** O Pix entre empresas cresce à custa do boleto e da TED?
 
-**Resultado.** À custa da TED, do DOC e do cheque, sim; do boleto, quase nada. Nos 12 meses até
-`{python} fmt_mes(ult)`, foram `{python} fmt_num(q12["Boleto"].iloc[-1] / 1e9, 2)` bilhões de
-boletos pagos — `{python} fmt_pct(-var_boleto_q, 0)` abaixo do pico (12 meses até
-`{python} fmt_mes(pico_boleto)`) —, enquanto a quantidade de TEDs está
-`{python} fmt_pct(-var_ted_q, 0)` abaixo do seu pico (12 meses até `{python} fmt_mes(pico_ted)`).
+**Resultado.** Do boleto, não: nos 12 meses até `{python} fmt_mes(ult)`, foram pagos
+`{python} fmt_pct(A["var_boleto_q19"], 0)` mais boletos que em 2019, e o valor real pago por boleto
+subiu `{python} fmt_pct(A["var_boleto_v19"], 0)`. Da TED, só nas transferências pequenas: a
+quantidade caiu `{python} fmt_pct(-A["var_ted_q19"], 0)` em relação a 2019, mas o valor real subiu
+`{python} fmt_pct(A["var_ted_v19"], 0)`.
 
 ```{python}
 #| label: fig-qtd
-#| fig-cap: "Quantidade de transações em 12 meses, por instrumento (bilhões). Pix em gráfico separado pela diferença de escala."
+#| fig-cap: "Quantidade de transações em 12 meses, por instrumento (bilhões). Pix em gráfico separado pela diferença de escala. Fonte: BC, Estatísticas de Meios de Pagamento."
 outros = ["Boleto", "TED", "Cheque", "DOC"]
 cores = dict(zip(outros, [AZUL, LARANJA, VERDE_AGUA, AMARELO]))
 fig, ax = plt.subplots()
@@ -54,8 +53,21 @@ plt.show()
 ```
 
 ```{python}
+#| label: fig-valor
+#| fig-cap: "Valor real pago em 12 meses, boleto e TED (R$ trilhões, a preços do último IPCA). Fonte: BC, Estatísticas de Meios de Pagamento; IPCA (IBGE)."
+fig, ax = plt.subplots()
+for i in ["Boleto", "TED"]:
+    ax.plot(v12.index, v12[i] / 1e12, color=cores[i])
+ax.set_ylim(bottom=0)
+eixo_anos(ax, v12.index[0], ult, 14)
+rotular_fins(ax, ult, {f"{i} R$ {fmt_num(v12[i].iloc[-1] / 1e12, 1)} tri": v12[i].iloc[-1] / 1e12 for i in ["Boleto", "TED"]})
+ax.set_ylabel("R$ trilhões (12 meses)")
+plt.show()
+```
+
+```{python}
 #| label: fig-pix
-#| fig-cap: "Pix: quantidade de transações em 12 meses (bilhões)."
+#| fig-cap: "Pix: quantidade de transações em 12 meses (bilhões). Fonte: BC, Estatísticas de Meios de Pagamento."
 fig, ax = plt.subplots(figsize=(8, 3))
 ax.plot(q12.index, q12["Pix"] / 1e9, color=AZUL)
 ax.set_ylim(bottom=0)
@@ -67,12 +79,13 @@ plt.show()
 
 ```{python}
 #| label: tbl-resumo
-#| tbl-cap: "Quantidade e valor real em 12 meses, por instrumento."
+#| tbl-cap: "Quantidade e valor real em 12 meses, por instrumento. Fonte: BC, Estatísticas de Meios de Pagamento."
 anos = [2019, 2021, 2023, 2025]
 linhas = {}
 for i in ["Pix", "Boleto", "TED", "Cheque", "DOC"]:
     linhas[i] = {**{f"Qtd. {a} (mi)": fmt_num(em(q12, a)[i] / 1e6, 0) for a in anos},
                  f"Qtd. até {fmt_mes(ult)} (mi)": fmt_num(q12[i].iloc[-1] / 1e6, 0),
+                 f"Valor real 2019 (R$ tri)": fmt_num(em(v12, 2019)[i] / 1e12, 1),
                  f"Valor real até {fmt_mes(ult)} (R$ tri)": fmt_num(v12[i].iloc[-1] / 1e12, 1),
                  "Valor médio (R$)": fmt_num(v12[i].iloc[-1] / q12[i].iloc[-1], 0) if q12[i].iloc[-1] else "—"}
 tabela(pd.DataFrame(linhas).T)
@@ -80,35 +93,43 @@ tabela(pd.DataFrame(linhas).T)
 
 ## Leitura
 
-- **TED virou instrumento de valor alto**: a quantidade caiu, e o valor médio real por TED foi de
-  R$ `{python} fmt_num(em(ticket_ted, 2019) / 1e3, 0)` mil (2019) para R$
-  `{python} fmt_num(ticket_ted.iloc[-1] / 1e3, 0)` mil. As transferências do dia a dia saíram da TED
-  no mesmo período em que o Pix cresceu; ficaram as grandes.
-- **O boleto resiste**: a quantidade quase não mudou desde 2021, e o valor real pago por boleto
-  em 12 meses variou `{python} fmt_pct(var_boleto_v, 0)` desde 2020. O valor médio é de R$
-  `{python} fmt_num(ticket_boleto.iloc[-1], 0)`. Boleto é cobrança emitida por quem vende, com
-  vencimento — o formato natural do "compra agora, paga depois" entre empresas. É o concorrente
-  implícito de um Pix parcelado para fornecedor.
-- **A TED cresceu durante 2020** (até cerca de `{python} fmt_num(q["TED"].loc["2020-01-01":"2020-12-01"].max() / 1e6, 0)`
-  milhões por mês) e caiu de uma vez em jan/2021, logo depois da chegada do Pix (nov/2020). Por
-  isso a comparação é com o pico, não com 2019.
-- **Cheque e DOC** praticamente sumiram (o DOC foi descontinuado).
+- **A TED perdeu as transferências pequenas, não o valor.** A quantidade caiu, mas o valor real
+  cresceu, e o valor médio real por TED (média, puxada pelas transferências grandes) foi de R\$ `{python} fmt_num(A["tk_ted19"] / 1e3, 0)` mil
+  (2019) para R\$ `{python} fmt_num(A["tk_ted"] / 1e3, 0)` mil. As transferências do dia a dia
+  saíram da TED no mesmo período em que o Pix cresceu; as grandes ficaram.
+- **O boleto cresceu, em quantidade e em valor**, e o valor médio real quase não mudou
+  (R\$ `{python} fmt_num(A["tk_boleto19"], 0)` em 2019, R\$ `{python} fmt_num(A["tk_boleto"], 0)` agora):
+  não há sinal de que tenha perdido nem os pagamentos pequenos nem os grandes. Boleto é cobrança
+  emitida por quem vende, com vencimento. Se ele concorre com um Pix parcelado entre empresas é
+  hipótese: estes dados não separam o boleto pago por empresas nem dizem se houve prazo.
+- **Por que 2019 e não o pico.** A TED cresceu durante 2020 (até cerca de
+  `{python} fmt_num(q["TED"].loc["2020-01-01":"2020-12-01"].max() / 1e6, 0)` milhões por mês) e caiu
+  de uma vez em jan/2021, logo depois da chegada do Pix (nov/2020); o pico em quantidade (12 meses
+  até `{python} fmt_mes(pico_ted)`) foi inflado pela pandemia. Contra o pico, a quantidade de TEDs
+  está `{python} fmt_pct(-var_ted_q, 0)` abaixo e a de boletos, `{python} fmt_pct(-var_boleto_q, 0)`
+  abaixo (pico em `{python} fmt_mes(pico_boleto)`); em valor real, a TED está
+  `{python} fmt_pct(-A["var_ted_v_pico"], 0)` abaixo do seu pico.
+- **Cheque e DOC** praticamente sumiram: o cheque caiu `{python} fmt_pct(-var_cheque_q19, 0)` em
+  quantidade desde 2019, e o DOC foi descontinuado.
 
 ## Como foi calculado
 
 - Fonte: BC, Estatísticas de Meios de Pagamento (`MPV_DadosAbertos`, série mensal). Na fonte,
-  quantidade vem em milhares e valor em R$ milhões; aqui, convertidos para unidades.
+  quantidade vem em milhares e valor em R\$ milhões; aqui, convertidos para unidades.
 - Somas móveis de 12 meses, para tirar a sazonalidade. Valores a preços de
   `{python} mes_base_ipca()` (IPCA).
+- Base de comparação: 12 meses de jan a dez/2019, antes do Pix e da pandemia.
 - O Pix desta série inclui o Pix liquidado dentro do próprio banco; por isso é maior que o das
-  outras tabelas do relatório (o Pix do SPI foi, em média, `{python} fmt_pct(sh_spi, 0)` do total
+  outras tabelas do estudo (o Pix do SPI foi, em média, `{python} fmt_pct(sh_spi, 0)` do total
   desta série nos últimos 12 meses).
 
 ## Limites
 
-- **Sem recorte PF/PJ**: a série mistura pessoas e empresas. Não dá para dizer quanto do boleto
-  é pago por empresas, nem se o Pix B2B especificamente tirou espaço do boleto.
+- **Sem recorte PF/PJ**: nem a série mensal nem a trimestral do BC separam pessoas e empresas.
+  Não dá para dizer quanto do boleto é pago por empresas, nem se o Pix entre empresas
+  especificamente tirou espaço do boleto ou da TED.
 - **Correlação, não causa**: a queda da TED coincide com a chegada do Pix, mas a série não diz
   quem migrou para quê.
-- Boleto não é crédito: o "prazo" do boleto é negociado entre vendedor e comprador e não aparece
+- **Boleto não é crédito**: o prazo do boleto é negociado entre vendedor e comprador e não aparece
   nestes dados.
+- Valor movimentado não é renda nem caixa.
