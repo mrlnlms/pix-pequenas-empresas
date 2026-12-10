@@ -454,24 +454,28 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p>Usado nos capítulos <a href="./analises/02-empresas-pagando.html">2</a>, <a href="./analises/03-valor-tipico.html">3</a>, <a href="./analises/04-pressao-caixa.html">4</a>, <a href="./analises/05-ritmo-adocao.html">5</a>, <a href="./analises/06-sazonalidade.html">6</a>, <a href="./analises/07-destino-finalidade.html">7</a>, <a href="./analises/08-mesma-titularidade.html">8</a>, <a href="./analises/10-demanda-sem-credito.html">10</a>, <a href="./analises/12-fraudes.html">12</a>.</p>
 <p>Links: <a href="https://dadosabertos.bcb.gov.br/dataset/pix">catálogo</a> · <a href="https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/documentacao">documentação da API</a> · <a href="https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/aplicacao#!/">navegador de dados</a> · <a href="https://www.bcb.gov.br/estabilidadefinanceira/estatisticaspix">página do BC</a></p>
+<hr>
 </section>
 <section id="juros" class="level4">
 <h4 class="anchored" data-anchor-id="juros">Taxas de juros por instituição</h4>
 <p>Taxa média cobrada por cada instituição financeira, por modalidade de crédito, calculada sobre janelas móveis de 5 dias úteis. Usamos as modalidades PJ (capital de giro, cheque especial, conta garantida, desconto de duplicatas e de cheques, antecipação de faturas de cartão, vendor) e, para comparação, as de PF. Como as janelas vizinhas se sobrepõem, o script baixa uma janela por mês desde nov/2020, mais a mais recente (223 instituições no total).</p>
 <p>Usado no capítulo <a href="./analises/09-preco-credito.html">9</a>.</p>
 <p>Links: <a href="https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito">catálogo</a> · <a href="https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/documentacao">documentação da API</a> · <a href="https://www.bcb.gov.br/estatisticas/txjuros">página do BC</a></p>
+<hr>
 </section>
 <section id="scr" class="level4">
 <h4 class="anchored" data-anchor-id="scr">SCR.data</h4>
 <p>Dados agregados do Sistema de Informações de Créditos (SCR): saldo da carteira ativa, inadimplência e ativo problemático, abertos por UF, tipo de cliente (PF/PJ), porte, modalidade, segmento da instituição e CNAE. Usamos a versão 2, um arquivo zip por ano, só as linhas de clientes PJ. O BC publica cada mês com cerca de 30 dias de defasagem.</p>
 <p>Usado nos capítulos <a href="./analises/09-preco-credito.html">9</a>, <a href="./analises/10-demanda-sem-credito.html">10</a>.</p>
 <p>Links: <a href="https://dadosabertos.bcb.gov.br/dataset/scr_data">catálogo</a> · <a href="https://www.bcb.gov.br/pda/desig/metodologia_versao2.pdf">metodologia (PDF)</a> · <a href="https://www.bcb.gov.br/content/estabilidadefinanceira/scr/scr.data/tutorial.pdf">tutorial (PDF)</a></p>
+<hr>
 </section>
 <section id="meios" class="level4">
 <h4 class="anchored" data-anchor-id="meios">Estatísticas de meios de pagamento</h4>
 <p>Série mensal com quantidade (em milhares) e valor (em R$ milhões) de cada instrumento: Pix, TED, boleto, DOC, TEC e cheque. Não separa PF de PJ e, diferente das tabelas do Pix, inclui o Pix liquidado dentro do mesmo banco. Usada só para comparar instrumentos entre si (capítulo 11).</p>
 <p>Usado no capítulo <a href="./analises/11-substituicao-meios.html">11</a>.</p>
 <p>Links: <a href="https://dadosabertos.bcb.gov.br/dataset/estatisticas-meios-pagamentos">catálogo</a> · <a href="https://olinda.bcb.gov.br/olinda/servico/MPV_DadosAbertos/versao/v1/documentacao">documentação da API</a> · <a href="https://www.bcb.gov.br/estatisticas/spbadendos">página do BC</a></p>
+<hr>
 </section>
 <section id="ipca" class="level4">
 <h4 class="anchored" data-anchor-id="ipca">IPCA (SGS 433)</h4>
