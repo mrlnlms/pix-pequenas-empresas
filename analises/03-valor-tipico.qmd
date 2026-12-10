@@ -47,6 +47,10 @@ evo = (evo["vl_real"] / evo["qtlanliq"]).unstack("porte_rec")
 evo = evo[evo.index >= "2021-07-01"]
 ```
 
+::: {.racional}
+O valor de cada pagamento indica o tamanho das compras que um crédito no momento do Pix teria de cobrir, e com isso o tamanho das parcelas.
+:::
+
 **Resultado.** De `{python} periodo12`, um MEI recebeu em média R$
 `{python} fmt_num(tk_porte.loc["MEI", "De empresas"], 0)` por Pix vindo de outra empresa e R$
 `{python} fmt_num(tk_porte.loc["MEI", "De pessoas"], 0)` por Pix vindo de pessoa. Nas empresas

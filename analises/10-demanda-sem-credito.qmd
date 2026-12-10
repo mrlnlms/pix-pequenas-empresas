@@ -14,16 +14,17 @@ from _comum import (tabela, titulo, ler, fmt_mes, fmt_num, fmt_pct, mapa, SEQUEN
 
 A = cap10()  # número principal: mesmo cálculo da página inicial
 ult_pix, ini_pix, ult_scr, ini_scr = A["ult_pix"], A["ini_pix"], A["ult_scr"], A["ini_scr"]
-d, nac, nac_mp, baixo, alto = A["d"], A["nac"], A["nac_mp"], A["baixo"], A["alto"]
-d_mp = d.sort_values("razao_mp")
+d, nac, baixo, alto = A["d"], A["nac"], A["baixo"], A["alto"]
+lista = lambda es: ", ".join(titulo(e) for e in es[:-1]) + " e " + titulo(es[-1])
 ```
 
-**Resultado.** No país, o saldo de crédito das empresas equivale a
-`{python} fmt_pct(nac, 1)` do que elas pagaram via Pix em 12 meses. Os estados com menos crédito
-para o que movimentam são `{python} ", ".join(titulo(e) for e in baixo["estado"])` (de
-`{python} fmt_pct(baixo["razao"].iloc[0], 1)` a `{python} fmt_pct(baixo["razao"].iloc[-1], 1)`); no
-outro extremo, `{python} titulo(alto["estado"].iloc[0])` chega a
-`{python} fmt_pct(alto["razao"].iloc[0], 1)`.
+::: {.racional}
+Onde as empresas movimentam muito dinheiro e tomam pouco crédito, pode haver espaço para um crédito ligado ao pagamento.
+:::
+
+**Resultado.** Em relação ao que movimentam via Pix, as empresas tomam menos crédito em
+`{python} lista(A["menos"])`, e mais em `{python} lista(A["mais"])`. O dado não permite isolar as
+pequenas empresas.
 
 ::: {.panel-tabset}
 
@@ -31,21 +32,16 @@ outro extremo, `{python} titulo(alto["estado"].iloc[0])` chega a
 
 ```{python}
 #| label: fig-uf
-#| fig-cap: "Saldo de crédito ÷ Pix pago por empresas em 12 meses, por estado. Azul: crédito de todas as empresas; laranja: só micro e pequenas. Fonte: BC, Transações Pix por Município; BC, SCR.data."
+#| fig-cap: "Saldo médio de crédito das empresas (estoque) ÷ Pix pago por empresas em 12 meses (fluxo), por estado. Linha: Brasil. Serve para comparar estados, não é taxa. Fonte: BC, Transações Pix por Município; BC, SCR.data."
 fig, ax = plt.subplots(figsize=(8, 6.4))
 y = np.arange(len(d))
-for yy, (_, r) in zip(y, d.iterrows()):
-    ax.plot([r["razao_mp"], r["razao"]], [yy, yy], color="#e3e3e3", zorder=1)
-ax.scatter(d["razao"], y, s=36, color=AZUL, zorder=3, label="Todas as empresas")
-ax.scatter(d["razao_mp"], y, s=36, color=LARANJA, zorder=3, label="Micro e pequenas")
+ax.scatter(d["razao"], y, s=36, color=AZUL, zorder=3)
 ax.axvline(nac, color=AZUL, linewidth=0.8, alpha=0.5)
-ax.axvline(nac_mp, color=LARANJA, linewidth=0.8, alpha=0.5)
 ax.set_yticks(y, d["estado"].map(titulo))
 ax.xaxis.set_major_formatter(mtick.PercentFormatter(1.0, decimals=0))
 ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
 ax.tick_params(axis="y", length=0)
-ax.legend(loc="lower right")
-ax.set_xlabel("Saldo de crédito PJ ÷ Pix pago por empresas (12 meses)")
+ax.set_xlabel("Saldo médio de crédito (estoque) ÷ Pix pago em 12 meses (fluxo)")
 plt.show()
 ```
 
@@ -62,6 +58,9 @@ plt.show()
 
 ## Dados
 
+A última coluna divide o crédito das micro e pequenas pelo Pix de todas as empresas. As bases são
+diferentes; não use para comparar estados.
+
 ```{python}
 #| label: tbl-uf
 #| tbl-cap: "Crédito e Pix das empresas por estado. Fonte: BC, Transações Pix por Município; BC, SCR.data."
@@ -70,7 +69,7 @@ t = pd.DataFrame({
     "Pix pago por empresas, 12 meses (R$ bi)": (d["vl_pagadorpj"] / 1e9).map(lambda v: fmt_num(v, 0)),
     "Saldo de crédito PJ (R$ bi)": (d["carteira"] / 1e9).map(lambda v: fmt_num(v, 1)),
     "Crédito ÷ Pix": d["razao"].map(lambda v: fmt_pct(v, 1)),
-    "Micro e pequenas: crédito ÷ Pix": d["razao_mp"].map(lambda v: fmt_pct(v, 1)),
+    "Crédito das micro e pequenas ÷ Pix de todas (bases diferentes)": d["razao_mp"].map(lambda v: fmt_pct(v, 1)),
 })
 tabela(t, index=False)
 ```
@@ -81,10 +80,10 @@ tabela(t, index=False)
 
 ## Interpretação
 
-- **Para o recorte das micro e pequenas, a ordem muda**: os menores valores ficam em
-  `{python} ", ".join(titulo(e) for e in d_mp["estado"].head(3))`
-  (`{python} ", ".join(fmt_pct(v, 1) for v in d_mp["razao_mp"].head(3))`). O Pix não tem recorte de
-  porte, então nesses estados o denominador inclui as grandes empresas sediadas lá.
+- **Sem recorte das pequenas empresas.** O Pix por município não separa as empresas por porte.
+  Dividir o crédito das micro e pequenas pelo Pix de todas as empresas misturaria bases: estados
+  onde estão as sedes de grandes empresas teriam a razão puxada para baixo pelo Pix delas, não
+  por falta de crédito às pequenas. Por isso o capítulo compara só o conjunto das empresas.
 - Estados em que a razão é baixa têm muito dinheiro saindo via Pix e pouco saldo de crédito. Uma
   hipótese é que haja lugar para mais crédito ali; os dados não mostram se existe demanda, só que
   o crédito tomado é pequeno em relação ao que as empresas movimentam (ver a aba Limites de análise).
@@ -102,12 +101,15 @@ tabela(t, index=False)
 ## Limites de análise
 
 - **Cruzamento só por estado.** O SCR não abre por município.
-- **Fluxo contra estoque.** Uma empresa pode pagar o mesmo valor várias vezes no ano via Pix;
-  o crédito é saldo. A comparação é relativa entre estados, não absoluta.
-- **Sede contra cadastro.** O SCR usa a UF da sede; o Pix por município usa o cadastro do
-  pagador. Empresas com filiais em vários estados distorcem os dois lados.
-- **Pix sem porte**: a razão das micro e pequenas divide o crédito delas pelo Pix de todas as
-  empresas.
+- **Estoque contra fluxo.** Uma empresa pode pagar o mesmo valor várias vezes no ano via Pix;
+  o crédito é saldo. A razão serve para comparar estados entre si, não é taxa de uso de crédito.
+- **Sede contra cadastro.** O SCR atribui o crédito à UF da sede; o Pix por município usa o
+  município de cadastro do pagador. Estados com muitas sedes de grandes empresas ficam
+  distorcidos.
+- **Pix sem porte.** O dado de Pix não separa as empresas por porte; não dá para isolar as
+  pequenas.
+- **Períodos.** O Pix vai até `{python} fmt_mes(ult_pix)`; o SCR, até `{python} fmt_mes(ult_scr)`.
+  Os dois são janelas de 12 meses que não coincidem por inteiro.
 - O Pix das empresas inclui transferências entre contas próprias (a tabela por município não
   separa).
 - Valor movimentado não é renda nem caixa.

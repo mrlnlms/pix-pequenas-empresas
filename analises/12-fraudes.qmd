@@ -44,6 +44,10 @@ aceita_sobre_contest12 = u12["Qtdecontestacoesaceitas"].sum() / u12["QtdePixcont
 periodo12 = A["periodo12"]
 ```
 
+::: {.racional}
+Um crédito usado no momento do Pix herda os riscos do Pix: um golpe que não é recuperado continua gerando parcelas para quem pagou.
+:::
+
 **Resultado.** De `{python} periodo12`, houve `{python} fmt_num(taxa12, 1)` contestações por
 fraude aceitas a cada 100 mil Pix (contra `{python} fmt_num(taxa12_ant, 1)` nos 12 meses
 anteriores), e só `{python} fmt_pct(dev12, 0)` do valor dessas fraudes voltou ao pagador.

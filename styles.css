@@ -36,3 +36,11 @@ main > .cell:has(table th:nth-child(5)) {
       1fr [screen-end-inset] 1.5em [screen-end] !important;
   }
 }
+
+/* Racional da pergunta: logo abaixo do título de cada capítulo, discreto para não competir com o
+   Resultado. */
+.racional {
+  font-size: 0.95em;
+  color: #5f6368;
+  margin-bottom: 1.2em;
+}

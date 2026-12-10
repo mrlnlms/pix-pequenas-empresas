@@ -60,6 +60,10 @@ p2b_para_mei = mei_pj.loc[mei_pj["naturezarel"] == "P2B", "vllanliq"].sum()
 rec_mei_total = mei_pj["vllanliq"].sum()
 ```
 
+::: {.racional}
+Transferências entre contas da própria empresa não são pagamento a terceiros. Sem separá-las, o mercado de pagamentos entre empresas parece maior do que é.
+:::
+
 **Resultado.** De `{python} periodo12`, `{python} fmt_pct(A["sh_b2b_s"], 0)` do valor do Pix
 entre empresas (R$ `{python} fmt_num(vl_b2b_s / 1e12, 1)` trilhões) foi a empresa transferindo
 para outra conta sua. Mas o dado **não mostra a mistura entre pessoa e empresa**: a marca de

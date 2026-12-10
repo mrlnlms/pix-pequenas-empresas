@@ -29,6 +29,10 @@ sh_spi = (comp["spi"] / comp["mpv"]).iloc[-12:].mean()
 FONTE = "Fonte: BC, Estatísticas de Meios de Pagamento."
 ```
 
+::: {.racional}
+Saber o que o Pix já substituiu e o que resiste mostra com quais formas de pagar depois um crédito parcelado no Pix teria de competir.
+:::
+
 **Resultado.** Do boleto, não: nos 12 meses até `{python} fmt_mes(ult)`, foram pagos
 `{python} fmt_pct(A["var_boleto_q19"], 0)` mais boletos que em 2019, e o valor real pago por boleto
 subiu `{python} fmt_pct(A["var_boleto_v19"], 0)`. Da TED, só nas transferências pequenas: a

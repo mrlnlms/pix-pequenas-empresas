@@ -43,6 +43,10 @@ reg = t12[(t12["pag_regiao"] != "Nao informado") & (t12["rec_regiao"] != "Nao in
 mesma_reg = reg.loc[reg["pag_regiao"].astype(str) == reg["rec_regiao"].astype(str), "valor"].sum() / reg["valor"].sum()
 ```
 
+::: {.racional}
+Um crédito para pagar fornecedores depende de quanto do que as empresas pagam via Pix vai, de fato, para outras empresas, e não para pessoas ou para elas mesmas.
+:::
+
 **Resultado.** De `{python} periodo12`, `{python} fmt_pct(dest12_sh.loc["Outras empresas", "vllanliq"], 0)`
 do valor pago via Pix por empresas foi para outras empresas — e
 `{python} fmt_pct(dest12_sh.loc["Mesmo titular", "vllanliq"], 0)` foi a própria empresa movendo

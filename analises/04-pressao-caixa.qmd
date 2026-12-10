@@ -43,6 +43,10 @@ por_faixa = g.groupby(faixas, observed=True)[["vl_pagadorpj", "vl_recebedorpj"]]
 por_faixa = por_faixa["vl_pagadorpj"] / por_faixa["vl_recebedorpj"]
 ```
 
+::: {.racional}
+Um crédito parcelado atua na saída de dinheiro. Onde as empresas pagam via Pix mais do que recebem, essa saída pesa mais no que elas movimentam.
+:::
+
 **Resultado.** No Brasil como um todo, as empresas pagam e recebem praticamente o mesmo via Pix
 (razão `{python} fmt_num(razao_nac, 2)` de `{python} periodo12`), mas em
 `{python} fmt_pct(sh_mun_paga_mais, 0)` dos municípios as empresas locais pagaram mais do que

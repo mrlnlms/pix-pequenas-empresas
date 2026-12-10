@@ -252,8 +252,9 @@ def cap10() -> dict:
     d = d.sort_values("razao")
     return {"ult_pix": ult_pix, "ini_pix": ini_pix, "ult_scr": ult_scr, "ini_scr": ini_scr, "d": d,
             "nac": d["carteira"].sum() / d["vl_pagadorpj"].sum(),
-            "nac_mp": d["carteira_mp"].sum() / d["vl_pagadorpj"].sum(),
-            "baixo": d.head(5), "alto": d.tail(5).iloc[::-1]}
+            "baixo": d.head(5), "alto": d.tail(5).iloc[::-1],
+            # frase do Resultado (capítulo e página inicial): 3 estados no fundo, 2 no topo
+            "menos": d["estado"].head(3).tolist(), "mais": d["estado"].tail(2).iloc[::-1].tolist()}
 
 
 @cache

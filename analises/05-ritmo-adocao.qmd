@@ -59,6 +59,10 @@ aviso_ipca = (f"O IPCA de {fmt_mes(ultimo)} ainda não tinha sido divulgado; ess
               if ultimo > ultimo_ipca else "")
 ```
 
+::: {.racional}
+Um produto que nasce sobre um meio de pagamento em expansão ganha público com o tempo; sobre um meio estabilizado, disputa o público que já existe.
+:::
+
 **Resultado.** Ainda cresce, mas desacelerando: nos 12 meses até `{python} fmt_mes(ultimo)`,
 o número de Pix entre empresas diferentes foi `{python} fmt_pct(g_out.loc[ultimo, "quantidade"])`
 maior que nos 12 meses anteriores — um ano antes, essa alta era de

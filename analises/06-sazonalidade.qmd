@@ -46,6 +46,10 @@ a, b = fmt_pct(pa[topo] - 1, 0), fmt_pct(pa[topo2] - 1, 0)
 txt_topo = f"ficam ambos {a}" if a == b else f"ficam {a} e {b}"
 ```
 
+::: {.racional}
+Se os pagamentos a fornecedores se concentram em certos meses, a oferta de crédito pode ser pensada para esses momentos.
+:::
+
 **Resultado.** Nos pagamentos a outras empresas, já sem as transferências entre contas próprias e
 corrigidos pelo número de dias úteis, `{python} nome_mes(topo)` e `{python} nome_mes(topo2)`
 `{python} txt_topo` acima do normal, e

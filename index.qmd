@@ -28,6 +28,7 @@ topo6 = f"ficam ambos {x6}" if x6 == y6 else f"ficam {x6} e {y6}"
 fundo6 = fmt_pct(1 - a6["pa"][a6["fundo"]], 0)
 fundo6_carn = fmt_pct(1 - a6["p_carn"].loc[a6["fundo"], "Outras empresas"], 0)
 d7 = a7["dest12_sh"]["vllanliq"]
+lista = lambda es: ", ".join(titulo(e) for e in es[:-1]) + " e " + titulo(es[-1])
 
 def caixa9(m, nome):
     """Taxa da CAIXA e posição dela entre as instituições da modalidade (mesmos valores do cap. 9)."""
@@ -69,7 +70,8 @@ um comportamento observado em entrevistas descreve um nicho ou boa parte do merc
    - Em `{python} fmt_mes(a2["ultimo"])`, `{python} fmt_num(a2["pag_ult"] / 1e6, 1)` milhões de
      empresas pagaram ao menos um Pix (`{python} fmt_pct(a2["pag_ult"] / a2["pag_ano_ant"] - 1, 0)` a
      mais que um ano antes): cerca de `{python} fmt_num(100 * a2["taxa_br"], 0)` a cada 100 empresas
-     ativas num mês típico.
+     ativas num mês típico. É uma aproximação: o BC conta como pagadoras entidades que a Receita não
+     inclui entre as empresas ativas, então a proporção tende a ficar acima da real.
 3. [Qual o valor típico de um Pix por porte e setor?](analises/03-valor-tipico.qmd)
    - Um MEI recebe em média R\$ `{python} fmt_num(a3["tk_porte"].loc["MEI", "De empresas"], 0)` por Pix
      vindo de outra empresa e R\$ `{python} fmt_num(a3["tk_porte"].loc["MEI", "De pessoas"], 0)` por Pix
@@ -114,9 +116,9 @@ risco de fraude que acompanha o meio.
      `{python} caixa9("Capital de giro até 1 ano (PJ)", "capital de giro")`;
      `{python} caixa9("Cheque especial (PJ)", "cheque especial PJ")`.
 10. [Onde as empresas movimentam muito e tomam pouco crédito?](analises/10-demanda-sem-credito.qmd)
-    - Os estados onde as empresas movimentam mais via Pix em relação ao crédito que tomam são
-      `{python} ", ".join(titulo(e) for e in a10["baixo"]["estado"].iloc[:2])` e
-      `{python} titulo(a10["baixo"]["estado"].iloc[2])`.
+    - Em relação ao que movimentam via Pix, as empresas tomam menos crédito em
+      `{python} lista(a10["menos"])`, e mais em `{python} lista(a10["mais"])`. O dado não permite
+      isolar as pequenas empresas.
 11. [O Pix entre empresas cresce à custa do boleto e da TED?](analises/11-substituicao-meios.qmd)
     - Desde 2019, o boleto não perdeu espaço; a TED perdeu as transferências pequenas, não o valor.
       Nos 12 meses até `{python} fmt_mes(a11["ult"])`, foram pagos
@@ -138,7 +140,7 @@ descrevem o conjunto das empresas (ver [Limites gerais](#limites-gerais)).
 Os dados abertos não dizem se existe demanda por um crédito parcelado no Pix. Eles sugerem
 hipóteses que só a pesquisa com usuários pode confirmar:
 
-- **O público é grande e ainda cresce.** Cerca de `{python} fmt_num(100 * a2["taxa_br"], 0)` a
+- **O público é grande e ainda cresce.** Aproximadamente `{python} fmt_num(100 * a2["taxa_br"], 0)` a
   cada 100 empresas ativas pagam via Pix num mês típico, e o número de pagadoras cresceu
   `{python} fmt_pct(a2["pag_ult"] / a2["pag_ano_ant"] - 1, 0)` em um ano.
 - **Se houver necessidade de parcelar, ela tende a ser irregular, não sazonal.** Os pagamentos a

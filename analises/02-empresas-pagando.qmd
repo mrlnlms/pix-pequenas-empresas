@@ -75,11 +75,18 @@ part_q = tot["qt_pagadorpj"] / (tot["qt_pagadorpf"] + tot["qt_pagadorpj"])
 part_v = tot["vl_pagadorpj"] / (tot["vl_pagadorpf"] + tot["vl_pagadorpj"])
 ```
 
+::: {.racional}
+Se poucas empresas pagam via Pix, um crédito atrelado a ele atende um nicho; se muitas pagam, e com frequência, o público possível é amplo.
+:::
+
 **Resultado.** Em `{python} fmt_mes(ultimo)`, `{python} fmt_num(pag_ult / 1e6, 1)` milhões de empresas
 pagaram pelo menos um Pix (`{python} fmt_pct(pag_ult / pag_ano_ant - 1, 0)` a mais que um ano antes).
 De `{python} periodo12`, cada empresa pagadora fez em média `{python} fmt_num(freq_12, 0)` Pix por mês.
 Para cada 100 empresas ativas na Receita, há
-cerca de `{python} fmt_num(100 * taxa_br, 0)` pagando via Pix num mês típico.
+cerca de `{python} fmt_num(100 * taxa_br, 0)` pagando via Pix num mês típico. A comparação é
+aproximada: o BC conta como pagadoras entidades que a Receita não inclui entre as empresas ativas
+(sem fins lucrativos, órgãos públicos, produtores rurais com CNPJ), então essa proporção tende a
+ficar acima da real.
 
 ::: {.panel-tabset}
 

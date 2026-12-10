@@ -83,6 +83,10 @@ inad = u.groupby("porte", observed=True)[["carteira_inadimplencia", "carteira_at
 inad = (inad["carteira_inadimplencia"] / inad["carteira_ativa"]).loc[PORTES]
 ```
 
+::: {.racional}
+O preço do crédito que as empresas já têm à mão é a referência com que um crédito parcelado no Pix vai ser comparado.
+:::
+
 **Resultado.** Na semana de `{python} periodo_janela`, a taxa mediana entre os bancos foi de
 `{python} fmt_num(mediana_giro, 2)`% ao mês no capital de giro de até 1 ano
 (`{python} fmt_pct(ao_ano(mediana_giro), 0)` ao ano) e de `{python} fmt_num(mediana_cheque, 2)`% ao
