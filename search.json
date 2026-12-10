@@ -14,7 +14,7 @@
     "href": "index.html#sobre-o-estudo",
     "title": "Pix e pequenas empresas",
     "section": "Sobre o estudo",
-    "text": "Sobre o estudo\nO ponto de partida foi uma descoberta: o Banco Central publica dados abertos detalhados sobre o Pix, inclusive do lado das empresas, mês a mês desde 2020 e por município. Somados ao cadastro de CNPJ da Receita Federal, às séries de crédito e de meios de pagamento do BC e à população do IBGE, eles permitem olhar o mercado de pequenas empresas no Pix sem depender de dado interno.\nO trabalho é exploratório. Não parte de hipóteses fechadas: faz doze perguntas sobre o mercado em que o Pix parcelado entraria e vê até onde os dados públicos conseguem responder. Serve também de contexto para pesquisas com usuários sobre o tema. As perguntas estão em três blocos, um capítulo por pergunta, e um quarto uso atravessa todos.\nEscala (tamanho do terreno). Quantas pequenas empresas existem e quantas já pagam via Pix todo mês, para saber se um comportamento observado em entrevistas descreve um nicho ou boa parte do mercado.\n\nQuantos MEIs e pequenas empresas ativas existem, onde e em que setores? → capítulo 1\nQuantas empresas pagam via Pix por mês, quanto e com que frequência, por UF e município? → capítulo 2\nQual o valor típico de um Pix por porte e setor? → capítulo 3\nOnde as empresas pagam mais do que recebem via Pix? → capítulo 4\n\nMomento. Se o Pix entre empresas ainda cresce e em que meses o pagamento aperta, para situar a oferta no tempo e não confundir sazonalidade com tendência.\n\nO Pix entre empresas ainda cresce ou estabilizou? → capítulo 5\nHá meses previsíveis de pico de pagamento por empresas? → capítulo 6\nQuanto do Pix das empresas vai para outras empresas, e com que finalidade? → capítulo 7\nQuanto circula entre contas do mesmo titular? → capítulo 8\n\nCompetição. Quanto custam capital de giro, cheque especial e cartão PJ, e o que o Pix já tirou de boleto e TED, para ter uma referência concreta do que o parcelamento substituiria. E o risco de fraude que acompanha o meio.\n\nQuanto custam capital de giro, cheque especial PJ e cartão PJ, por banco? → capítulo 9\nOnde as empresas movimentam muito e tomam pouco crédito? → capítulo 10\nO Pix entre empresas cresce à custa do boleto e da TED? → capítulo 11\nComo evoluem contestações e fraudes no Pix? → capítulo 12\n\nOnde olhar. Atravessa os três blocos: os recortes por UF, município e setor (capítulos 1, 2, 4 e 10) mostram onde há mais pequenas empresas, onde elas pagam mais do que recebem e onde movimentam muito e tomam pouco crédito, o que ajuda a escolher onde olhar com mais atenção.\nOs números descrevem o mercado de pequenas empresas no Pix, não especificamente o MEI pagador: os dados quase nunca isolam o MEI como pagador (ver Limites gerais).",
+    "text": "Sobre o estudo\nO ponto de partida foi uma descoberta: o Banco Central publica dados abertos detalhados sobre o Pix, inclusive do lado das empresas, mês a mês desde 2020 e por município. Somados ao cadastro de CNPJ da Receita Federal, às séries de crédito e de meios de pagamento do BC e à população do IBGE, eles permitem olhar o mercado de pequenas empresas no Pix sem depender de dado interno.\nO trabalho é exploratório. Não parte de hipóteses fechadas: faz doze perguntas sobre o mercado em que o Pix parcelado entraria e vê até onde os dados públicos conseguem responder. Serve também de contexto para pesquisas com usuários sobre o tema. As perguntas estão em três blocos, um capítulo por pergunta, e um quarto uso atravessa todos.\nEscala. Quantas pequenas empresas existem e quantas já pagam via Pix todo mês, para saber se um comportamento observado em entrevistas descreve um nicho ou boa parte do mercado.\n\nQuantos MEIs e pequenas empresas ativas existem, onde e em que setores? → capítulo 1\nQuantas empresas pagam via Pix por mês, quanto e com que frequência, por UF e município? → capítulo 2\nQual o valor típico de um Pix por porte e setor? → capítulo 3\nOnde as empresas pagam mais do que recebem via Pix? → capítulo 4\n\nMomento. Se o Pix entre empresas ainda cresce e em que meses o pagamento aperta, para situar a oferta no tempo e não confundir sazonalidade com tendência.\n\nO Pix entre empresas ainda cresce ou estabilizou? → capítulo 5\nHá meses previsíveis de pico de pagamento por empresas? → capítulo 6\nQuanto do Pix das empresas vai para outras empresas, e com que finalidade? → capítulo 7\nQuanto circula entre contas do mesmo titular? → capítulo 8\n\nCompetição. Quanto custam capital de giro, cheque especial e cartão PJ, e o que o Pix já tirou de boleto e TED, para ter uma referência concreta do que o parcelamento substituiria. E o risco de fraude que acompanha o meio.\n\nQuanto custam capital de giro, cheque especial PJ e cartão PJ, por banco? → capítulo 9\nOnde as empresas movimentam muito e tomam pouco crédito? → capítulo 10\nO Pix entre empresas cresce à custa do boleto e da TED? → capítulo 11\nComo evoluem contestações e fraudes no Pix? → capítulo 12\n\nOnde olhar. Atravessa os três blocos: os recortes por UF, município e setor (capítulos 1, 2, 4 e 10) mostram onde há mais pequenas empresas, onde elas pagam mais do que recebem e onde movimentam muito e tomam pouco crédito, o que ajuda a escolher onde olhar com mais atenção.\nOs números descrevem o mercado de pequenas empresas no Pix, não especificamente o MEI pagador: os dados quase nunca isolam o MEI como pagador (ver Limites gerais).",
     "crumbs": [
       "Apresentação"
     ]
@@ -56,7 +56,7 @@
     "section": "",
     "text": "Leitura\nPergunta. Quantos MEIs e pequenas empresas ativas existem, onde e em que setores?\nResultado. São 25,5 milhões de empresas ativas no Brasil, das quais 13,9 milhões (55%) são MEI e 95% são MEI, micro ou pequenas. Há 65 MEIs para cada mil habitantes.",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>1. Quantos MEIs e pequenas empresas existem, onde e em que setores?</span>"
     ]
   },
@@ -67,7 +67,7 @@
     "section": "",
     "text": "O MEI é a maior parte do universo: 55% das empresas ativas. Por estado, vai de 22 MEIs por mil habitantes (Maranhão) a 92 (Santa Catarina).\nSetores do MEI: comércio; reparação de veículos (23% dos MEIs), transporte, armazenagem e correio (14%) e outras atividades de serviços (11%).\nEste é o universo por trás de qualquer percentual de uma pesquisa com MEIs: a amostra pode ser comparada com estas distribuições por estado e setor.",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>1. Quantos MEIs e pequenas empresas existem, onde e em que setores?</span>"
     ]
   },
@@ -78,7 +78,7 @@
     "section": "Como foi calculado",
     "text": "Como foi calculado\n\nFonte: dados abertos do CNPJ (Receita Federal), arquivo mais recente. Empresa ativa = estabelecimento matriz com situação cadastral “ativa” (uma linha por CNPJ básico; filiais não contam) e natureza jurídica de entidade empresarial. Ficam fora os demais CNPJs ativos: 1.194 mil entidades sem fins lucrativos, 546 mil pessoas físicas com CNPJ (quase todas produtores rurais, concentrados no interior de São Paulo) e 67 mil órgãos públicos.\nMEI: opção pelo MEI vigente na tabela do Simples. Porte das demais: campo de porte da tabela de empresas (microempresa, empresa de pequeno porte, demais).\nMunicípio: o código da Receita foi convertido para o do IBGE por UF e nome (57.966 empresas ficaram sem município, inclusive as do exterior).\nSetor: seção CNAE da atividade principal da matriz.\nPopulação: IBGE, estimativa 2026.",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>1. Quantos MEIs e pequenas empresas existem, onde e em que setores?</span>"
     ]
   },
@@ -89,7 +89,7 @@
     "section": "Limites",
     "text": "Limites\n\n“Ativa” no cadastro não quer dizer operando: muitas empresas ativas não têm movimento. O capítulo 2 compara com as que pagam via Pix.\nNão diz de que banco cada empresa é cliente.\nO porte da Receita é declaratório (enquadramento) e não se atualiza com o faturamento real.",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>1. Quantos MEIs e pequenas empresas existem, onde e em que setores?</span>"
     ]
   },
@@ -100,7 +100,7 @@
     "section": "",
     "text": "Leitura\nPergunta. Quantas empresas pagam via Pix por mês, quanto e com que frequência?\nResultado. Em nov/2026, 13,5 milhões de empresas pagaram pelo menos um Pix (16% a mais que um ano antes). De dez/2025 a nov/2026, cada empresa pagadora fez em média 75 Pix por mês, somando R$ 151 mil. Para cada 100 empresas ativas na Receita, há cerca de 50 pagando via Pix num mês típico.",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>2. Quantas empresas pagam via Pix por mês?</span>"
     ]
   },
@@ -111,7 +111,7 @@
     "section": "",
     "text": "Cerca de metade das empresas ativas paga via Pix num mês típico, e a base de pagadoras ainda cresce. A frequência também subiu: de 19 Pix por empresa pagadora em nov/2021 para 74 em nov/2026.\nPor estado, a razão entre pagadoras e ativas vai de 43% (Rio de Janeiro) a 58% (Rondônia).\nO valor médio por empresa pagadora (R$ 151 mil por mês) é puxado pelas grandes; a mediana seria muito menor, mas a tabela não permite calcular.",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>2. Quantas empresas pagam via Pix por mês?</span>"
     ]
   },
@@ -122,7 +122,7 @@
     "section": "Como foi calculado",
     "text": "Como foi calculado\n\nEmpresas pagadoras: QT_PES_PagadorPJ de TransacoesPixPorMunicipio (quantidade de pessoas jurídicas pagadoras no mês), somada entre municípios. Frequência = QT_PagadorPJ ÷ QT_PES_PagadorPJ (razão de somas).\nEmpresas ativas: matrizes de entidades empresariais com situação “ativa” na base do CNPJ (capítulo 1).\nRazão pagadoras ÷ ativas: média mensal das pagadoras nos últimos 12 meses ÷ ativas no cadastro mais recente.\nValores ao longo do tempo a preços de out/2026 (IPCA).",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>2. Quantas empresas pagam via Pix por mês?</span>"
     ]
   },
@@ -133,7 +133,7 @@
     "section": "Limites",
     "text": "Limites\n\nA razão pagadoras ÷ ativas é aproximada: o BC não diz se conta o CNPJ completo (cada filial) ou o CNPJ básico; a Receita aqui conta só matrizes (contando as filiais, o total de CNPJs ativos sobe 5%). As pagadoras do BC provavelmente incluem também entidades sem fins lucrativos, órgãos públicos e produtores rurais com CNPJ, que ficaram fora do denominador; a razão tende a estar um pouco acima da real. Use para comparar lugares, não como taxa exata.\nMEI misturado com as demais empresas: o lado pagador não tem recorte de porte.\nUma empresa que paga em mais de um mês conta em cada mês; a soma de municípios assume que cada empresa aparece só no município do seu cadastro.\nValor movimentado não é renda nem caixa.",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>2. Quantas empresas pagam via Pix por mês?</span>"
     ]
   },
@@ -144,7 +144,7 @@
     "section": "",
     "text": "Leitura\nPergunta. Qual o valor típico de um Pix recebido por empresas, por porte e setor?\nResultado. De dez/2025 a nov/2026, um MEI recebeu em média R$ 679 por Pix vindo de outra empresa e R$ 117 por Pix vindo de pessoa. Nas empresas médias e grandes, o Pix vindo de outra empresa tem média de R$ 4.847.",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>3. Qual o valor típico de um Pix por porte e setor?</span>"
     ]
   },
@@ -155,7 +155,7 @@
     "section": "",
     "text": "O Pix de empresa para MEI é pequeno: média de R$ 679, contra R$ 1.788 nas demais microempresas e R$ 2.595 nas de pequeno porte.\nPix de pessoa para empresa é de varejo em todos os portes: entre R$ 94 e R$ 122 em média.\nVaria muito por setor: entre as pequenas empresas, o Pix vindo de outra empresa vai de R$ 483 (alojamento e alimentação) a R$ 5.182 (construção).\nPara o Pix Parcelado PJ, a leitura útil é a ordem de grandeza: o MEI pagador provavelmente paga a fornecedores de porte variado, então o valor que ele paga não é nenhuma destas médias isoladas — e a tabela não mostra o lado de quem paga.",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>3. Qual o valor típico de um Pix por porte e setor?</span>"
     ]
   },
@@ -166,7 +166,7 @@
     "section": "Como foi calculado",
     "text": "Como foi calculado\n\nFonte: CnaePorteRecebedor. Valor médio = soma do valor ÷ soma da quantidade (razão de somas), sem as transferências entre contas do mesmo titular (capítulo 8).\n“De empresas” = natureza B2B; “De pessoas” = P2B. Porte e setor (seção CNAE) são de quem recebe. MEI separado das demais microempresas pelo campo mei.\nComparação entre portes e setores num mesmo período: valores nominais. Evolução: a preços de out/2026 (IPCA).",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>3. Qual o valor típico de um Pix por porte e setor?</span>"
     ]
   },
@@ -177,7 +177,7 @@
     "section": "Limites",
     "text": "Limites\n\nÉ média, não mediana: a tabela é agregada, não dá para saber a distribuição. Poucos Pix muito grandes puxam a média para cima.\nValor de quem recebe, não de quem paga. A tabela não informa o porte nem o setor do pagador; o MEI como pagador não aparece.\nSetores pela seção CNAE, com nomes abreviados.",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>3. Qual o valor típico de um Pix por porte e setor?</span>"
     ]
   },
@@ -188,7 +188,7 @@
     "section": "",
     "text": "Leitura\nPergunta. Onde as empresas pagam mais do que recebem via Pix?\nResultado. No Brasil como um todo, as empresas pagam e recebem praticamente o mesmo via Pix (razão 1,00 de dez/2025 a nov/2026), mas em 59% dos municípios as empresas locais pagaram mais do que receberam. Por estado, a razão vai de 0,55 (Distrito Federal) a 1,11 (Santa Catarina).",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>4. Onde as empresas pagam mais do que recebem via Pix?</span>"
     ]
   },
@@ -199,7 +199,7 @@
     "section": "",
     "text": "Por tamanho de município, a razão é: até 20 mil 1,05; 20 a 100 mil 1,06; 100 a 500 mil 1,07; mais de 500 mil 0,95. A mediana dos municípios é 1,03, e os municípios em que as empresas pagam mais do que recebem somam 59% da população.\nOnde a razão fica abaixo de 1, as empresas locais recebem via Pix mais do que pagam. Os dados não dizem por quê; o setor das empresas de cada município (capítulo 1, base da Receita) pode ajudar a explicar.\nPara o Pix Parcelado PJ, os municípios em vermelho são candidatos a lugares onde o Pix de saída das empresas é relativamente grande — um Pix parcelado atua justamente na saída. Mas a razão não diz que essas empresas estão apertadas: ver limites.",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>4. Onde as empresas pagam mais do que recebem via Pix?</span>"
     ]
   },
@@ -210,7 +210,7 @@
     "section": "Como foi calculado",
     "text": "Como foi calculado\n\nFonte: TransacoesPixPorMunicipio, colunas VL_PagadorPJ e VL_RecebedorPJ somadas nos últimos 12 meses (razão de somas). O município é o do cadastro de quem paga ou recebe; a soma de todos os municípios bate com os totais nacionais de EstatisticasTransacoesPix.\nO registro “Não informado” (0,3% do valor pago por empresas) fica fora do mapa e das tabelas.\nNo mapa, a escala é cortada em 0,6 e 1,4 para que poucos municípios extremos não apaguem as cores dos demais.\nPopulação: IBGE, estimativa 2026.",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>4. Onde as empresas pagam mais do que recebem via Pix?</span>"
     ]
   },
@@ -221,7 +221,7 @@
     "section": "Limites",
     "text": "Limites\n\nPix é só parte do caixa: uma empresa que recebe por cartão ou boleto e paga por Pix aparece “pagando mais” sem estar apertada. A razão mede o lado Pix, não o saldo de caixa.\nTransferências entre contas próprias entram nos dois lados: a tabela por município não separa mesma titularidade. Se as contas da mesma empresa estão cadastradas no mesmo município, elas se anulam na razão; filiais em municípios diferentes não se anulam.\nEmpresa é um bloco só: sem recorte de porte por município. Municípios pequenos têm poucas empresas e a razão oscila mais.\nValor movimentado não é renda nem caixa.",
     "crumbs": [
-      "Tamanho do terreno",
+      "Escala",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>4. Onde as empresas pagam mais do que recebem via Pix?</span>"
     ]
   },
