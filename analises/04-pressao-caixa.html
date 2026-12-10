@@ -312,7 +312,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p><strong>Pergunta.</strong> Onde as empresas pagam mais do que recebem via Pix?</p>
-<p><strong>Resultado.</strong> No Brasil como um todo, as empresas pagam e recebem praticamente o mesmo via Pix (razão 1,00 de dez/2025 a nov/2026), mas em 59% dos municípios as empresas locais pagaram mais do que receberam. Por estado, a razão vai de 0,55 (Distrito Federal) a 1,11 (Santa Catarina).</p>
+<p><strong>Resultado.</strong> No Brasil como um todo, as empresas pagam e recebem praticamente o mesmo via Pix (razão 1,00 de dez/2025 a nov/2026), mas em 59% dos municípios as empresas locais pagaram mais do que receberam (59% ponderando pela população, 58% pelo número de empresas). Por estado, a razão vai de 0,55 (Distrito Federal) a 1,11 (Santa Catarina).</p>
 <div id="cell-fig-mapa" class="cell page-columns page-full" data-execution_count="2">
 <div class="cell-output cell-output-display page-columns page-full">
 <div id="fig-mapa" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -321,7 +321,7 @@ ul.task-list li input[type="checkbox"] {
 <img src="04-pressao-caixa_files/figure-html/fig-mapa-output-1.png" width="856" height="753" class="figure-img column-page">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mapa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;1: Valor pago via Pix por empresas do município ÷ valor recebido por elas, últimos 12 meses. Vermelho: pagam mais do que recebem; azul: recebem mais.
+Figura&nbsp;1: Valor pago via Pix por empresas do município ÷ valor recebido por elas, últimos 12 meses. Vermelho: pagam mais do que recebem; azul: recebem mais. Fonte: BC, Transações Pix por Município.
 </figcaption>
 </figure>
 </div>
@@ -332,10 +332,10 @@ Figura&nbsp;1: Valor pago via Pix por empresas do município ÷ valor recebido p
 <div id="fig-uf" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
 <div aria-describedby="fig-uf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="04-pressao-caixa_files/figure-html/fig-uf-output-1.png" width="1183" height="782" class="figure-img column-page">
+<img src="04-pressao-caixa_files/figure-html/fig-uf-output-1.png" width="1183" height="811" class="figure-img column-page">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-uf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;2: Valor pago ÷ valor recebido via Pix por empresas, por estado (últimos 12 meses).
+Figura&nbsp;2: Valor pago ÷ valor recebido via Pix por empresas, por estado (últimos 12 meses). Fonte: BC, Transações Pix por Município.
 </figcaption>
 </figure>
 </div>
@@ -501,7 +501,8 @@ Tabela&nbsp;1: Municípios com 100 mil habitantes ou mais: os 10 em que as empre
 <section id="leitura" class="level2">
 <h2 class="anchored" data-anchor-id="leitura">Leitura</h2>
 <ul>
-<li><strong>Por tamanho de município</strong>, a razão é: até 20 mil 1,05; 20 a 100 mil 1,06; 100 a 500 mil 1,07; mais de 500 mil 0,95. A mediana dos municípios é 1,03, e os municípios em que as empresas pagam mais do que recebem somam 59% da população.</li>
+<li><strong>Por tamanho de município</strong>, a razão é: até 20 mil 1,05; 20 a 100 mil 1,06; 100 a 500 mil 1,07; mais de 500 mil 0,95. A mediana dos municípios é 1,03.</li>
+<li><strong>Não é efeito de sede de empresa em capital.</strong> A proporção quase não muda quando os municípios são ponderados pela população (59%) ou pelo número de empresas (58%). Há um efeito pequeno na direção esperada: somadas, as empresas das capitais recebem um pouco mais do que pagam (razão 0,96), e as do interior pagam um pouco mais (1,04).</li>
 <li><strong>Onde a razão fica abaixo de 1</strong>, as empresas locais recebem via Pix mais do que pagam. Os dados não dizem por quê; o setor das empresas de cada município (capítulo 1, base da Receita) pode ajudar a explicar.</li>
 <li>Para o Pix Parcelado PJ, os municípios em vermelho são candidatos a lugares onde o Pix de saída das empresas é relativamente grande — um Pix parcelado atua justamente na saída. Mas a razão não diz que essas empresas estão apertadas: ver limites.</li>
 </ul>
@@ -512,7 +513,8 @@ Tabela&nbsp;1: Municípios com 100 mil habitantes ou mais: os 10 em que as empre
 <li>Fonte: <code>TransacoesPixPorMunicipio</code>, colunas <code>VL_PagadorPJ</code> e <code>VL_RecebedorPJ</code> somadas nos últimos 12 meses (razão de somas). O município é o do cadastro de quem paga ou recebe; a soma de todos os municípios bate com os totais nacionais de <code>EstatisticasTransacoesPix</code>.</li>
 <li>O registro “Não informado” (0,3% do valor pago por empresas) fica fora do mapa e das tabelas.</li>
 <li>No mapa, a escala é cortada em 0,6 e 1,4 para que poucos municípios extremos não apaguem as cores dos demais.</li>
-<li>População: IBGE, estimativa 2026.</li>
+<li>População: IBGE, estimativa 2026. Empresas: ativas no cadastro da Receita (capítulo 1).</li>
+<li>Proporção ponderada = soma da população (ou das empresas) dos municípios em que as empresas pagam mais do que recebem ÷ total. Capitais e interior: razão de somas de cada grupo.</li>
 </ul>
 </section>
 <section id="limites" class="level2">

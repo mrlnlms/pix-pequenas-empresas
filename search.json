@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Pix e pequenas empresas",
     "section": "",
-    "text": "Apresentação\nEste estudo reúne dados públicos sobre pequenas empresas no Pix para dimensionar o mercado de um crédito parcelado no momento do pagamento: a empresa faz um Pix, parcela o valor, e quem recebe vê um pagamento comum, à vista.\nAs análises respondem a doze perguntas, organizadas em três blocos (escala, momento e competição), e servem de contexto para pesquisas com usuários sobre o tema. O público de interesse é o MEI e a pequena empresa no papel de pagador. Como os dados públicos raramente isolam esse público, os resultados descrevem o conjunto das empresas, e cada capítulo indica quando um recorte por porte é possível.\nA série Geografia do Pix, do FGV Cemif, usa as mesmas estatísticas do BC e já cobre o lado da pessoa física (adesão, transações por usuário e valor médio por região, estado e município); o relatório de setembro de 2026 passa a incluir a participação de pessoas jurídicas nas transações. Este estudo acrescenta as empresas no papel de pagadoras, a separação entre pagamentos a outras empresas e transferências entre contas do mesmo titular, o preço do crédito por banco e o cruzamento com a carteira de crédito do SCR. A comparação está nos capítulos sobre empresas pagadoras e ritmo de adoção.",
+    "text": "Apresentação\nEste estudo reúne dados públicos sobre pequenas empresas no Pix para dimensionar o mercado de um crédito parcelado no momento do pagamento: a empresa faz um Pix, parcela o valor, e quem recebe vê um pagamento comum, à vista.\nAs análises respondem a doze perguntas, organizadas em três blocos (escala, momento e competição), e servem de contexto para pesquisas com usuários sobre o tema. O público de interesse é o MEI e a pequena empresa no papel de pagador. Como os dados públicos raramente isolam esse público, os resultados descrevem o conjunto das empresas, e cada capítulo indica quando um recorte por porte é possível.\nO estudo complementa a série Geografia do Pix, do FGV Cemif, olhando as empresas no papel de pagadoras.",
     "crumbs": [
       "Apresentação"
     ]
@@ -14,7 +14,17 @@
     "href": "index.html#principais-achados",
     "title": "Pix e pequenas empresas",
     "section": "Principais achados",
-    "text": "Principais achados\nEscala\n\nHá 25,5 milhões de empresas ativas no Brasil; 55% são MEI e 95% são MEI, micro ou pequenas.\nEm nov/2026, 13,5 milhões de empresas pagaram ao menos um Pix (16% a mais que um ano antes): cerca de 50 a cada 100 empresas ativas num mês típico.\nUm MEI recebe em média R$ 679 por Pix vindo de outra empresa e R$ 117 por Pix vindo de pessoa.\nNo país, as empresas pagam e recebem quase o mesmo via Pix (razão 1,00), mas em 59% dos municípios as empresas locais pagam mais do que recebem.\n\nMomento\n\nO número de Pix entre empresas diferentes cresceu 45% nos 12 meses até nov/2026, contra 49% um ano antes: ainda cresce, mas desacelera.\nNos pagamentos a outras empresas, corrigidos por dias úteis, nov e dez ficam ambos 7% acima do normal; o calendário pesa menos do que o total de pagamentos sugere.\nDo valor pago via Pix por empresas, 35% vai para outras empresas e 46% é a empresa movendo dinheiro entre contas suas.\n56% do valor do Pix entre empresas (R$ 10,4 trilhões em 12 meses) é transferência entre contas do mesmo titular; o dado não mostra a mistura entre o CPF do dono e o CNPJ do MEI.\n\nCompetição\n\nA taxa mediana entre os bancos é de 2,36% ao mês no capital de giro de até 1 ano e de 9,85% ao mês (209% ao ano) no cheque especial PJ; cartão de crédito PJ não tem taxa publicada.\nO saldo de crédito das empresas equivale a 12,6% do que elas pagam via Pix em 12 meses; Paraíba tem a menor relação (8,8%).\nO Pix tomou o lugar da TED (57% abaixo do pico), mas quase não do boleto (6% abaixo do pico), o formato natural do “compra agora, paga depois” entre empresas.\nHouve 4,2 contestações por fraude aceitas a cada 100 mil Pix em 12 meses, e só 12% do valor dessas fraudes voltou ao pagador.\n\nLimite central: os dados públicos quase nunca isolam o MEI como pagador. Os números acima descrevem o conjunto das empresas (ver Limites gerais).",
+    "text": "Principais achados\nEscala\n\nHá 25,5 milhões de empresas ativas no Brasil; 55% são MEI e 95% são MEI, micro ou pequenas.\nEm nov/2026, 13,5 milhões de empresas pagaram ao menos um Pix (16% a mais que um ano antes): cerca de 50 a cada 100 empresas ativas num mês típico.\nUm MEI recebe em média R$ 679 por Pix vindo de outra empresa e R$ 117 por Pix vindo de pessoa. É o MEI recebendo, não pagando: os dados não mostram o lado de quem paga, e este número é a única pista pública do valor que circula entre empresas pequenas.\nNo país, as empresas pagam e recebem quase o mesmo via Pix (razão 1,00), mas em 59% dos municípios as empresas locais pagam mais do que recebem.\n\nMomento\n\nO número de Pix entre empresas diferentes cresceu 45,1% nos 12 meses até nov/2026, contra 48,6% um ano antes: ainda cresce, mas desacelera.\nNos pagamentos a outras empresas (sem contas próprias, por dia útil), há um pico modesto no fim do ano: nov e dez ficam ambos 7% acima do normal. O vale é fev, 9% abaixo (3% quando o Carnaval conta como dia não útil).\nDo valor pago via Pix por empresas em 12 meses, 46% é a empresa movendo dinheiro entre contas suas, 35% vai para outras empresas, 18% para pessoas e 1% para o governo.\n\nCompetição\n\nDesde 2019, o boleto não perdeu espaço; a TED perdeu as transferências pequenas, não o valor. Nos 12 meses até out/2026, foram pagos 32% mais boletos que em 2019, com valor real 30% maior; a TED caiu 24% em quantidade, mas subiu 41% em valor real. A série não separa o que é pago por empresas.\nA taxa mediana entre os bancos é de 2,36% ao mês no capital de giro de até 1 ano e de 9,85% ao mês (209% ao ano) no cheque especial PJ; cartão de crédito PJ não tem taxa publicada. Na CAIXA: 2,42% ao mês no capital de giro (31ª menor taxa entre 59 instituições); 15,11% ao mês no cheque especial PJ (26ª menor taxa entre 31 instituições).\nOs estados onde as empresas movimentam mais via Pix em relação ao crédito que tomam são Paraíba, São Paulo e Maranhão.\nHouve 4,2 contestações por fraude aceitas a cada 100 mil Pix em 12 meses, e só 12% do valor dessas fraudes voltou ao pagador.\n\nLimite central: os dados públicos quase nunca isolam o MEI como pagador. Os números acima descrevem o conjunto das empresas (ver Limites gerais).",
+    "crumbs": [
+      "Apresentação"
+    ]
+  },
+  {
+    "objectID": "index.html#hipóteses-para-a-pesquisa-com-usuários",
+    "href": "index.html#hipóteses-para-a-pesquisa-com-usuários",
+    "title": "Pix e pequenas empresas",
+    "section": "Hipóteses para a pesquisa com usuários",
+    "text": "Hipóteses para a pesquisa com usuários\nOs dados abertos não dizem se existe demanda por um crédito parcelado no Pix. Eles sugerem hipóteses que só a pesquisa com usuários pode confirmar:\n\nO público é grande e ainda cresce. Cerca de 50 a cada 100 empresas ativas pagam via Pix num mês típico, e o número de pagadoras cresceu 16% em um ano.\nSe houver necessidade de parcelar, ela tende a ser irregular, não sazonal. Os pagamentos a outras empresas variam pouco ao longo do ano (nov e dez ficam ambos 7% acima do normal).\nO concorrente de um crédito parcelado entre empresas pode ser o boleto com vencimento. O boleto não perdeu espaço com o Pix; os dados não separam o boleto pago por empresas nem mostram o prazo negociado.",
     "crumbs": [
       "Apresentação"
     ]
@@ -24,7 +34,7 @@
     "href": "index.html#dados-e-método",
     "title": "Pix e pequenas empresas",
     "section": "Dados e método",
-    "text": "Dados e método\nO estudo combina as estatísticas do Pix do Banco Central, mensais desde novembro de 2020, com o cadastro de CNPJ da Receita Federal, as séries de crédito, juros e meios de pagamento do BC e a população do IBGE. Os dados do Pix vão até nov/2026; o período de cada fonte está em Fontes. Valores comparados ao longo do tempo são deflacionados pelo IPCA. O código e o passo a passo para reproduzir estão no repositório.",
+    "text": "Dados e método\nO estudo combina as estatísticas do Pix do Banco Central, mensais desde novembro de 2020, com o cadastro de CNPJ da Receita Federal, as séries de crédito, juros e meios de pagamento do BC e a população do IBGE. Os dados do Pix vão até nov/2026; o período de cada fonte está em Fontes. Valores comparados ao longo do tempo são deflacionados pelo IPCA. O código e o passo a passo para reproduzir estão no repositório.\nA série Geografia do Pix, do FGV Cemif, usa as mesmas estatísticas do BC e já cobre o lado da pessoa física (adesão, transações por usuário e valor médio por região, estado e município); o relatório de setembro de 2026 passa a incluir a participação de pessoas jurídicas nas transações. Este estudo acrescenta as empresas no papel de pagadoras, a separação entre pagamentos a outras empresas e transferências entre contas do mesmo titular, o preço do crédito por banco e o cruzamento com a carteira de crédito do SCR. A comparação está nos capítulos sobre empresas pagadoras e ritmo de adoção.",
     "crumbs": [
       "Apresentação"
     ]
@@ -197,7 +207,7 @@
     "href": "analises/04-pressao-caixa.html",
     "title": "4. Onde as empresas pagam mais do que recebem via Pix?",
     "section": "",
-    "text": "Leitura\nPergunta. Onde as empresas pagam mais do que recebem via Pix?\nResultado. No Brasil como um todo, as empresas pagam e recebem praticamente o mesmo via Pix (razão 1,00 de dez/2025 a nov/2026), mas em 59% dos municípios as empresas locais pagaram mais do que receberam. Por estado, a razão vai de 0,55 (Distrito Federal) a 1,11 (Santa Catarina).",
+    "text": "Leitura\nPergunta. Onde as empresas pagam mais do que recebem via Pix?\nResultado. No Brasil como um todo, as empresas pagam e recebem praticamente o mesmo via Pix (razão 1,00 de dez/2025 a nov/2026), mas em 59% dos municípios as empresas locais pagaram mais do que receberam (59% ponderando pela população, 58% pelo número de empresas). Por estado, a razão vai de 0,55 (Distrito Federal) a 1,11 (Santa Catarina).",
     "crumbs": [
       "Escala",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>4. Onde as empresas pagam mais do que recebem via Pix?</span>"
@@ -208,7 +218,7 @@
     "href": "analises/04-pressao-caixa.html#leitura",
     "title": "4. Onde as empresas pagam mais do que recebem via Pix?",
     "section": "",
-    "text": "Por tamanho de município, a razão é: até 20 mil 1,05; 20 a 100 mil 1,06; 100 a 500 mil 1,07; mais de 500 mil 0,95. A mediana dos municípios é 1,03, e os municípios em que as empresas pagam mais do que recebem somam 59% da população.\nOnde a razão fica abaixo de 1, as empresas locais recebem via Pix mais do que pagam. Os dados não dizem por quê; o setor das empresas de cada município (capítulo 1, base da Receita) pode ajudar a explicar.\nPara o Pix Parcelado PJ, os municípios em vermelho são candidatos a lugares onde o Pix de saída das empresas é relativamente grande — um Pix parcelado atua justamente na saída. Mas a razão não diz que essas empresas estão apertadas: ver limites.",
+    "text": "Por tamanho de município, a razão é: até 20 mil 1,05; 20 a 100 mil 1,06; 100 a 500 mil 1,07; mais de 500 mil 0,95. A mediana dos municípios é 1,03.\nNão é efeito de sede de empresa em capital. A proporção quase não muda quando os municípios são ponderados pela população (59%) ou pelo número de empresas (58%). Há um efeito pequeno na direção esperada: somadas, as empresas das capitais recebem um pouco mais do que pagam (razão 0,96), e as do interior pagam um pouco mais (1,04).\nOnde a razão fica abaixo de 1, as empresas locais recebem via Pix mais do que pagam. Os dados não dizem por quê; o setor das empresas de cada município (capítulo 1, base da Receita) pode ajudar a explicar.\nPara o Pix Parcelado PJ, os municípios em vermelho são candidatos a lugares onde o Pix de saída das empresas é relativamente grande — um Pix parcelado atua justamente na saída. Mas a razão não diz que essas empresas estão apertadas: ver limites.",
     "crumbs": [
       "Escala",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>4. Onde as empresas pagam mais do que recebem via Pix?</span>"
@@ -219,7 +229,7 @@
     "href": "analises/04-pressao-caixa.html#como-foi-calculado",
     "title": "4. Onde as empresas pagam mais do que recebem via Pix?",
     "section": "Como foi calculado",
-    "text": "Como foi calculado\n\nFonte: TransacoesPixPorMunicipio, colunas VL_PagadorPJ e VL_RecebedorPJ somadas nos últimos 12 meses (razão de somas). O município é o do cadastro de quem paga ou recebe; a soma de todos os municípios bate com os totais nacionais de EstatisticasTransacoesPix.\nO registro “Não informado” (0,3% do valor pago por empresas) fica fora do mapa e das tabelas.\nNo mapa, a escala é cortada em 0,6 e 1,4 para que poucos municípios extremos não apaguem as cores dos demais.\nPopulação: IBGE, estimativa 2026.",
+    "text": "Como foi calculado\n\nFonte: TransacoesPixPorMunicipio, colunas VL_PagadorPJ e VL_RecebedorPJ somadas nos últimos 12 meses (razão de somas). O município é o do cadastro de quem paga ou recebe; a soma de todos os municípios bate com os totais nacionais de EstatisticasTransacoesPix.\nO registro “Não informado” (0,3% do valor pago por empresas) fica fora do mapa e das tabelas.\nNo mapa, a escala é cortada em 0,6 e 1,4 para que poucos municípios extremos não apaguem as cores dos demais.\nPopulação: IBGE, estimativa 2026. Empresas: ativas no cadastro da Receita (capítulo 1).\nProporção ponderada = soma da população (ou das empresas) dos municípios em que as empresas pagam mais do que recebem ÷ total. Capitais e interior: razão de somas de cada grupo.",
     "crumbs": [
       "Escala",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>4. Onde as empresas pagam mais do que recebem via Pix?</span>"
@@ -351,7 +361,7 @@
     "href": "analises/07-destino-finalidade.html#leitura",
     "title": "7. Para quem as empresas pagam via Pix?",
     "section": "Leitura",
-    "text": "Leitura\n\nSó parte do valor que sai é pagamento a outra empresa: fora as transferências entre contas próprias, empresas pagam via Pix a outras empresas 35% do valor, e a pessoas, 18%. Em quantidade, a ordem se inverte: 68% das transações vão para pessoas (a tabela não separa salário, pagamento a autônomo ou retirada do dono).\nValor médio: R$ 3.155 por Pix para outra empresa, contra R$ 536 por Pix para pessoa.\nFinalidade: nos pagamentos a outras empresas, 99,8% do valor está como “Pix” comum. O campo não ajuda a responder “pagar fornecedor”.\nForma de iniciação: QR Code dinâmico responde por 47% das transações para outras empresas, mas 9% do valor — cobranças de valor menor. O grosso do valor sai por dados da conta digitados (49%) e por chave (40%). Ligar isso a “pagamentos em lote de sistemas da empresa” seria leitura provável, não verificada: a tabela não identifica o canal.\nQuem recebe: MEIs recebem 9% das transações entre empresas e 2% do valor.\nGeografia: 87% do valor B2B com região informada dos dois lados fica dentro da mesma região (B2B total, incluindo mesmo titular: só esta tabela tem região).",
+    "text": "Leitura\n\nSó parte do valor que sai é pagamento a outra empresa: fora as transferências entre contas próprias, empresas pagam via Pix a outras empresas 35% do valor, e a pessoas, 18%. Em quantidade, a ordem se inverte: 68% das transações vão para pessoas (a tabela não separa salário, pagamento a autônomo ou retirada do dono).\nValor médio: R$ 3.155 por Pix para outra empresa, contra R$ 536 por Pix para pessoa. São médias puxadas pelos pagamentos das grandes empresas; a tabela não permite calcular a mediana.\nFinalidade: nos pagamentos a outras empresas, 99,8% do valor está como “Pix” comum. O campo não ajuda a responder “pagar fornecedor”.\nForma de iniciação: QR Code dinâmico responde por 47% das transações para outras empresas, mas 9% do valor — cobranças de valor menor. O grosso do valor sai por dados da conta digitados (49%) e por chave (40%). Ligar isso a “pagamentos em lote de sistemas da empresa” seria leitura provável, não verificada: a tabela não identifica o canal.\nQuem recebe: MEIs recebem 9% das transações entre empresas e 2% do valor.\nGeografia: 87% do valor B2B com região informada dos dois lados fica dentro da mesma região (B2B total, incluindo mesmo titular: só esta tabela tem região).",
     "crumbs": [
       "Momento",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>7. Para quem as empresas pagam via Pix?</span>"
@@ -373,7 +383,7 @@
     "href": "analises/07-destino-finalidade.html#limites",
     "title": "7. Para quem as empresas pagam via Pix?",
     "section": "Limites",
-    "text": "Limites\n\nPorte só de quem recebe. Em valor, o lado pagador é dominado por grandes empresas, e não há como separar o MEI pagador.\n“Finalidade” não é finalidade econômica. Não há como separar fornecedor, aluguel ou pagamento a sócio.\nDescrição dos códigos de forma de iniciação é inferida; o BC não publica dicionário.",
+    "text": "Limites\n\nPorte só de quem recebe. Em valor, o lado pagador é dominado por grandes empresas, e não há como separar o MEI pagador.\n“Finalidade” não é finalidade econômica. Não há como separar fornecedor, aluguel ou pagamento a sócio.\nDescrição dos códigos de forma de iniciação é inferida; o BC não publica dicionário.\nValor movimentado não é renda nem caixa.",
     "crumbs": [
       "Momento",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>7. Para quem as empresas pagam via Pix?</span>"
@@ -483,7 +493,7 @@
     "href": "analises/10-demanda-sem-credito.html#leitura",
     "title": "10. Onde as empresas movimentam muito e tomam pouco crédito?",
     "section": "",
-    "text": "Para o recorte das micro e pequenas, a ordem muda: os menores valores ficam em Rio de Janeiro, São Paulo, Distrito Federal (1,3%, 1,7%, 2,1%). O Pix não tem recorte de porte, então nesses estados o denominador inclui as grandes empresas sediadas lá.\nEstados em que a razão é baixa são candidatos a “demanda sem crédito”: muito dinheiro saindo via Pix e pouco saldo de crédito. É lacuna de oferta possível, não comprovada — ver limites.",
+    "text": "Para o recorte das micro e pequenas, a ordem muda: os menores valores ficam em Rio de Janeiro, São Paulo, Distrito Federal (1,3%, 1,7%, 2,1%). O Pix não tem recorte de porte, então nesses estados o denominador inclui as grandes empresas sediadas lá.\nEstados em que a razão é baixa têm muito dinheiro saindo via Pix e pouco saldo de crédito. Uma hipótese é que haja lugar para mais crédito ali; os dados não mostram se existe demanda, só que o crédito tomado é pequeno em relação ao que as empresas movimentam (ver limites).",
     "crumbs": [
       "Competição",
       "<span class='chapter-number'>10</span>  <span class='chapter-title'>10. Onde as empresas movimentam muito e tomam pouco crédito?</span>"
@@ -505,7 +515,7 @@
     "href": "analises/10-demanda-sem-credito.html#limites",
     "title": "10. Onde as empresas movimentam muito e tomam pouco crédito?",
     "section": "Limites",
-    "text": "Limites\n\nCruzamento só por estado. O SCR não abre por município.\nFluxo contra estoque. Uma empresa pode pagar o mesmo valor várias vezes no ano via Pix; o crédito é saldo. A comparação é relativa entre estados, não absoluta.\nSede contra cadastro. O SCR usa a UF da sede; o Pix por município usa o cadastro do pagador. Empresas com filiais em vários estados distorcem os dois lados.\nPix sem porte: a razão das micro e pequenas divide o crédito delas pelo Pix de todas as empresas.\nO Pix das empresas inclui transferências entre contas próprias (a tabela por município não separa).",
+    "text": "Limites\n\nCruzamento só por estado. O SCR não abre por município.\nFluxo contra estoque. Uma empresa pode pagar o mesmo valor várias vezes no ano via Pix; o crédito é saldo. A comparação é relativa entre estados, não absoluta.\nSede contra cadastro. O SCR usa a UF da sede; o Pix por município usa o cadastro do pagador. Empresas com filiais em vários estados distorcem os dois lados.\nPix sem porte: a razão das micro e pequenas divide o crédito delas pelo Pix de todas as empresas.\nO Pix das empresas inclui transferências entre contas próprias (a tabela por município não separa).\nValor movimentado não é renda nem caixa.",
     "crumbs": [
       "Competição",
       "<span class='chapter-number'>10</span>  <span class='chapter-title'>10. Onde as empresas movimentam muito e tomam pouco crédito?</span>"
@@ -516,7 +526,7 @@
     "href": "analises/11-substituicao-meios.html",
     "title": "11. O Pix cresce à custa do boleto e da TED?",
     "section": "",
-    "text": "Leitura\nPergunta. O Pix entre empresas cresce à custa do boleto e da TED?\nResultado. À custa da TED, do DOC e do cheque, sim; do boleto, quase nada. Nos 12 meses até out/2026, foram 3,96 bilhões de boletos pagos — 6% abaixo do pico (12 meses até fev/2023) —, enquanto a quantidade de TEDs está 57% abaixo do seu pico (12 meses até mar/2021).",
+    "text": "Leitura\nPergunta. O Pix entre empresas cresce à custa do boleto e da TED?\nResultado. Do boleto, não: nos 12 meses até out/2026, foram pagos 32% mais boletos que em 2019, e o valor real pago por boleto subiu 30%. Da TED, só nas transferências pequenas: a quantidade caiu 24% em relação a 2019, mas o valor real subiu 41%.",
     "crumbs": [
       "Competição",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>11. O Pix cresce à custa do boleto e da TED?</span>"
@@ -527,7 +537,7 @@
     "href": "analises/11-substituicao-meios.html#leitura",
     "title": "11. O Pix cresce à custa do boleto e da TED?",
     "section": "",
-    "text": "TED virou instrumento de valor alto: a quantidade caiu, e o valor médio real por TED foi de R$ 34 mil (2019) para R$ 62 mil. As transferências do dia a dia saíram da TED no mesmo período em que o Pix cresceu; ficaram as grandes.\nO boleto resiste: a quantidade quase não mudou desde 2021, e o valor real pago por boleto em 12 meses variou 23% desde 2020. O valor médio é de R$ 1.705. Boleto é cobrança emitida por quem vende, com vencimento — o formato natural do “compra agora, paga depois” entre empresas. É o concorrente implícito de um Pix parcelado para fornecedor.\nA TED cresceu durante 2020 (até cerca de 194 milhões por mês) e caiu de uma vez em jan/2021, logo depois da chegada do Pix (nov/2020). Por isso a comparação é com o pico, não com 2019.\nCheque e DOC praticamente sumiram (o DOC foi descontinuado).",
+    "text": "A TED perdeu as transferências pequenas, não o valor. A quantidade caiu, mas o valor real cresceu, e o valor médio real por TED (média, puxada pelas transferências grandes) foi de R$ 34 mil\n\npara R$ 62 mil. As transferências do dia a dia saíram da TED no mesmo período em que o Pix cresceu; as grandes ficaram.\n\nO boleto cresceu, em quantidade e em valor, e o valor médio real quase não mudou (R$ 1.727 em 2019, R$ 1.705 agora): não há sinal de que tenha perdido nem os pagamentos pequenos nem os grandes. Boleto é cobrança emitida por quem vende, com vencimento. Se ele concorre com um Pix parcelado entre empresas é hipótese: estes dados não separam o boleto pago por empresas nem dizem se houve prazo.\nPor que 2019 e não o pico. A TED cresceu durante 2020 (até cerca de 194 milhões por mês) e caiu de uma vez em jan/2021, logo depois da chegada do Pix (nov/2020); o pico em quantidade (12 meses até mar/2021) foi inflado pela pandemia. Contra o pico, a quantidade de TEDs está 57% abaixo e a de boletos, 6% abaixo (pico em fev/2023); em valor real, a TED está 1% abaixo do seu pico.\nCheque e DOC praticamente sumiram: o cheque caiu 78% em quantidade desde 2019, e o DOC foi descontinuado.",
     "crumbs": [
       "Competição",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>11. O Pix cresce à custa do boleto e da TED?</span>"
@@ -538,7 +548,7 @@
     "href": "analises/11-substituicao-meios.html#como-foi-calculado",
     "title": "11. O Pix cresce à custa do boleto e da TED?",
     "section": "Como foi calculado",
-    "text": "Como foi calculado\n\nFonte: BC, Estatísticas de Meios de Pagamento (MPV_DadosAbertos, série mensal). Na fonte, quantidade vem em milhares e valor em R$ milhões; aqui, convertidos para unidades.\nSomas móveis de 12 meses, para tirar a sazonalidade. Valores a preços de out/2026 (IPCA).\nO Pix desta série inclui o Pix liquidado dentro do próprio banco; por isso é maior que o das outras tabelas do relatório (o Pix do SPI foi, em média, 91% do total desta série nos últimos 12 meses).",
+    "text": "Como foi calculado\n\nFonte: BC, Estatísticas de Meios de Pagamento (MPV_DadosAbertos, série mensal). Na fonte, quantidade vem em milhares e valor em R$ milhões; aqui, convertidos para unidades.\nSomas móveis de 12 meses, para tirar a sazonalidade. Valores a preços de out/2026 (IPCA).\nBase de comparação: 12 meses de jan a dez/2019, antes do Pix e da pandemia.\nO Pix desta série inclui o Pix liquidado dentro do próprio banco; por isso é maior que o das outras tabelas do estudo (o Pix do SPI foi, em média, 91% do total desta série nos últimos 12 meses).",
     "crumbs": [
       "Competição",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>11. O Pix cresce à custa do boleto e da TED?</span>"
@@ -549,7 +559,7 @@
     "href": "analises/11-substituicao-meios.html#limites",
     "title": "11. O Pix cresce à custa do boleto e da TED?",
     "section": "Limites",
-    "text": "Limites\n\nSem recorte PF/PJ: a série mistura pessoas e empresas. Não dá para dizer quanto do boleto é pago por empresas, nem se o Pix B2B especificamente tirou espaço do boleto.\nCorrelação, não causa: a queda da TED coincide com a chegada do Pix, mas a série não diz quem migrou para quê.\nBoleto não é crédito: o “prazo” do boleto é negociado entre vendedor e comprador e não aparece nestes dados.",
+    "text": "Limites\n\nSem recorte PF/PJ: nem a série mensal nem a trimestral do BC separam pessoas e empresas. Não dá para dizer quanto do boleto é pago por empresas, nem se o Pix entre empresas especificamente tirou espaço do boleto ou da TED.\nCorrelação, não causa: a queda da TED coincide com a chegada do Pix, mas a série não diz quem migrou para quê.\nBoleto não é crédito: o prazo do boleto é negociado entre vendedor e comprador e não aparece nestes dados.\nValor movimentado não é renda nem caixa.",
     "crumbs": [
       "Competição",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>11. O Pix cresce à custa do boleto e da TED?</span>"
