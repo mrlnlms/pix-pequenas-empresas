@@ -311,7 +311,10 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Resultado.</strong> No país, o saldo de crédito das empresas equivale a 12,6% do que elas pagaram via Pix em 12 meses. Os estados com menos crédito para o que movimentam são Paraíba, São Paulo, Maranhão, Paraná, Sergipe (de 8,8% a 12,9%); no outro extremo, Piauí chega a 22,1%.</p>
+<div class="racional">
+<p>Onde as empresas movimentam muito dinheiro e tomam pouco crédito, pode haver espaço para um crédito ligado ao pagamento.</p>
+</div>
+<p><strong>Resultado.</strong> Em relação ao que movimentam via Pix, as empresas tomam menos crédito em Paraíba, São Paulo e Maranhão, e mais em Piauí e Amapá. O dado não permite isolar as pequenas empresas.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset page-columns page-full">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Por estado</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Mapa</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Dados</a></li></ul>
 <div class="tab-content page-columns page-full">
@@ -324,7 +327,7 @@ ul.task-list li input[type="checkbox"] {
 <img src="10-demanda-sem-credito_files/figure-html/fig-uf-output-1.png" width="1183" height="835" class="figure-img column-page">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-uf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;1: Saldo de crédito ÷ Pix pago por empresas em 12 meses, por estado. Azul: crédito de todas as empresas; laranja: só micro e pequenas. Fonte: BC, Transações Pix por Município; BC, SCR.data.
+Figura&nbsp;1: Saldo médio de crédito das empresas (estoque) ÷ Pix pago por empresas em 12 meses (fluxo), por estado. Linha: Brasil. Serve para comparar estados, não é taxa. Fonte: BC, Transações Pix por Município; BC, SCR.data.
 </figcaption>
 </figure>
 </div>
@@ -348,6 +351,7 @@ Figura&nbsp;2: Saldo de crédito PJ ÷ Pix pago por empresas em 12 meses (todas 
 </div>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p>A última coluna divide o crédito das micro e pequenas pelo Pix de todas as empresas. As bases são diferentes; não use para comparar estados.</p>
 <div class="cell" data-execution_count="4">
 <div id="tbl-uf" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -358,11 +362,11 @@ Tabela&nbsp;1: Crédito e Pix das empresas por estado. Fonte: BC, Transações P
 <div class="cell-output cell-output-display cell-output-markdown" data-execution_count="4">
 <table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 14%">
-<col style="width: 29%">
-<col style="width: 21%">
 <col style="width: 11%">
-<col style="width: 23%">
+<col style="width: 24%">
+<col style="width: 17%">
+<col style="width: 9%">
+<col style="width: 36%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -370,7 +374,7 @@ Tabela&nbsp;1: Crédito e Pix das empresas por estado. Fonte: BC, Transações P
 <th style="text-align: left;">Pix pago por empresas, 12 meses (R$ bi)</th>
 <th style="text-align: left;">Saldo de crédito PJ (R$ bi)</th>
 <th style="text-align: left;">Crédito ÷ Pix</th>
-<th style="text-align: left;">Micro e pequenas: crédito ÷ Pix</th>
+<th style="text-align: left;">Crédito das micro e pequenas ÷ Pix de todas (bases diferentes)</th>
 </tr>
 </thead>
 <tbody>
@@ -578,7 +582,7 @@ Tabela&nbsp;1: Crédito e Pix das empresas por estado. Fonte: BC, Transações P
 <div class="tab-content">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <ul>
-<li><strong>Para o recorte das micro e pequenas, a ordem muda</strong>: os menores valores ficam em Rio de Janeiro, São Paulo, Distrito Federal (1,3%, 1,7%, 2,1%). O Pix não tem recorte de porte, então nesses estados o denominador inclui as grandes empresas sediadas lá.</li>
+<li><strong>Sem recorte das pequenas empresas.</strong> O Pix por município não separa as empresas por porte. Dividir o crédito das micro e pequenas pelo Pix de todas as empresas misturaria bases: estados onde estão as sedes de grandes empresas teriam a razão puxada para baixo pelo Pix delas, não por falta de crédito às pequenas. Por isso o capítulo compara só o conjunto das empresas.</li>
 <li>Estados em que a razão é baixa têm muito dinheiro saindo via Pix e pouco saldo de crédito. Uma hipótese é que haja lugar para mais crédito ali; os dados não mostram se existe demanda, só que o crédito tomado é pequeno em relação ao que as empresas movimentam (ver a aba Limites de análise).</li>
 </ul>
 </div>
@@ -592,9 +596,10 @@ Tabela&nbsp;1: Crédito e Pix das empresas por estado. Fonte: BC, Transações P
 <div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
 <ul>
 <li><strong>Cruzamento só por estado.</strong> O SCR não abre por município.</li>
-<li><strong>Fluxo contra estoque.</strong> Uma empresa pode pagar o mesmo valor várias vezes no ano via Pix; o crédito é saldo. A comparação é relativa entre estados, não absoluta.</li>
-<li><strong>Sede contra cadastro.</strong> O SCR usa a UF da sede; o Pix por município usa o cadastro do pagador. Empresas com filiais em vários estados distorcem os dois lados.</li>
-<li><strong>Pix sem porte</strong>: a razão das micro e pequenas divide o crédito delas pelo Pix de todas as empresas.</li>
+<li><strong>Estoque contra fluxo.</strong> Uma empresa pode pagar o mesmo valor várias vezes no ano via Pix; o crédito é saldo. A razão serve para comparar estados entre si, não é taxa de uso de crédito.</li>
+<li><strong>Sede contra cadastro.</strong> O SCR atribui o crédito à UF da sede; o Pix por município usa o município de cadastro do pagador. Estados com muitas sedes de grandes empresas ficam distorcidos.</li>
+<li><strong>Pix sem porte.</strong> O dado de Pix não separa as empresas por porte; não dá para isolar as pequenas.</li>
+<li><strong>Períodos.</strong> O Pix vai até nov/2026; o SCR, até out/2026. Os dois são janelas de 12 meses que não coincidem por inteiro.</li>
 <li>O Pix das empresas inclui transferências entre contas próprias (a tabela por município não separa).</li>
 <li>Valor movimentado não é renda nem caixa.</li>
 </ul>
