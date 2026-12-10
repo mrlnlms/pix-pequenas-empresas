@@ -132,6 +132,7 @@ risco de fraude que acompanha o meio.
 Limite central: os dados públicos quase nunca isolam o MEI como pagador. Os números acima
 descrevem o conjunto das empresas (ver [Limites gerais](#limites-gerais)).
 
+::: {.callout-warning collapse="true"}
 ## Hipóteses para a pesquisa com usuários
 
 Os dados abertos não dizem se existe demanda por um crédito parcelado no Pix. Eles sugerem
@@ -146,6 +147,7 @@ hipóteses que só a pesquisa com usuários pode confirmar:
 - **O concorrente de um crédito parcelado entre empresas pode ser o boleto com vencimento.** O
   boleto não perdeu espaço com o Pix; os dados não separam o boleto pago por empresas nem mostram
   o prazo negociado.
+:::
 
 ## Fontes
 
