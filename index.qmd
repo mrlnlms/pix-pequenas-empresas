@@ -14,46 +14,58 @@ IBGE, eles permitem olhar o mercado de pequenas empresas no Pix sem depender de 
 O trabalho é exploratório. Não parte de hipóteses fechadas: faz doze perguntas sobre o mercado
 em que o Pix parcelado entraria e vê até onde os dados públicos conseguem responder. Serve
 também de contexto para pesquisas com usuários sobre o tema.
-As perguntas estão em três blocos, um capítulo por pergunta, e um quarto uso atravessa todos.
+As perguntas estão em três blocos, um capítulo por pergunta.
 
 **Escala.** Quantas pequenas empresas existem e quantas já pagam via Pix
 todo mês, para saber se um comportamento observado em entrevistas descreve um nicho ou boa parte do mercado.
 
-1. Quantos MEIs e pequenas empresas ativas existem, onde e em que setores? → [capítulo 1](analises/01-universo-empresas.qmd)
-2. Quantas empresas pagam via Pix por mês, quanto e com que frequência, por UF e município? → [capítulo 2](analises/02-empresas-pagando.qmd)
-3. Qual o valor típico de um Pix por porte e setor? → [capítulo 3](analises/03-valor-tipico.qmd)
-4. Onde as empresas pagam mais do que recebem via Pix? → [capítulo 4](analises/04-pressao-caixa.qmd)
+1. [Quantos MEIs e pequenas empresas ativas existem, onde e em que setores?](analises/01-universo-empresas.qmd)
+2. [Quantas empresas pagam via Pix por mês, quanto e com que frequência, por UF e município?](analises/02-empresas-pagando.qmd)
+3. [Qual o valor típico de um Pix por porte e setor?](analises/03-valor-tipico.qmd)
+4. [Onde as empresas pagam mais do que recebem via Pix?](analises/04-pressao-caixa.qmd)
 
 **Momento.** Se o Pix entre empresas ainda cresce e em que meses o pagamento aperta, para situar
 a oferta no tempo e não confundir sazonalidade com tendência.
 
-5. O Pix entre empresas ainda cresce ou estabilizou? → [capítulo 5](analises/05-ritmo-adocao.qmd)
-6. Há meses previsíveis de pico de pagamento por empresas? → [capítulo 6](analises/06-sazonalidade.qmd)
-7. Quanto do Pix das empresas vai para outras empresas, e com que finalidade? → [capítulo 7](analises/07-destino-finalidade.qmd)
-8. Quanto circula entre contas do mesmo titular? → [capítulo 8](analises/08-mesma-titularidade.qmd)
+5. [O Pix entre empresas ainda cresce ou estabilizou?](analises/05-ritmo-adocao.qmd)
+6. [Há meses previsíveis de pico de pagamento por empresas?](analises/06-sazonalidade.qmd)
+7. [Quanto do Pix das empresas vai para outras empresas, e com que finalidade?](analises/07-destino-finalidade.qmd)
+8. [Quanto circula entre contas do mesmo titular?](analises/08-mesma-titularidade.qmd)
 
 **Competição.** Quanto custam capital de giro, cheque especial e cartão PJ, e o que o Pix já
 tirou de boleto e TED, para ter uma referência concreta do que o parcelamento substituiria. E o
 risco de fraude que acompanha o meio.
 
-9. Quanto custam capital de giro, cheque especial PJ e cartão PJ, por banco? → [capítulo 9](analises/09-preco-credito.qmd)
-10. Onde as empresas movimentam muito e tomam pouco crédito? → [capítulo 10](analises/10-demanda-sem-credito.qmd)
-11. O Pix entre empresas cresce à custa do boleto e da TED? → [capítulo 11](analises/11-substituicao-meios.qmd)
-12. Como evoluem contestações e fraudes no Pix? → [capítulo 12](analises/12-fraudes.qmd)
+9. [Quanto custam capital de giro, cheque especial PJ e cartão PJ, por banco?](analises/09-preco-credito.qmd)
+10. [Onde as empresas movimentam muito e tomam pouco crédito?](analises/10-demanda-sem-credito.qmd)
+11. [O Pix entre empresas cresce à custa do boleto e da TED?](analises/11-substituicao-meios.qmd)
+12. [Como evoluem contestações e fraudes no Pix?](analises/12-fraudes.qmd)
 
-**Onde olhar.** Atravessa os três blocos: os recortes por UF, município e setor (capítulos
-[1](analises/01-universo-empresas.qmd), [2](analises/02-empresas-pagando.qmd),
-[4](analises/04-pressao-caixa.qmd) e [10](analises/10-demanda-sem-credito.qmd)) mostram onde há
-mais pequenas empresas, onde elas pagam mais do que recebem e onde movimentam muito e tomam
-pouco crédito, o que ajuda a escolher onde olhar com mais atenção.
+::: {.callout-important collapse="true"}
+## Limites gerais
 
-Os números descrevem o mercado de pequenas empresas no Pix, não especificamente o MEI pagador:
-os dados quase nunca isolam o MEI como pagador (ver [Limites gerais](#limites-gerais)).
+- **Os dados abertos quase nunca isolam o MEI como pagador.** As tabelas de transações tratam
+  "empresa" como um bloco só (todas as pessoas jurídicas, de MEI a grande empresa); o recorte
+  MEI existe apenas do lado de quem recebe. Por isso o texto fala de **empresas / PJ no Pix**
+  como contexto, nunca como dado do MEI pagador.
+- **Boa parte do "Pix entre empresas" é a empresa movendo o próprio dinheiro** entre contas
+  suas (cerca de metade do valor; [capítulo 8](analises/08-mesma-titularidade.qmd)). Os capítulos
+  que falam de pagamento tiram essa parcela quando a tabela permite.
+- **Valor movimentado não é renda nem caixa.** O mesmo dinheiro pode circular várias vezes.
+- **Só Pix liquidado no SPI.** Segundo o catálogo do BC, as estatísticas de transações "não
+  incluem Pix liquidados nos livros do participante", isto é, transações entre clientes do
+  mesmo banco que não passam pelo SPI. Exceção: a série de meios de pagamento
+  ([capítulo 11](analises/11-substituicao-meios.qmd)), que inclui esse Pix.
+- **Sem dicionário de dados oficial.** O catálogo do BC (conferido em 10/12/2026) não publica
+  a definição dos campos do Pix. Onde o significado de um campo foi verificado nos próprios
+  dados, o capítulo diz como; onde é inferido, diz que é inferido.
+:::
 
 ## Fontes
 
 Todos os dados são públicos e baixados pelos scripts em `scripts/download_*.py`. Os capítulos
-só leem as tabelas já preparadas em `data/processed/`, nunca chamam as APIs.
+só leem as tabelas já preparadas em `data/processed/`, nunca chamam as APIs. O passo a passo para
+baixar os dados e gerar o estudo está no [README do repositório](https://github.com/mrlnlms/pix-pequenas-empresas#como-reproduzir).
 
 ::: {.panel-tabset}
 
@@ -189,49 +201,4 @@ Usado nos capítulos [1](analises/01-universo-empresas.qmd), [2](analises/02-emp
 Links: [página da malha municipal](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html) ·
 [API de malhas](https://servicodados.ibge.gov.br/api/docs/malhas?versao=3)
 
-:::
-
-## Limites gerais
-
-- **Os dados abertos quase nunca isolam o MEI como pagador.** As tabelas de transações tratam
-  "empresa" como um bloco só (todas as pessoas jurídicas, de MEI a grande empresa); o recorte
-  MEI existe apenas do lado de quem recebe. Por isso o texto fala de **empresas / PJ no Pix**
-  como contexto, nunca como dado do MEI pagador.
-- **Boa parte do "Pix entre empresas" é a empresa movendo o próprio dinheiro** entre contas
-  suas (cerca de metade do valor; [capítulo 8](analises/08-mesma-titularidade.qmd)). Os capítulos
-  que falam de pagamento tiram essa parcela quando a tabela permite.
-- **Valor movimentado não é renda nem caixa.** O mesmo dinheiro pode circular várias vezes.
-- **Só Pix liquidado no SPI.** Segundo o catálogo do BC, as estatísticas de transações "não
-  incluem Pix liquidados nos livros do participante", isto é, transações entre clientes do
-  mesmo banco que não passam pelo SPI. Exceção: a série de meios de pagamento
-  ([capítulo 11](analises/11-substituicao-meios.qmd)), que inclui esse Pix.
-- **Sem dicionário de dados oficial.** O catálogo do BC (conferido em 10/12/2026) não publica
-  a definição dos campos do Pix. Onde o significado de um campo foi verificado nos próprios
-  dados, o capítulo diz como; onde é inferido, diz que é inferido.
-
-## Reprodução
-
-::: {.callout-note collapse="true"}
-## Como baixar os dados e gerar o estudo
-
-Os scripts de download só baixam o que falta; os de preparo geram `data/processed/`. Os
-capítulos só leem `data/processed/`.
-
-```
-.venv/bin/python scripts/download_ipca.py
-.venv/bin/python scripts/download_ibge.py
-.venv/bin/python scripts/download_bcb_pix.py
-.venv/bin/python scripts/download_bcb_juros.py
-.venv/bin/python scripts/download_bcb_scr.py
-.venv/bin/python scripts/download_bcb_meios_pagamento.py
-.venv/bin/python scripts/download_receita_cnpj.py     # ~7 GB
-
-.venv/bin/python scripts/prepare_bcb_pix.py            # Pix, fraudes e IPCA
-.venv/bin/python scripts/prepare_ibge.py
-.venv/bin/python scripts/prepare_bcb_credito.py        # SCR e juros
-.venv/bin/python scripts/prepare_bcb_meios_pagamento.py
-.venv/bin/python scripts/prepare_receita_cnpj.py       # depois de prepare_bcb_pix (usa os nomes de município)
-
-QUARTO_PYTHON=.venv/bin/python quarto render
-```
 :::

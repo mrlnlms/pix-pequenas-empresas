@@ -34,20 +34,48 @@ Requer Python 3 e [Quarto](https://quarto.org) (testado com 1.8).
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
+```
 
-# 1. Baixar os dados crus para data/raw/ (só baixa o que falta)
-for s in scripts/download_*.py; do .venv/bin/python "$s"; done
+**1. Baixar os dados crus para `data/raw/`.** Os scripts só baixam o que falta, então podem ser
+rodados de novo para completar um download interrompido ou pegar meses novos.
 
-# 2. Preparar as tabelas em data/processed/
-for s in scripts/prepare_*.py; do .venv/bin/python "$s"; done
+```bash
+.venv/bin/python scripts/download_ipca.py
+.venv/bin/python scripts/download_ibge.py
+.venv/bin/python scripts/download_bcb_pix.py
+.venv/bin/python scripts/download_bcb_juros.py
+.venv/bin/python scripts/download_bcb_scr.py                # ~1,1 GB
+.venv/bin/python scripts/download_bcb_meios_pagamento.py
+.venv/bin/python scripts/download_receita_cnpj.py           # ~6,8 GB; aceita o mês: [AAAA-MM]
+```
 
-# 3. Renderizar o estudo em _book/
-quarto render
+**2. Preparar as tabelas em `data/processed/`.** A ordem importa: `prepare_receita_cnpj.py` usa
+os nomes de município gerados por `prepare_bcb_pix.py`.
+
+```bash
+.venv/bin/python scripts/prepare_bcb_pix.py                 # Pix, fraudes e IPCA
+.venv/bin/python scripts/prepare_ibge.py
+.venv/bin/python scripts/prepare_bcb_credito.py             # SCR e juros
+.venv/bin/python scripts/prepare_bcb_meios_pagamento.py
+.venv/bin/python scripts/prepare_receita_cnpj.py            # depois de prepare_bcb_pix
+```
+
+**3. Renderizar o estudo em `_book/`.** Os capítulos só leem `data/processed/`, nunca chamam as
+APIs.
+
+```bash
+QUARTO_PYTHON=.venv/bin/python quarto render
 ```
 
 Os dados não estão no repositório. O download completo ocupa cerca de 8,5 GB, quase todo do
-CNPJ da Receita (~6,8 GB) e do SCR.data (~1,1 GB). O servidor da Receita limita a velocidade, então
-esse download demora.
+CNPJ da Receita e do SCR.data. O servidor da Receita limita a velocidade por conexão (o script
+baixa 6 arquivos em paralelo), então esse download demora.
+
+**4. Publicar no GitHub Pages.** O site é gerado localmente e enviado para a branch `gh-pages`:
+
+```bash
+QUARTO_PYTHON=.venv/bin/python quarto publish gh-pages --no-prompt
+```
 
 ## Estrutura
 
