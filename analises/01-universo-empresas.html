@@ -313,56 +313,11 @@ ul.task-list li input[type="checkbox"] {
 
 <p><strong>Pergunta.</strong> Quantos MEIs e pequenas empresas ativas existem, onde e em que setores?</p>
 <p><strong>Resultado.</strong> São 25,5 milhões de empresas ativas no Brasil, das quais 13,9 milhões (55%) são MEI e 95% são MEI, micro ou pequenas. Há 65 MEIs para cada mil habitantes.</p>
-<div class="cell" data-execution_count="2">
-<div id="tbl-porte" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-porte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;1: Empresas ativas por porte (matrizes, base do CNPJ da Receita Federal).
-</figcaption>
-<div aria-describedby="tbl-porte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="2">
-<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: left;">Empresas (mil)</th>
-<th style="text-align: left;">Participação</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">MEI</td>
-<td style="text-align: left;">13.932</td>
-<td style="text-align: left;">54,6%</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Micro (exceto MEI)</td>
-<td style="text-align: left;">8.708</td>
-<td style="text-align: left;">34,1%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Pequeno porte</td>
-<td style="text-align: left;">1.481</td>
-<td style="text-align: left;">5,8%</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Demais</td>
-<td style="text-align: left;">1.384</td>
-<td style="text-align: left;">5,4%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Não informado</td>
-<td style="text-align: left;">4</td>
-<td style="text-align: left;">0,0%</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</figure>
-</div>
-</div>
-<div id="cell-fig-mapa" class="cell page-columns page-full" data-execution_count="3">
+<div class="tabset-margin-container"></div><div class="panel-tabset page-columns page-full">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Mapa</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Por estado</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Dados</a></li></ul>
+<div class="tab-content page-columns page-full">
+<div id="tabset-1-1" class="tab-pane active page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="cell-fig-mapa" class="cell page-columns page-full" data-execution_count="2">
 <div class="cell-output cell-output-display page-columns page-full">
 <div id="fig-mapa" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
@@ -376,7 +331,9 @@ Figura&nbsp;1: MEIs ativos por mil habitantes, por município. Fonte: Receita Fe
 </div>
 </div>
 </div>
-<div id="cell-fig-uf" class="cell page-columns page-full" data-execution_count="4">
+</div>
+<div id="tabset-1-2" class="tab-pane page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="cell-fig-uf" class="cell page-columns page-full" data-execution_count="3">
 <div class="cell-output cell-output-display page-columns page-full">
 <div id="fig-uf" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
 <figure class="quarto-float quarto-float-fig figure page-columns page-full">
@@ -390,28 +347,16 @@ Figura&nbsp;2: MEIs ativos por mil habitantes, por estado. Fonte: Receita Federa
 </div>
 </div>
 </div>
-<div id="cell-fig-setor" class="cell page-columns page-full" data-execution_count="5">
-<div class="cell-output cell-output-display page-columns page-full">
-<div id="fig-setor" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
-<figure class="quarto-float quarto-float-fig figure page-columns page-full">
-<div aria-describedby="fig-setor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
-<img src="01-universo-empresas_files/figure-html/fig-setor-output-1.png" width="1544" height="696" class="figure-img column-page">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-setor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;3: Distribuição por setor (seção CNAE da atividade principal): os 10 setores com mais MEIs. Participação no total de cada porte. Fonte: Receita Federal (CNPJ).
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell" data-execution_count="6">
-<div id="tbl-uf" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6">
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div class="cell" data-execution_count="4">
+<div id="tbl-uf" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-uf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;2: Empresas ativas por estado.
+Tabela&nbsp;1: Empresas ativas por estado.
 </figcaption>
 <div aria-describedby="tbl-uf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="6">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="4">
 <table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 15%">
@@ -684,6 +629,84 @@ Tabela&nbsp;2: Empresas ativas por estado.
 </figure>
 </div>
 </div>
+</div>
+</div>
+</div>
+<section id="por-porte-e-setor" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="por-porte-e-setor">Por porte e setor</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset page-columns page-full">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Setores</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Dados</a></li></ul>
+<div class="tab-content page-columns page-full">
+<div id="tabset-2-1" class="tab-pane active page-columns page-full" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div id="cell-fig-setor" class="cell page-columns page-full" data-execution_count="5">
+<div class="cell-output cell-output-display page-columns page-full">
+<div id="fig-setor" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-setor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="01-universo-empresas_files/figure-html/fig-setor-output-1.png" width="1544" height="696" class="figure-img column-page">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-setor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Distribuição por setor (seção CNAE da atividade principal): os 10 setores com mais MEIs. Participação no total de cada porte. Fonte: Receita Federal (CNPJ).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="cell" data-execution_count="6">
+<div id="tbl-porte" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-porte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;2: Empresas ativas por porte (matrizes, base do CNPJ da Receita Federal).
+</figcaption>
+<div aria-describedby="tbl-porte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="6">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Empresas (mil)</th>
+<th style="text-align: left;">Participação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">MEI</td>
+<td style="text-align: left;">13.932</td>
+<td style="text-align: left;">54,6%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Micro (exceto MEI)</td>
+<td style="text-align: left;">8.708</td>
+<td style="text-align: left;">34,1%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pequeno porte</td>
+<td style="text-align: left;">1.481</td>
+<td style="text-align: left;">5,8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Demais</td>
+<td style="text-align: left;">1.384</td>
+<td style="text-align: left;">5,4%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Não informado</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">0,0%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 <section id="leitura" class="level2">
 <h2 class="anchored" data-anchor-id="leitura">Leitura</h2>
 <ul>
@@ -691,9 +714,18 @@ Tabela&nbsp;2: Empresas ativas por estado.
 <li><strong>Setores do MEI</strong>: comércio; reparação de veículos (23% dos MEIs), transporte, armazenagem e correio (14%) e outras atividades de serviços (11%).</li>
 <li>Este é o universo por trás de qualquer percentual de uma pesquisa com MEIs: a amostra pode ser comparada com estas distribuições por estado e setor.</li>
 </ul>
-</section>
-<section id="como-foi-calculado" class="level2">
-<h2 class="anchored" data-anchor-id="como-foi-calculado">Como foi calculado</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Como foi calculado
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <ul>
 <li>Fonte: dados abertos do CNPJ (Receita Federal), arquivo mais recente. <strong>Empresa ativa</strong> = estabelecimento matriz com situação cadastral “ativa” (uma linha por CNPJ básico; filiais não contam) e natureza jurídica de <strong>entidade empresarial</strong>. Ficam fora os demais CNPJs ativos: 1.194 mil entidades sem fins lucrativos, 546 mil pessoas físicas com CNPJ (quase todas produtores rurais, concentrados no interior de São Paulo) e 67 mil órgãos públicos.</li>
 <li><strong>MEI</strong>: opção pelo MEI vigente na tabela do Simples. <strong>Porte</strong> das demais: campo de porte da tabela de empresas (microempresa, empresa de pequeno porte, demais).</li>
@@ -701,14 +733,26 @@ Tabela&nbsp;2: Empresas ativas por estado.
 <li>Setor: seção CNAE da atividade principal da matriz.</li>
 <li>População: IBGE, estimativa 2026.</li>
 </ul>
-</section>
-<section id="limites" class="level2">
-<h2 class="anchored" data-anchor-id="limites">Limites</h2>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Limites
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ul>
 <li><strong>“Ativa” no cadastro não quer dizer operando</strong>: muitas empresas ativas não têm movimento. O capítulo 2 compara com as que pagam via Pix.</li>
 <li><strong>Não diz de que banco cada empresa é cliente.</strong></li>
 <li>O porte da Receita é declaratório (enquadramento) e não se atualiza com o faturamento real.</li>
 </ul>
+</div>
+</div>
 
 
 </section>

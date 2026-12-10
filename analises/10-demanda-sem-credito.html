@@ -313,6 +313,10 @@ ul.task-list li input[type="checkbox"] {
 
 <p><strong>Pergunta.</strong> Onde as empresas movimentam muito via Pix e tomam pouco crédito?</p>
 <p><strong>Resultado.</strong> No país, o saldo de crédito das empresas equivale a 12,6% do que elas pagaram via Pix em 12 meses. Os estados com menos crédito para o que movimentam são Paraíba, São Paulo, Maranhão, Paraná, Sergipe (de 8,8% a 12,9%); no outro extremo, Piauí chega a 22,1%.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset page-columns page-full">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Por estado</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Mapa</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Dados</a></li></ul>
+<div class="tab-content page-columns page-full">
+<div id="tabset-1-1" class="tab-pane active page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="cell-fig-uf" class="cell page-columns page-full" data-execution_count="2">
 <div class="cell-output cell-output-display page-columns page-full">
 <div id="fig-uf" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -327,6 +331,8 @@ Figura&nbsp;1: Saldo de crédito ÷ Pix pago por empresas em 12 meses, por estad
 </div>
 </div>
 </div>
+</div>
+<div id="tabset-1-2" class="tab-pane page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div id="cell-fig-mapa" class="cell page-columns page-full" data-execution_count="3">
 <div class="cell-output cell-output-display page-columns page-full">
 <div id="fig-mapa" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -341,6 +347,8 @@ Figura&nbsp;2: Saldo de crédito PJ ÷ Pix pago por empresas em 12 meses (todas 
 </div>
 </div>
 </div>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <div class="cell" data-execution_count="4">
 <div id="tbl-uf" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -563,23 +571,45 @@ Tabela&nbsp;1: Crédito e Pix das empresas por estado.
 </figure>
 </div>
 </div>
+</div>
+</div>
+</div>
 <section id="leitura" class="level2">
 <h2 class="anchored" data-anchor-id="leitura">Leitura</h2>
 <ul>
 <li><strong>Para o recorte das micro e pequenas, a ordem muda</strong>: os menores valores ficam em Rio de Janeiro, São Paulo, Distrito Federal (1,3%, 1,7%, 2,1%). O Pix não tem recorte de porte, então nesses estados o denominador inclui as grandes empresas sediadas lá.</li>
 <li>Estados em que a razão é baixa têm muito dinheiro saindo via Pix e pouco saldo de crédito. Uma hipótese é que haja lugar para mais crédito ali; os dados não mostram se existe demanda, só que o crédito tomado é pequeno em relação ao que as empresas movimentam (ver limites).</li>
 </ul>
-</section>
-<section id="como-foi-calculado" class="level2">
-<h2 class="anchored" data-anchor-id="como-foi-calculado">Como foi calculado</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Como foi calculado
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <ul>
 <li>Pix: <code>TransacoesPixPorMunicipio</code>, <code>VL_PagadorPJ</code> somado por estado de dez/2025 a nov/2026 (fluxo de 12 meses).</li>
 <li>Crédito: SCR.data v2, carteira ativa de clientes PJ, <strong>média do saldo</strong> de nov/2025 a out/2026 (estoque). UF da sede da empresa. Micro e pequenas = porte “Micro” + “Pequeno” do SCR.</li>
 <li>Razão = estoque de crédito ÷ fluxo de Pix pago. Não é taxa de uso de crédito; serve para comparar estados entre si.</li>
 </ul>
-</section>
-<section id="limites" class="level2">
-<h2 class="anchored" data-anchor-id="limites">Limites</h2>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Limites
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ul>
 <li><strong>Cruzamento só por estado.</strong> O SCR não abre por município.</li>
 <li><strong>Fluxo contra estoque.</strong> Uma empresa pode pagar o mesmo valor várias vezes no ano via Pix; o crédito é saldo. A comparação é relativa entre estados, não absoluta.</li>
@@ -588,6 +618,8 @@ Tabela&nbsp;1: Crédito e Pix das empresas por estado.
 <li>O Pix das empresas inclui transferências entre contas próprias (a tabela por município não separa).</li>
 <li>Valor movimentado não é renda nem caixa.</li>
 </ul>
+</div>
+</div>
 
 
 </section>

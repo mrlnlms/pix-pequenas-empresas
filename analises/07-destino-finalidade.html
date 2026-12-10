@@ -313,6 +313,10 @@ ul.task-list li input[type="checkbox"] {
 
 <p><strong>Pergunta.</strong> Quanto do Pix das empresas vai para outras empresas, e com que finalidade?</p>
 <p><strong>Resultado.</strong> De dez/2025 a nov/2026, 35% do valor pago via Pix por empresas foi para outras empresas — e 46% foi a própria empresa movendo dinheiro entre contas suas. A “finalidade” publicada pelo BC não diz se o pagamento é a fornecedor: ela só separa Pix comum, Pix Saque e Pix Troco.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset page-columns page-full">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Destinos</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Dados</a></li></ul>
+<div class="tab-content page-columns page-full">
+<div id="tabset-1-1" class="tab-pane active page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="cell-fig-destino" class="cell page-columns page-full" data-execution_count="2">
 <div class="cell-output cell-output-display page-columns page-full">
 <div id="fig-destino" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -327,6 +331,8 @@ Figura&nbsp;1: Pix pago por empresas: participação de cada destino no valor do
 </div>
 </div>
 </div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="cell" data-execution_count="3">
 <div id="tbl-destino" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -382,9 +388,16 @@ Tabela&nbsp;1: Pix pago por empresas, por destino, últimos 12 meses (nominal).
 </figure>
 </div>
 </div>
+</div>
+</div>
+</div>
 <section id="pagamentos-a-outras-empresas-como-e-para-quem" class="level2">
 <h2 class="anchored" data-anchor-id="pagamentos-a-outras-empresas-como-e-para-quem">Pagamentos a outras empresas: como e para quem</h2>
 <p>A tabela não tem a finalidade econômica do pagamento, mas tem a <strong>forma de iniciação</strong>, que dá uma pista: QR Code dinâmico costuma ser gerado pelo recebedor para uma cobrança específica (fatura, pedido); chave e dados manuais indicam que o pagador digitou o destino.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Forma de iniciação</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Porte de quem recebe</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="cell" data-execution_count="4">
 <div id="tbl-forma" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -449,6 +462,8 @@ Tabela&nbsp;2: Pix para outras empresas por forma de iniciação, últimos 12 me
 </figure>
 </div>
 </div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <div class="cell" data-execution_count="5">
 <div id="tbl-porte" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -504,6 +519,9 @@ Tabela&nbsp;3: Pix para outras empresas por porte de quem recebe, últimos 12 me
 </figure>
 </div>
 </div>
+</div>
+</div>
+</div>
 </section>
 <section id="leitura" class="level2">
 <h2 class="anchored" data-anchor-id="leitura">Leitura</h2>
@@ -515,23 +533,44 @@ Tabela&nbsp;3: Pix para outras empresas por porte de quem recebe, últimos 12 me
 <li><strong>Quem recebe</strong>: MEIs recebem 9% das transações entre empresas e 2% do valor.</li>
 <li><strong>Geografia</strong>: 87% do valor B2B com região informada dos dois lados fica dentro da mesma região (B2B total, incluindo mesmo titular: só esta tabela tem região).</li>
 </ul>
-</section>
-<section id="como-foi-calculado" class="level2">
-<h2 class="anchored" data-anchor-id="como-foi-calculado">Como foi calculado</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Como foi calculado
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <ul>
 <li>Empresas pagadoras = naturezas B2B, B2P e B2G. “Mesmo titular” = B2B com <code>mesmatit = S</code> (verificado em <a href="../analises/08-mesma-titularidade.html">capítulo 8</a>). Participações por razão de somas, em valores nominais (comparação dentro do mesmo período).</li>
 <li>Fonte: <code>CnaePorteRecebedor</code>, cujos totais por natureza batem com <code>EstatisticasTransacoesPix</code>. A geografia usa <code>EstatisticasTransacoesPix</code>, a única com região de pagador e recebedor.</li>
 <li>Finalidade e forma de iniciação só são informadas a partir de jul/2021.</li>
 </ul>
-</section>
-<section id="limites" class="level2">
-<h2 class="anchored" data-anchor-id="limites">Limites</h2>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Limites
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ul>
 <li><strong>Porte só de quem recebe.</strong> Em valor, o lado pagador é dominado por grandes empresas, e não há como separar o MEI pagador.</li>
 <li><strong>“Finalidade” não é finalidade econômica.</strong> Não há como separar fornecedor, aluguel ou pagamento a sócio.</li>
 <li>Descrição dos códigos de forma de iniciação é inferida; o BC não publica dicionário.</li>
 <li>Valor movimentado não é renda nem caixa.</li>
 </ul>
+</div>
+</div>
 
 
 </section>

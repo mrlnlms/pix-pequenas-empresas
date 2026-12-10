@@ -313,6 +313,10 @@ ul.task-list li input[type="checkbox"] {
 
 <p><strong>Pergunta.</strong> Há meses previsíveis de pico de pagamento por empresas?</p>
 <p><strong>Resultado.</strong> Nos pagamentos a outras empresas, já sem as transferências entre contas próprias e corrigidos pelo número de dias úteis, nov e dez ficam ambos 7% acima do normal, e fev fica 9% abaixo — vale que cai para 3% quando o Carnaval conta como dia não útil (média de jan/2022 a mai/2026).</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset page-columns page-full">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Perfil sazonal</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Dados</a></li></ul>
+<div class="tab-content page-columns page-full">
+<div id="tabset-1-1" class="tab-pane active page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="cell-fig-perfil" class="cell page-columns page-full" data-execution_count="2">
 <div class="cell-output cell-output-display page-columns page-full">
 <div id="fig-perfil" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -327,6 +331,8 @@ Figura&nbsp;1: Pix pago por empresas a outras empresas (sem mesma titularidade),
 </div>
 </div>
 </div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="cell" data-execution_count="3">
 <div id="tbl-destinos" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -472,6 +478,9 @@ Tabela&nbsp;1: Índice sazonal médio por destino do pagamento (1,00 = mês típ
 </figure>
 </div>
 </div>
+</div>
+</div>
+</div>
 <section id="leitura" class="level2">
 <h2 class="anchored" data-anchor-id="leitura">Leitura</h2>
 <ul>
@@ -482,9 +491,18 @@ Tabela&nbsp;1: Índice sazonal médio por destino do pagamento (1,00 = mês típ
 <li>Pontos próximos da barra indicam que o padrão se repete todo ano; pontos espalhados indicam um mês que varia de ano para ano.</li>
 <li>Para o Pix Parcelado PJ, o fim do ano é o candidato a momento de mais pagamentos a outras empresas, mas com efeito menor do que o total sugeria (7% contra 9% em dezembro). Só pesquisa com as empresas confirma se há aperto nesse período ou em datas que o dado mensal não mostra (ver limites).</li>
 </ul>
-</section>
-<section id="como-foi-calculado" class="level2">
-<h2 class="anchored" data-anchor-id="como-foi-calculado">Como foi calculado</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Como foi calculado
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <ul>
 <li>Fonte: Pix por CNAE e porte do recebedor (CnaePorteRecebedor), que separa mesma titularidade. Destinos: <strong>outras empresas</strong> = natureza B2B sem mesma titularidade (<code>mesmatit</code> ≠ S), o mesmo recorte do <a href="../analises/07-destino-finalidade.html">capítulo 7</a>; <strong>mesmo titular</strong> = B2B com <code>mesmatit</code> = S; <strong>pessoas</strong> = B2P; <strong>governo</strong> = B2G.</li>
 <li>Checagem: os totais por natureza desta tabela batem com as Estatísticas de Transações Pix desde jan/2022 (diferença máxima mensal de 0,1% no B2B, 0,00% no B2P e 1,4% no B2G, que é 0,7% do valor).</li>
@@ -493,9 +511,19 @@ Tabela&nbsp;1: Índice sazonal médio por destino do pagamento (1,00 = mês típ
 <li><strong>Por dia útil</strong>: o valor do mês é dividido pelo número de dias úteis (segunda a sexta, menos os feriados nacionais do pacote <code>holidays</code>) antes de calcular a razão com a média móvel. A versão com Carnaval soma a segunda e a terça de Carnaval aos dias não úteis.</li>
 <li>Contribuição de cada destino ao pico do total = peso do destino no valor do período × (índice do destino − 1). A soma das contribuições aproxima o índice do total.</li>
 </ul>
-</section>
-<section id="limites" class="level2">
-<h2 class="anchored" data-anchor-id="limites">Limites</h2>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Limites
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ul>
 <li><strong>Dado mensal</strong>: não mostra o dia do vencimento (dia 5, dia 20, fim de mês), que é onde o aperto de caixa costuma se concentrar.</li>
 <li><strong>Dias úteis só com feriados nacionais.</strong> Feriados estaduais e municipais não entram, e o Pix funciona todos os dias: a correção supõe que pagamentos entre empresas se concentram em dias úteis. O Carnaval não é feriado nacional; por isso aparece como versão à parte.</li>
@@ -503,6 +531,8 @@ Tabela&nbsp;1: Índice sazonal médio por destino do pagamento (1,00 = mês típ
 <li><strong>Empresa é um bloco só</strong>: o calendário do MEI pode ser diferente do das grandes empresas.</li>
 <li>Poucos anos completos (4 a 5 por mês): a média de cada mês é sensível a um ano atípico.</li>
 </ul>
+</div>
+</div>
 
 
 </section>

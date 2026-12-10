@@ -313,6 +313,10 @@ ul.task-list li input[type="checkbox"] {
 
 <p><strong>Pergunta.</strong> O Pix entre empresas cresce à custa do boleto e da TED?</p>
 <p><strong>Resultado.</strong> Do boleto, não: nos 12 meses até out/2026, foram pagos 32% mais boletos que em 2019, e o valor real pago por boleto subiu 30%. Da TED, só nas transferências pequenas: a quantidade caiu 24% em relação a 2019, mas o valor real subiu 41%.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset page-columns page-full">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Quantidade</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Valor real</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Pix</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Dados</a></li></ul>
+<div class="tab-content page-columns page-full">
+<div id="tabset-1-1" class="tab-pane active page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="cell-fig-qtd" class="cell page-columns page-full" data-execution_count="2">
 <div class="cell-output cell-output-display page-columns page-full">
 <div id="fig-qtd" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -327,6 +331,8 @@ Figura&nbsp;1: Quantidade de transações em 12 meses, por instrumento (bilhões
 </div>
 </div>
 </div>
+</div>
+<div id="tabset-1-2" class="tab-pane page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div id="cell-fig-valor" class="cell page-columns page-full" data-execution_count="3">
 <div class="cell-output cell-output-display page-columns page-full">
 <div id="fig-valor" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -341,6 +347,8 @@ Figura&nbsp;2: Valor real pago em 12 meses, boleto e TED (R$ trilhões, a preço
 </div>
 </div>
 </div>
+</div>
+<div id="tabset-1-3" class="tab-pane page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <div id="cell-fig-pix" class="cell page-columns page-full" data-execution_count="4">
 <div class="cell-output cell-output-display page-columns page-full">
 <div id="fig-pix" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -355,6 +363,8 @@ Figura&nbsp;3: Pix: quantidade de transações em 12 meses (bilhões). Fonte: BC
 </div>
 </div>
 </div>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
 <div class="cell" data-execution_count="5">
 <div id="tbl-resumo" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -451,6 +461,9 @@ Tabela&nbsp;1: Quantidade e valor real em 12 meses, por instrumento. Fonte: BC, 
 </figure>
 </div>
 </div>
+</div>
+</div>
+</div>
 <section id="leitura" class="level2">
 <h2 class="anchored" data-anchor-id="leitura">Leitura</h2>
 <ul>
@@ -462,24 +475,45 @@ Tabela&nbsp;1: Quantidade e valor real em 12 meses, por instrumento. Fonte: BC, 
 <li><strong>Por que 2019 e não o pico.</strong> A TED cresceu durante 2020 (até cerca de 194 milhões por mês) e caiu de uma vez em jan/2021, logo depois da chegada do Pix (nov/2020); o pico em quantidade (12 meses até mar/2021) foi inflado pela pandemia. Contra o pico, a quantidade de TEDs está 57% abaixo e a de boletos, 6% abaixo (pico em fev/2023); em valor real, a TED está 1% abaixo do seu pico.</li>
 <li><strong>Cheque e DOC</strong> praticamente sumiram: o cheque caiu 78% em quantidade desde 2019, e o DOC foi descontinuado.</li>
 </ul>
-</section>
-<section id="como-foi-calculado" class="level2">
-<h2 class="anchored" data-anchor-id="como-foi-calculado">Como foi calculado</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Como foi calculado
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <ul>
 <li>Fonte: BC, Estatísticas de Meios de Pagamento (<code>MPV_DadosAbertos</code>, série mensal). Na fonte, quantidade vem em milhares e valor em R$ milhões; aqui, convertidos para unidades.</li>
 <li>Somas móveis de 12 meses, para tirar a sazonalidade. Valores a preços de out/2026 (IPCA).</li>
 <li>Base de comparação: 12 meses de jan a dez/2019, antes do Pix e da pandemia.</li>
 <li>O Pix desta série inclui o Pix liquidado dentro do próprio banco; por isso é maior que o das outras tabelas do estudo (o Pix do SPI foi, em média, 91% do total desta série nos últimos 12 meses).</li>
 </ul>
-</section>
-<section id="limites" class="level2">
-<h2 class="anchored" data-anchor-id="limites">Limites</h2>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Limites
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ul>
 <li><strong>Sem recorte PF/PJ</strong>: nem a série mensal nem a trimestral do BC separam pessoas e empresas. Não dá para dizer quanto do boleto é pago por empresas, nem se o Pix entre empresas especificamente tirou espaço do boleto ou da TED.</li>
 <li><strong>Correlação, não causa</strong>: a queda da TED coincide com a chegada do Pix, mas a série não diz quem migrou para quê.</li>
 <li><strong>Boleto não é crédito</strong>: o prazo do boleto é negociado entre vendedor e comprador e não aparece nestes dados.</li>
 <li>Valor movimentado não é renda nem caixa.</li>
 </ul>
+</div>
+</div>
 
 
 </section>

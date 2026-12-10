@@ -313,6 +313,10 @@ ul.task-list li input[type="checkbox"] {
 
 <p><strong>Pergunta.</strong> Quanto dinheiro circula entre contas do mesmo titular — sinal de mistura entre pessoa e empresa?</p>
 <p><strong>Resultado.</strong> De dez/2025 a nov/2026, 56% do valor do Pix entre empresas (R$ 10,4 trilhões) foi a empresa transferindo para outra conta sua. Mas o dado <strong>não mostra a mistura entre pessoa e empresa</strong>: a marca de “mesma titularidade” só aparece quando os dois lados são do mesmo tipo (empresa→empresa ou pessoa→pessoa), nunca entre o CPF do dono e o CNPJ do MEI.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset page-columns page-full">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Série</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Dados</a></li></ul>
+<div class="tab-content page-columns page-full">
+<div id="tabset-1-1" class="tab-pane active page-columns page-full" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="cell-fig-serie" class="cell page-columns page-full" data-execution_count="2">
 <div class="cell-output cell-output-display page-columns page-full">
 <div id="fig-serie" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
@@ -327,6 +331,8 @@ Figura&nbsp;1: Parcela do valor do Pix B2B que é transferência entre contas do
 </div>
 </div>
 </div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="cell" data-execution_count="3">
 <div id="tbl-mesmatit" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -391,6 +397,9 @@ Tabela&nbsp;1: Parcela de transferências entre contas do mesmo titular, último
 </figure>
 </div>
 </div>
+</div>
+</div>
+</div>
 <section id="leitura" class="level2">
 <h2 class="anchored" data-anchor-id="leitura">Leitura</h2>
 <ul>
@@ -399,9 +408,18 @@ Tabela&nbsp;1: Parcela de transferências entre contas do mesmo titular, último
 <li><strong>Fronteira pessoa-empresa — o que dá para ver.</strong> O BC marca algumas pessoas físicas recebedoras como <code>mei = S</code> (leitura provável: CPF de quem é titular de um MEI; o BC não define). Nos últimos 12 meses, essas pessoas receberam R$ 557 bilhões de empresas (B2P) — o que inclui a retirada do dono do próprio MEI, mas também salário e pagamento de qualquer outra empresa. Do outro lado, MEIs receberam R$ 218 bilhões de pessoas (P2B), de 399 bilhões recebidos no total — o que inclui o dono colocando dinheiro no MEI, mas sobretudo vendas a consumidores. <strong>Nenhum dos dois números isola a mistura</strong>; servem só como teto.</li>
 <li>A mistura entre conta pessoal e conta do MEI é pergunta para pesquisa com usuários (questionário e entrevistas) e para dados internos dos bancos, que sabem quem é dono de qual MEI.</li>
 </ul>
-</section>
-<section id="como-foi-calculado" class="level2">
-<h2 class="anchored" data-anchor-id="como-foi-calculado">Como foi calculado</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Como foi calculado
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>Fonte: <code>CnaePorteRecebedor</code> (visão do recebedor). O BC não publica dicionário; o significado dos campos foi <strong>verificado nos dados</strong>:</p>
 <ul>
 <li><strong>Totais</strong>: somados por natureza, batem com <code>EstatisticasTransacoesPix</code> (maior diferença nos últimos 12 meses: 0,23%).</li>
@@ -410,14 +428,26 @@ Tabela&nbsp;1: Parcela de transferências entre contas do mesmo titular, último
 <li><strong><code>porte</code></strong>: porte do recebedor PJ (Microempresa, Pequeno Porte, Demais). Neste relatório, MEI é separado das demais microempresas.</li>
 <li><strong><code>vldinespec</code></strong> e <strong><code>vlcompra</code></strong>: no Pix Saque, <code>vldinespec</code> é igual ao valor total (dinheiro em espécie entregue); no Pix Troco, o valor se divide entre <code>vlcompra</code> (a compra) e <code>vldinespec</code> (o troco). Não são usados nesta análise.</li>
 </ul>
-</section>
-<section id="limites" class="level2">
-<h2 class="anchored" data-anchor-id="limites">Limites</h2>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Limites
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ul>
 <li><strong>Não isola a mistura pessoa-empresa</strong>, que é justamente o que a pergunta queria (ver acima).</li>
 <li>Não se sabe se “mesmo titular” considera o CNPJ completo (mesmo estabelecimento) ou só a raiz (matriz e filiais). Para o MEI, que tem um só estabelecimento, isso não muda nada.</li>
 <li>Valor movimentado não é renda nem caixa; transferência entre contas próprias é justamente o mesmo dinheiro contado de novo.</li>
 </ul>
+</div>
+</div>
 
 
 </section>
