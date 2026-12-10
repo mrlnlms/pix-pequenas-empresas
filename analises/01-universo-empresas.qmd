@@ -92,7 +92,7 @@ plt.show()
 
 ```{python}
 #| label: tbl-uf
-#| tbl-cap: "Empresas ativas por estado."
+#| tbl-cap: "Empresas ativas por estado. Fonte: Receita Federal (CNPJ); IBGE (população)."
 t = uf.sort_values("MEI", ascending=False)
 t = pd.DataFrame({
     "Estado": [ufs[c] for c in t.index],
@@ -138,7 +138,7 @@ plt.show()
 
 ```{python}
 #| label: tbl-porte
-#| tbl-cap: "Empresas ativas por porte (matrizes, base do CNPJ da Receita Federal)."
+#| tbl-cap: "Empresas ativas por porte (matrizes, base do CNPJ da Receita Federal). Fonte: Receita Federal (CNPJ)."
 ordem = [c for c in ORDEM_PORTE + ["Não informado"] if c in por_porte.index]
 t = pd.DataFrame({"Empresas (mil)": (por_porte[ordem] / 1e3).map(lambda v: fmt_num(v, 0)),
                   "Participação": (por_porte[ordem] / total).map(fmt_pct)})

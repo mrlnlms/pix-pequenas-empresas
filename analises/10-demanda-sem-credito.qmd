@@ -33,7 +33,7 @@ outro extremo, `{python} titulo(alto["estado"].iloc[0])` chega a
 
 ```{python}
 #| label: fig-uf
-#| fig-cap: "Saldo de crédito ÷ Pix pago por empresas em 12 meses, por estado. Azul: crédito de todas as empresas; laranja: só micro e pequenas. Fonte: BC, Transações Pix por Município e SCR.data."
+#| fig-cap: "Saldo de crédito ÷ Pix pago por empresas em 12 meses, por estado. Azul: crédito de todas as empresas; laranja: só micro e pequenas. Fonte: BC, Transações Pix por Município; BC, SCR.data."
 fig, ax = plt.subplots(figsize=(8, 6.4))
 y = np.arange(len(d))
 for yy, (_, r) in zip(y, d.iterrows()):
@@ -55,7 +55,7 @@ plt.show()
 
 ```{python}
 #| label: fig-mapa
-#| fig-cap: "Saldo de crédito PJ ÷ Pix pago por empresas em 12 meses (todas as empresas). Mais claro: menos crédito para o que movimentam. Fonte: BC, Transações Pix por Município e SCR.data."
+#| fig-cap: "Saldo de crédito PJ ÷ Pix pago por empresas em 12 meses (todas as empresas). Mais claro: menos crédito para o que movimentam. Fonte: BC, Transações Pix por Município; BC, SCR.data."
 fig, ax = plt.subplots(figsize=(7, 6.3))
 mapa(ax, d.set_index("estado_ibge")["razao"], nivel="uf", cmap=SEQUENCIAL,
      rotulo_barra="Crédito ÷ Pix pago", formato_barra=mtick.PercentFormatter(1.0, decimals=0))
@@ -66,7 +66,7 @@ plt.show()
 
 ```{python}
 #| label: tbl-uf
-#| tbl-cap: "Crédito e Pix das empresas por estado."
+#| tbl-cap: "Crédito e Pix das empresas por estado. Fonte: BC, Transações Pix por Município; BC, SCR.data."
 t = pd.DataFrame({
     "Estado": d["estado"].map(titulo),
     "Pix pago por empresas, 12 meses (R$ bi)": (d["vl_pagadorpj"] / 1e9).map(lambda v: fmt_num(v, 0)),

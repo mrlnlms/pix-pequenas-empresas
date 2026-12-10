@@ -94,7 +94,7 @@ plt.show()
 
 ```{python}
 #| label: tbl-grandes
-#| tbl-cap: "Municípios com 100 mil habitantes ou mais: os 10 em que as empresas mais pagam em relação ao que recebem, e os 10 no extremo oposto (últimos 12 meses)."
+#| tbl-cap: "Municípios com 100 mil habitantes ou mais: os 10 em que as empresas mais pagam em relação ao que recebem, e os 10 no extremo oposto (últimos 12 meses). Fonte: BC, Transações Pix por Município; IBGE (população)."
 def fmt_tab(df):
     return pd.DataFrame({
         "Município": df["municipio"].map(titulo) + " (" + df["estado"].map(titulo) + ")",

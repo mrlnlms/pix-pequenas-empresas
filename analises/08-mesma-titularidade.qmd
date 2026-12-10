@@ -75,7 +75,7 @@ pessoa→pessoa), nunca entre o CPF do dono e o CNPJ do MEI.
 
 ```{python}
 #| label: fig-serie
-#| fig-cap: "Parcela do valor do Pix B2B que é transferência entre contas do mesmo titular, por porte de quem recebe."
+#| fig-cap: "Parcela do valor do Pix B2B que é transferência entre contas do mesmo titular, por porte de quem recebe. Fonte: BC, Pix por CNAE e porte do recebedor."
 s = serie[ORDEM_PORTE].dropna(how="all")
 s = s[s.index >= "2021-01-01"]
 cores = dict(zip(ORDEM_PORTE, [AZUL, LARANJA, VERDE_AGUA, AMARELO]))
@@ -94,7 +94,7 @@ plt.show()
 
 ```{python}
 #| label: tbl-mesmatit
-#| tbl-cap: "Parcela de transferências entre contas do mesmo titular, últimos 12 meses."
+#| tbl-cap: "Parcela de transferências entre contas do mesmo titular, últimos 12 meses. Fonte: BC, Pix por CNAE e porte do recebedor."
 linhas = {"B2B — total": s_b2b}
 for p in ORDEM_PORTE:
     linhas[f"B2B — recebedor {p}"] = s_b2b_porte.loc[p].to_dict()

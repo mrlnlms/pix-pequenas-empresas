@@ -74,7 +74,7 @@ plt.show()
 
 ```{python}
 #| label: tbl-destino
-#| tbl-cap: "Pix pago por empresas, por destino, últimos 12 meses (nominal)."
+#| tbl-cap: "Pix pago por empresas, por destino, últimos 12 meses (nominal). Fonte: BC, Pix por CNAE e porte do recebedor."
 tab = pd.DataFrame({
     "Participação no valor": dest12_sh["vllanliq"].map(fmt_pct),
     "Participação na quantidade": dest12_sh["qtlanliq"].map(fmt_pct),
@@ -97,7 +97,7 @@ uma pista: QR Code dinâmico costuma ser gerado pelo recebedor para uma cobranç
 
 ```{python}
 #| label: tbl-forma
-#| tbl-cap: "Pix para outras empresas por forma de iniciação, últimos 12 meses. Códigos como publicados pelo BC; descrição inferida (o BC não publica dicionário)."
+#| tbl-cap: "Pix para outras empresas por forma de iniciação, últimos 12 meses. Códigos como publicados pelo BC; descrição inferida (o BC não publica dicionário). Fonte: BC, Pix por CNAE e porte do recebedor."
 desc = {
     "DICT": "Chave Pix",
     "MANU": "Dados da conta digitados",
@@ -119,7 +119,7 @@ tabela(f)
 
 ```{python}
 #| label: tbl-porte
-#| tbl-cap: "Pix para outras empresas por porte de quem recebe, últimos 12 meses."
+#| tbl-cap: "Pix para outras empresas por porte de quem recebe, últimos 12 meses. Fonte: BC, Pix por CNAE e porte do recebedor."
 p = pd.DataFrame({
     "Participação no valor": por_porte_sh["vllanliq"].map(fmt_pct),
     "Participação na quantidade": por_porte_sh["qtlanliq"].map(fmt_pct),

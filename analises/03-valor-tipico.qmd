@@ -61,7 +61,7 @@ médias e grandes, o Pix vindo de outra empresa tem média de R$
 
 ```{python}
 #| label: fig-porte
-#| fig-cap: "Valor médio por Pix recebido, por porte de quem recebe e origem do pagamento (últimos 12 meses, sem transferências entre contas do mesmo titular). Escala logarítmica."
+#| fig-cap: "Valor médio por Pix recebido, por porte de quem recebe e origem do pagamento (últimos 12 meses, sem transferências entre contas do mesmo titular). Escala logarítmica. Fonte: BC, Pix por CNAE e porte do recebedor."
 fig, ax = plt.subplots(figsize=(8, 3.6))
 y = np.arange(len(ORDEM_PORTE))
 for i, (orig, cor) in enumerate([("De empresas", AZUL), ("De pessoas", LARANJA)]):
@@ -86,7 +86,7 @@ plt.show()
 
 ```{python}
 #| label: fig-setor
-#| fig-cap: "Pequenas empresas (MEI, micro e pequeno porte): valor médio por Pix recebido, por setor (os 12 setores com mais valor recebido; últimos 12 meses, sem mesmo titular). Escala logarítmica."
+#| fig-cap: "Pequenas empresas (MEI, micro e pequeno porte): valor médio por Pix recebido, por setor (os 12 setores com mais valor recebido; últimos 12 meses, sem mesmo titular). Escala logarítmica. Fonte: BC, Pix por CNAE e porte do recebedor."
 fig, ax = plt.subplots(figsize=(8, 5.2))
 y = np.arange(len(tk_setor))
 for orig, cor in [("De empresas", AZUL), ("De pessoas", LARANJA)]:
@@ -108,7 +108,7 @@ plt.show()
 
 ```{python}
 #| label: fig-evo
-#| fig-cap: "Valor médio real por Pix recebido de outras empresas, por porte de quem recebe."
+#| fig-cap: "Valor médio real por Pix recebido de outras empresas, por porte de quem recebe. Fonte: BC, Pix por CNAE e porte do recebedor; IPCA (IBGE)."
 cores = dict(zip(ORDEM_PORTE, [AZUL, LARANJA, VERDE_AGUA, AMARELO]))
 fig, ax = plt.subplots()
 for p in ORDEM_PORTE:
@@ -124,7 +124,7 @@ plt.show()
 
 ```{python}
 #| label: tbl-porte
-#| tbl-cap: "Valor médio e quantidade de Pix recebidos, por porte de quem recebe (últimos 12 meses, sem mesmo titular)."
+#| tbl-cap: "Valor médio e quantidade de Pix recebidos, por porte de quem recebe (últimos 12 meses, sem mesmo titular). Fonte: BC, Pix por CNAE e porte do recebedor."
 tab = pd.DataFrame({
     "Médio de empresas (R$)": tk_porte["De empresas"].map(lambda v: fmt_num(v, 0)),
     "Médio de pessoas (R$)": tk_porte["De pessoas"].map(lambda v: fmt_num(v, 0)),

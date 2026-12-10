@@ -89,7 +89,7 @@ cerca de `{python} fmt_num(100 * taxa_br, 0)` pagando via Pix num mês típico.
 
 ```{python}
 #| label: fig-serie
-#| fig-cap: "Empresas que pagaram pelo menos um Pix no mês (milhões), soma dos municípios."
+#| fig-cap: "Empresas que pagaram pelo menos um Pix no mês (milhões), soma dos municípios. Fonte: BC, Transações Pix por Município."
 fig, ax = plt.subplots()
 ax.plot(nac.index, nac["qt_pes_pagadorpj"] / 1e6, color=AZUL)
 ax.set_ylim(bottom=0)
@@ -103,7 +103,7 @@ plt.show()
 
 ```{python}
 #| label: fig-freq
-#| fig-cap: "Pix pagos por empresa pagadora no mês."
+#| fig-cap: "Pix pagos por empresa pagadora no mês. Fonte: BC, Transações Pix por Município."
 fig, ax = plt.subplots(figsize=(8, 3.2))
 ax.plot(nac.index, nac["freq"], color=AZUL)
 ax.set_ylim(bottom=0)
@@ -136,7 +136,7 @@ tabela(pd.DataFrame({
 
 ```{python}
 #| label: fig-mapa
-#| fig-cap: "Empresas pagadoras via Pix num mês típico (média dos últimos 12 meses) ÷ empresas ativas na Receita, por município. Escala cortada em 30% e 70%."
+#| fig-cap: "Empresas pagadoras via Pix num mês típico (média dos últimos 12 meses) ÷ empresas ativas na Receita, por município. Escala cortada em 30% e 70%. Fonte: BC, Transações Pix por Município; Receita Federal (CNPJ)."
 fig, ax = plt.subplots(figsize=(7.5, 7))
 v = mun.set_index("municipio_ibge")["taxa"]
 mapa(ax, v.clip(0.3, 0.7), nivel="municipio", cmap=SEQUENCIAL, norm=mpl.colors.Normalize(0.3, 0.7),
@@ -148,7 +148,7 @@ plt.show()
 
 ```{python}
 #| label: tbl-uf
-#| tbl-cap: "Empresas pagadoras via Pix por estado (média mensal dos últimos 12 meses)."
+#| tbl-cap: "Empresas pagadoras via Pix por estado (média mensal dos últimos 12 meses). Fonte: BC, Transações Pix por Município; Receita Federal (CNPJ)."
 t = uf.sort_values("taxa", ascending=False)
 t = pd.DataFrame({
     "Estado": [ufs[c] for c in t.index],

@@ -61,7 +61,7 @@ não útil (média de `{python} periodo`).
 
 ```{python}
 #| label: fig-perfil
-#| fig-cap: "Pix pago por empresas a outras empresas (sem mesma titularidade), valor real por dia útil, em relação à média móvel de 12 meses (1 = mês típico). Barras: média dos anos; pontos: cada ano."
+#| fig-cap: "Pix pago por empresas a outras empresas (sem mesma titularidade), valor real por dia útil, em relação à média móvel de 12 meses (1 = mês típico). Barras: média dos anos; pontos: cada ano. Fonte: BC, Pix por CNAE e porte do recebedor; IPCA (IBGE)."
 fig, ax = plt.subplots()
 x = np.arange(1, 13)
 ax.bar(x, pa - 1, bottom=1, color=AZUL, width=0.6)
@@ -77,7 +77,7 @@ plt.show()
 
 ```{python}
 #| label: tbl-destinos
-#| tbl-cap: "Índice sazonal médio por destino do pagamento (1,00 = mês típico). As quatro primeiras colunas e o total por dia útil dividem o valor do mês pelos dias úteis; a última repete o cálculo da versão anterior do capítulo (total do mês, sem separar destinos)."
+#| tbl-cap: "Índice sazonal médio por destino do pagamento (1,00 = mês típico). As quatro primeiras colunas e o total por dia útil dividem o valor do mês pelos dias úteis; a última repete o cálculo da versão anterior do capítulo (total do mês, sem separar destinos). Fonte: BC, Pix por CNAE e porte do recebedor; IPCA (IBGE)."
 tab = p_du[DESTINOS + ["Total"]].rename(columns={"Total": "Total por dia útil"})
 tab["Total do mês (versão anterior)"] = p_mes["Total"]
 tab.index = MESES_PT

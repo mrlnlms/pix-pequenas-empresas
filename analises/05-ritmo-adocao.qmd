@@ -73,7 +73,7 @@ maior que nos 12 meses anteriores — um ano antes, essa alta era de
 
 ```{python}
 #| label: fig-yoy
-#| fig-cap: "Pix entre empresas diferentes (B2B sem mesma titularidade): crescimento dos 12 meses acumulados contra os 12 meses anteriores. Valor deflacionado pelo IPCA."
+#| fig-cap: "Pix entre empresas diferentes (B2B sem mesma titularidade): crescimento dos 12 meses acumulados contra os 12 meses anteriores. Valor deflacionado pelo IPCA. Fonte: BC, Pix por CNAE e porte do recebedor; IPCA (IBGE)."
 s = g_out.dropna()
 fig, ax = plt.subplots()
 ax.plot(s.index, s["quantidade"], color=AZUL)
@@ -92,7 +92,7 @@ plt.show()
 
 ```{python}
 #| label: fig-porte
-#| fig-cap: "Quantidade de Pix entre empresas diferentes, por porte de quem recebe: crescimento dos 12 meses acumulados contra os 12 meses anteriores."
+#| fig-cap: "Quantidade de Pix entre empresas diferentes, por porte de quem recebe: crescimento dos 12 meses acumulados contra os 12 meses anteriores. Fonte: BC, Pix por CNAE e porte do recebedor."
 s = g_porte.dropna()
 cores = dict(zip(ORDEM_PORTE, [AZUL, LARANJA, VERDE_AGUA, AMARELO]))
 fig, ax = plt.subplots()
@@ -111,7 +111,7 @@ plt.show()
 
 ```{python}
 #| label: fig-nivel
-#| fig-cap: "Pix B2B por mês (milhões de transações): entre empresas diferentes e entre contas do mesmo titular."
+#| fig-cap: "Pix B2B por mês (milhões de transações): entre empresas diferentes e entre contas do mesmo titular. Fonte: BC, Pix por CNAE e porte do recebedor."
 fig, ax = plt.subplots()
 ax.plot(outras.index, outras["quantidade"] / 1e6, color=AZUL)
 ax.plot(proprias.index, proprias["quantidade"] / 1e6, color=LARANJA)
