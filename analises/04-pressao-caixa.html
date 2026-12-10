@@ -311,7 +311,6 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Pergunta.</strong> Onde as empresas pagam mais do que recebem via Pix?</p>
 <p><strong>Resultado.</strong> No Brasil como um todo, as empresas pagam e recebem praticamente o mesmo via Pix (razão 1,00 de dez/2025 a nov/2026), mas em 59% dos municípios as empresas locais pagaram mais do que receberam (59% ponderando pela população, 58% pelo número de empresas). Por estado, a razão vai de 0,55 (Distrito Federal) a 1,11 (Santa Catarina).</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset page-columns page-full">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Mapa</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Por estado</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Dados</a></li></ul>
@@ -702,26 +701,18 @@ Tabela&nbsp;2: Valor pago e recebido via Pix por empresas, por estado (últimos 
 </div>
 </div>
 </div>
-<section id="leitura" class="level2">
-<h2 class="anchored" data-anchor-id="leitura">Leitura</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Interpretação</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Como foi calculado</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Limites de análise</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <ul>
 <li><strong>Por tamanho de município</strong>, a razão é: até 20 mil 1,05; 20 a 100 mil 1,06; 100 a 500 mil 1,07; mais de 500 mil 0,95. A mediana dos municípios é 1,03.</li>
 <li><strong>Não é efeito de sede de empresa em capital.</strong> A proporção quase não muda quando os municípios são ponderados pela população (59%) ou pelo número de empresas (58%). Há um efeito pequeno na direção esperada: somadas, as empresas das capitais recebem um pouco mais do que pagam (razão 0,96), e as do interior pagam um pouco mais (1,04).</li>
 <li><strong>Onde a razão fica abaixo de 1</strong>, as empresas locais recebem via Pix mais do que pagam. Os dados não dizem por quê; o setor das empresas de cada município (capítulo 1, base da Receita) pode ajudar a explicar.</li>
-<li>Para o Pix Parcelado PJ, os municípios em vermelho são candidatos a lugares onde o Pix de saída das empresas é relativamente grande — um Pix parcelado atua justamente na saída. Mas a razão não diz que essas empresas estão apertadas: ver limites.</li>
+<li>Para o Pix Parcelado PJ, os municípios em vermelho são candidatos a lugares onde o Pix de saída das empresas é relativamente grande — um Pix parcelado atua justamente na saída. Mas a razão não diz que essas empresas estão apertadas: ver a aba Limites de análise.</li>
 </ul>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Como foi calculado
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <ul>
 <li>Fonte: <code>TransacoesPixPorMunicipio</code>, colunas <code>VL_PagadorPJ</code> e <code>VL_RecebedorPJ</code> somadas nos últimos 12 meses (razão de somas). O município é o do cadastro de quem paga ou recebe; a soma de todos os municípios bate com os totais nacionais de <code>EstatisticasTransacoesPix</code>.</li>
 <li>O registro “Não informado” (0,3% do valor pago por empresas) fica fora do mapa e das tabelas.</li>
@@ -730,18 +721,7 @@ Tabela&nbsp;2: Valor pago e recebido via Pix por empresas, por estado (últimos 
 <li>Proporção ponderada = soma da população (ou das empresas) dos municípios em que as empresas pagam mais do que recebem ÷ total. Capitais e interior: razão de somas de cada grupo.</li>
 </ul>
 </div>
-</div>
-</div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Importante</span>Limites
-</div>
-</div>
-<div class="callout-body-container callout-body">
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
 <ul>
 <li><strong>Pix é só parte do caixa</strong>: uma empresa que recebe por cartão ou boleto e paga por Pix aparece “pagando mais” sem estar apertada. A razão mede o lado Pix, não o saldo de caixa.</li>
 <li><strong>Transferências entre contas próprias entram nos dois lados</strong>: a tabela por município não separa mesma titularidade. Se as contas da mesma empresa estão cadastradas no mesmo município, elas se anulam na razão; filiais em municípios diferentes não se anulam.</li>
@@ -750,9 +730,9 @@ Tabela&nbsp;2: Valor pago e recebido via Pix por empresas, por estado (últimos 
 </ul>
 </div>
 </div>
+</div>
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -311,7 +311,6 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Pergunta.</strong> Há meses previsíveis de pico de pagamento por empresas?</p>
 <p><strong>Resultado.</strong> Nos pagamentos a outras empresas, já sem as transferências entre contas próprias e corrigidos pelo número de dias úteis, nov e dez ficam ambos 7% acima do normal, e fev fica 9% abaixo — vale que cai para 3% quando o Carnaval conta como dia não útil (média de jan/2022 a mai/2026).</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset page-columns page-full">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Perfil sazonal</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Dados</a></li></ul>
@@ -481,28 +480,20 @@ Tabela&nbsp;1: Índice sazonal médio por destino do pagamento (1,00 = mês típ
 </div>
 </div>
 </div>
-<section id="leitura" class="level2">
-<h2 class="anchored" data-anchor-id="leitura">Leitura</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Interpretação</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Como foi calculado</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Limites de análise</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <ul>
 <li><strong>De onde vinha o pico de dezembro.</strong> Na versão anterior do capítulo, o total pago por empresas ficava 9% acima do normal em dezembro. Desse excesso, 3,5 pontos vinham de transferências entre contas do mesmo titular, 2,7 de pagamentos a pessoas (salários, 13º, bônus) e 2,6 de pagamentos a outras empresas. O índice de pagamentos a pessoas em dezembro é 1,13, o maior entre os destinos, coerente com o 13º.</li>
 <li><strong>Dias úteis mexem pouco em dezembro</strong> (1,07 no total do mês contra 1,07 por dia útil, para outras empresas), <strong>mas explicam boa parte de fevereiro</strong>: 0,87 no total do mês, 0,91 por dia útil e 0,97 quando o Carnaval também conta como dia não útil. O vale de fevereiro da versão anterior era, em grande parte, mês curto mais Carnaval.</li>
 <li><strong>Novembro só aparece como pico depois da correção por dia útil</strong>: no total do mês, o índice de pagamentos a outras empresas é 0,99; por dia útil, 1,07. Novembro tem feriados nacionais (Finados, Proclamação da República e, desde 2024, Consciência Negra), então o mesmo valor se concentra em menos dias. Ficou acima de 1 em 4 de 4 anos; dezembro, em 3 de 4.</li>
 <li><strong>O que sobra para pagamentos a fornecedores</strong> é um fim de ano mais forte (nov e dez) e um início de ano mais fraco (fev e jan), com todos os meses entre 0,91 e 1,07. Com o Carnaval fora dos dias úteis, o mês mais fraco passa a ser jan (0,94).</li>
 <li>Pontos próximos da barra indicam que o padrão se repete todo ano; pontos espalhados indicam um mês que varia de ano para ano.</li>
-<li>Para o Pix Parcelado PJ, o fim do ano é o candidato a momento de mais pagamentos a outras empresas, mas com efeito menor do que o total sugeria (7% contra 9% em dezembro). Só pesquisa com as empresas confirma se há aperto nesse período ou em datas que o dado mensal não mostra (ver limites).</li>
+<li>Para o Pix Parcelado PJ, o fim do ano é o candidato a momento de mais pagamentos a outras empresas, mas com efeito menor do que o total sugeria (7% contra 9% em dezembro). Só pesquisa com as empresas confirma se há aperto nesse período ou em datas que o dado mensal não mostra (ver a aba Limites de análise).</li>
 </ul>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Como foi calculado
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <ul>
 <li>Fonte: Pix por CNAE e porte do recebedor (CnaePorteRecebedor), que separa mesma titularidade. Destinos: <strong>outras empresas</strong> = natureza B2B sem mesma titularidade (<code>mesmatit</code> ≠ S), o mesmo recorte do <a href="../analises/07-destino-finalidade.html">capítulo 7</a>; <strong>mesmo titular</strong> = B2B com <code>mesmatit</code> = S; <strong>pessoas</strong> = B2P; <strong>governo</strong> = B2G.</li>
 <li>Checagem: os totais por natureza desta tabela batem com as Estatísticas de Transações Pix desde jan/2022 (diferença máxima mensal de 0,1% no B2B, 0,00% no B2P e 1,4% no B2G, que é 0,7% do valor).</li>
@@ -512,18 +503,7 @@ Tabela&nbsp;1: Índice sazonal médio por destino do pagamento (1,00 = mês típ
 <li>Contribuição de cada destino ao pico do total = peso do destino no valor do período × (índice do destino − 1). A soma das contribuições aproxima o índice do total.</li>
 </ul>
 </div>
-</div>
-</div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Importante</span>Limites
-</div>
-</div>
-<div class="callout-body-container callout-body">
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
 <ul>
 <li><strong>Dado mensal</strong>: não mostra o dia do vencimento (dia 5, dia 20, fim de mês), que é onde o aperto de caixa costuma se concentrar.</li>
 <li><strong>Dias úteis só com feriados nacionais.</strong> Feriados estaduais e municipais não entram, e o Pix funciona todos os dias: a correção supõe que pagamentos entre empresas se concentram em dias úteis. O Carnaval não é feriado nacional; por isso aparece como versão à parte.</li>
@@ -533,9 +513,9 @@ Tabela&nbsp;1: Índice sazonal médio por destino do pagamento (1,00 = mês típ
 </ul>
 </div>
 </div>
+</div>
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

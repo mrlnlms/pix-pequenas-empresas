@@ -310,7 +310,6 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Pergunta.</strong> Como evoluem contestações e fraudes no Pix?</p>
 <p><strong>Resultado.</strong> De nov/2025 a out/2026, houve 4,2 contestações por fraude aceitas a cada 100 mil Pix (contra 6,1 nos 12 meses anteriores), e só 12% do valor dessas fraudes voltou ao pagador.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset page-columns page-full">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Contestações</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Devolução</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Dados</a></li></ul>
@@ -410,25 +409,17 @@ Tabela&nbsp;1: Para onde foi o valor das contestações aceitas, últimos 12 mes
 </div>
 </div>
 </div>
-<section id="leitura" class="level2">
-<h2 class="anchored" data-anchor-id="leitura">Leitura</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Interpretação</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Como foi calculado</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Limites de análise</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <ul>
 <li>Nos últimos 12 meses, o valor de contestações aceitas somou R$ 7,9 bilhões, 0,022% do valor total do Pix no período. Fraude é rara por transação, mas pouco do valor é recuperado: a maior causa de não devolução é a falta de saldo na conta que recebeu (48% do valor aceito).</li>
 <li>Só 9% das contestações registradas foram aceitas.</li>
 <li>Para o Pix Parcelado PJ, o risco central de crédito é outro (inadimplência), mas estes dados levantam uma pergunta de desenho do produto: o que acontece com as parcelas quando o Pix pago com crédito cai num golpe e a devolução via MED não recupera o valor — o caso da maioria das contestações aceitas.</li>
 </ul>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Como foi calculado
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <p>O BC não publica dicionário destes campos. As definições abaixo foram <strong>verificadas nos dados</strong>:</p>
 <ul>
 <li><code>Qtdecontestacoesaceitasacada100mil</code> = contestações aceitas ÷ total de Pix do mês em <code>EstatisticasTransacoesPix</code> × 100 mil. Bate (diferença &lt; 1%) em 100% dos meses.</li>
@@ -437,18 +428,7 @@ Tabela&nbsp;1: Para onde foi o valor das contestações aceitas, últimos 12 mes
 </ul>
 <p>A série começa em jan/2022; o BC publica 30 dias após o fim do mês, por isso termina em out/2026.</p>
 </div>
-</div>
-</div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Importante</span>Limites
-</div>
-</div>
-<div class="callout-body-container callout-body">
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
 <ul>
 <li><strong>Sem recorte PF/PJ</strong>: não dá para saber quanto das fraudes envolve empresas, como pagadoras ou recebedoras.</li>
 <li><strong>Só fraudes contestadas via MED</strong> (Mecanismo Especial de Devolução). Golpe não contestado, ou contestado por outro canal, não entra.</li>
@@ -456,9 +436,9 @@ Tabela&nbsp;1: Para onde foi o valor das contestações aceitas, últimos 12 mes
 </ul>
 </div>
 </div>
+</div>
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

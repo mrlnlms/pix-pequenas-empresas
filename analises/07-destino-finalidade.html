@@ -311,7 +311,6 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Pergunta.</strong> Quanto do Pix das empresas vai para outras empresas, e com que finalidade?</p>
 <p><strong>Resultado.</strong> De dez/2025 a nov/2026, 35% do valor pago via Pix por empresas foi para outras empresas — e 46% foi a própria empresa movendo dinheiro entre contas suas. A “finalidade” publicada pelo BC não diz se o pagamento é a fornecedor: ela só separa Pix comum, Pix Saque e Pix Troco.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset page-columns page-full">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Destinos</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Dados</a></li></ul>
@@ -522,9 +521,10 @@ Tabela&nbsp;3: Pix para outras empresas por porte de quem recebe, últimos 12 me
 </div>
 </div>
 </div>
-</section>
-<section id="leitura" class="level2">
-<h2 class="anchored" data-anchor-id="leitura">Leitura</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Interpretação</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Como foi calculado</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Limites de análise</a></li></ul>
+<div class="tab-content">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <ul>
 <li><strong>Só parte do valor que sai é pagamento a outra empresa</strong>: fora as transferências entre contas próprias, empresas pagam via Pix a outras empresas 35% do valor, e a pessoas, 18%. Em quantidade, a ordem se inverte: 68% das transações vão para pessoas (a tabela não separa salário, pagamento a autônomo ou retirada do dono).</li>
 <li><strong>Valor médio</strong>: R$ 3.155 por Pix para outra empresa, contra R$ 536 por Pix para pessoa. São médias puxadas pelos pagamentos das grandes empresas; a tabela não permite calcular a mediana.</li>
@@ -533,42 +533,22 @@ Tabela&nbsp;3: Pix para outras empresas por porte de quem recebe, últimos 12 me
 <li><strong>Quem recebe</strong>: MEIs recebem 9% das transações entre empresas e 2% do valor.</li>
 <li><strong>Geografia</strong>: 87% do valor B2B com região informada dos dois lados fica dentro da mesma região (B2B total, incluindo mesmo titular: só esta tabela tem região).</li>
 </ul>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Como foi calculado
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
 <ul>
 <li>Empresas pagadoras = naturezas B2B, B2P e B2G. “Mesmo titular” = B2B com <code>mesmatit = S</code> (verificado em <a href="../analises/08-mesma-titularidade.html">capítulo 8</a>). Participações por razão de somas, em valores nominais (comparação dentro do mesmo período).</li>
 <li>Fonte: <code>CnaePorteRecebedor</code>, cujos totais por natureza batem com <code>EstatisticasTransacoesPix</code>. A geografia usa <code>EstatisticasTransacoesPix</code>, a única com região de pagador e recebedor.</li>
 <li>Finalidade e forma de iniciação só são informadas a partir de jul/2021.</li>
 </ul>
 </div>
-</div>
-</div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Importante</span>Limites
-</div>
-</div>
-<div class="callout-body-container callout-body">
+<div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
 <ul>
 <li><strong>Porte só de quem recebe.</strong> Em valor, o lado pagador é dominado por grandes empresas, e não há como separar o MEI pagador.</li>
 <li><strong>“Finalidade” não é finalidade econômica.</strong> Não há como separar fornecedor, aluguel ou pagamento a sócio.</li>
 <li>Descrição dos códigos de forma de iniciação é inferida; o BC não publica dicionário.</li>
 <li>Valor movimentado não é renda nem caixa.</li>
 </ul>
+</div>
 </div>
 </div>
 

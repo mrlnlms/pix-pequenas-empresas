@@ -311,7 +311,6 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Pergunta.</strong> Qual o valor típico de um Pix recebido por empresas, por porte e setor?</p>
 <p><strong>Resultado.</strong> De dez/2025 a nov/2026, um MEI recebeu em média R$ 679 por Pix vindo de outra empresa e R$ 117 por Pix vindo de pessoa. Nas empresas médias e grandes, o Pix vindo de outra empresa tem média de R$ 4.847.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset page-columns page-full">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Por porte</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Por setor</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Evolução</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Dados</a></li></ul>
@@ -429,44 +428,25 @@ Tabela&nbsp;1: Valor médio e quantidade de Pix recebidos, por porte de quem rec
 </div>
 </div>
 </div>
-<section id="leitura" class="level2">
-<h2 class="anchored" data-anchor-id="leitura">Leitura</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Interpretação</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Como foi calculado</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Limites de análise</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <ul>
 <li><strong>O Pix de empresa para MEI é pequeno</strong>: média de R$ 679, contra R$ 1.788 nas demais microempresas e R$ 2.595 nas de pequeno porte.</li>
 <li><strong>Pix de pessoa para empresa é de varejo</strong> em todos os portes: entre R$ 94 e R$ 122 em média.</li>
 <li><strong>Varia muito por setor</strong>: entre as pequenas empresas, o Pix vindo de outra empresa vai de R$ 483 (alojamento e alimentação) a R$ 5.182 (construção).</li>
 <li>Para o Pix Parcelado PJ, a leitura útil é a ordem de grandeza: o MEI pagador provavelmente paga a fornecedores de porte variado, então o valor que ele paga não é nenhuma destas médias isoladas — e a tabela não mostra o lado de quem paga.</li>
 </ul>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Como foi calculado
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <ul>
 <li>Fonte: <code>CnaePorteRecebedor</code>. Valor médio = soma do valor ÷ soma da quantidade (razão de somas), sem as transferências entre contas do mesmo titular (<a href="../analises/08-mesma-titularidade.html">capítulo 8</a>).</li>
 <li>“De empresas” = natureza B2B; “De pessoas” = P2B. Porte e setor (seção CNAE) são de quem <strong>recebe</strong>. MEI separado das demais microempresas pelo campo <code>mei</code>.</li>
 <li>Comparação entre portes e setores num mesmo período: valores nominais. Evolução: a preços de out/2026 (IPCA).</li>
 </ul>
 </div>
-</div>
-</div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Importante</span>Limites
-</div>
-</div>
-<div class="callout-body-container callout-body">
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
 <ul>
 <li><strong>É média, não mediana</strong>: a tabela é agregada, não dá para saber a distribuição. Poucos Pix muito grandes puxam a média para cima.</li>
 <li><strong>Valor de quem recebe, não de quem paga.</strong> A tabela não informa o porte nem o setor do pagador; o MEI como pagador não aparece.</li>
@@ -474,9 +454,9 @@ Tabela&nbsp;1: Valor médio e quantidade de Pix recebidos, por porte de quem rec
 </ul>
 </div>
 </div>
+</div>
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
