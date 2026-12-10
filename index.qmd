@@ -38,62 +38,78 @@ def caixa9(m, nome):
             f"entre {int(a9['resumo'].loc[m, 'count'])} instituições)")
 ```
 
-## Principais achados
+## Perguntas & Principais achados
 
-**Escala**
+**Escala.** Quantas pequenas empresas existem e quantas já pagam via Pix todo mês, para saber se
+um comportamento observado em entrevistas descreve um nicho ou boa parte do mercado.
 
-- Há `{python} fmt_num(a1["total"] / 1e6, 1)` milhões de [empresas ativas no Brasil](analises/01-universo-empresas.qmd);
-  `{python} fmt_pct(a1["n_mei"] / a1["total"], 0)` são MEI e
-  `{python} fmt_pct(a1["peq"] / a1["total"], 0)` são MEI, micro ou pequenas.
-- Em `{python} fmt_mes(a2["ultimo"])`, `{python} fmt_num(a2["pag_ult"] / 1e6, 1)` milhões de
-  [empresas pagaram ao menos um Pix](analises/02-empresas-pagando.qmd) (`{python} fmt_pct(a2["pag_ult"] / a2["pag_ano_ant"] - 1, 0)` a
-  mais que um ano antes): cerca de `{python} fmt_num(100 * a2["taxa_br"], 0)` a cada 100 empresas
-  ativas num mês típico.
-- Um MEI recebe [em média](analises/03-valor-tipico.qmd) R\$ `{python} fmt_num(a3["tk_porte"].loc["MEI", "De empresas"], 0)` por Pix
-  vindo de outra empresa e R\$ `{python} fmt_num(a3["tk_porte"].loc["MEI", "De pessoas"], 0)` por Pix
-  vindo de pessoa. É o MEI recebendo, não pagando: os dados não mostram o lado de quem paga, e
-  este número é a única pista pública do valor que circula entre empresas pequenas.
-- No país, as empresas pagam e recebem quase o mesmo via Pix (razão
-  `{python} fmt_num(a4["razao_nac"], 2)`), mas em `{python} fmt_pct(a4["sh_mun_paga_mais"], 0)` dos
-  municípios as empresas locais [pagam mais do que recebem](analises/04-pressao-caixa.qmd).
+1. [Quantos MEIs e pequenas empresas ativas existem, onde e em que setores?](analises/01-universo-empresas.qmd)
+   - Há `{python} fmt_num(a1["total"] / 1e6, 1)` milhões de empresas ativas no Brasil;
+     `{python} fmt_pct(a1["n_mei"] / a1["total"], 0)` são MEI e
+     `{python} fmt_pct(a1["peq"] / a1["total"], 0)` são MEI, micro ou pequenas.
+2. [Quantas empresas pagam via Pix por mês, quanto e com que frequência, por UF e município?](analises/02-empresas-pagando.qmd)
+   - Em `{python} fmt_mes(a2["ultimo"])`, `{python} fmt_num(a2["pag_ult"] / 1e6, 1)` milhões de
+     empresas pagaram ao menos um Pix (`{python} fmt_pct(a2["pag_ult"] / a2["pag_ano_ant"] - 1, 0)` a
+     mais que um ano antes): cerca de `{python} fmt_num(100 * a2["taxa_br"], 0)` a cada 100 empresas
+     ativas num mês típico.
+3. [Qual o valor típico de um Pix por porte e setor?](analises/03-valor-tipico.qmd)
+   - Um MEI recebe em média R\$ `{python} fmt_num(a3["tk_porte"].loc["MEI", "De empresas"], 0)` por Pix
+     vindo de outra empresa e R\$ `{python} fmt_num(a3["tk_porte"].loc["MEI", "De pessoas"], 0)` por Pix
+     vindo de pessoa. É o MEI recebendo, não pagando: os dados não mostram o lado de quem paga, e
+     este número é a única pista pública do valor que circula entre empresas pequenas.
+4. [Onde as empresas pagam mais do que recebem via Pix?](analises/04-pressao-caixa.qmd)
+   - No país, as empresas pagam e recebem quase o mesmo via Pix (razão
+     `{python} fmt_num(a4["razao_nac"], 2)`), mas em `{python} fmt_pct(a4["sh_mun_paga_mais"], 0)` dos
+     municípios as empresas locais pagam mais do que recebem.
 
-**Momento**
+**Momento.** Se o Pix entre empresas ainda cresce e em que meses o pagamento aperta, para situar
+a oferta no tempo e não confundir sazonalidade com tendência.
 
-- O número de [Pix entre empresas diferentes](analises/05-ritmo-adocao.qmd) cresceu
-  `{python} fmt_pct(a5["g_out"].loc[a5["ultimo"], "quantidade"])` nos 12 meses até
-  `{python} fmt_mes(a5["ultimo"])`, contra `{python} fmt_pct(a5["g_out"].loc[a5["um_ano"], "quantidade"])`
-  um ano antes: ainda cresce, mas desacelera.
-- Nos pagamentos a outras empresas (sem contas próprias, por dia útil), há um
-  [pico modesto no fim do ano](analises/06-sazonalidade.qmd): `{python} mes(a6["topo"])` e
-  `{python} mes(a6["topo2"])` `{python} topo6` acima do normal. O vale é
-  `{python} mes(a6["fundo"])`, `{python} fundo6` abaixo (`{python} fundo6_carn` quando o Carnaval
-  conta como dia não útil).
-- Do [valor pago via Pix por empresas](analises/07-destino-finalidade.qmd) em 12 meses,
-  `{python} fmt_pct(d7["Mesmo titular"], 0)` é a empresa movendo dinheiro entre
-  [contas suas](analises/08-mesma-titularidade.qmd), `{python} fmt_pct(d7["Outras empresas"], 0)` vai
-  para outras empresas, `{python} fmt_pct(d7["Pessoas"], 0)` para pessoas e
-  `{python} fmt_pct(d7["Governo"], 0)` para o governo.
+5. [O Pix entre empresas ainda cresce ou estabilizou?](analises/05-ritmo-adocao.qmd)
+   - O número de Pix entre empresas diferentes cresceu
+     `{python} fmt_pct(a5["g_out"].loc[a5["ultimo"], "quantidade"])` nos 12 meses até
+     `{python} fmt_mes(a5["ultimo"])`, contra `{python} fmt_pct(a5["g_out"].loc[a5["um_ano"], "quantidade"])`
+     um ano antes: ainda cresce, mas desacelera.
+6. [Há meses previsíveis de pico de pagamento por empresas?](analises/06-sazonalidade.qmd)
+   - Nos pagamentos a outras empresas (sem contas próprias, por dia útil), há um pico modesto no
+     fim do ano: `{python} mes(a6["topo"])` e `{python} mes(a6["topo2"])` `{python} topo6` acima do
+     normal. O vale é `{python} mes(a6["fundo"])`, `{python} fundo6` abaixo (`{python} fundo6_carn`
+     quando o Carnaval conta como dia não útil).
+7. [Quanto do Pix das empresas vai para outras empresas, e com que finalidade?](analises/07-destino-finalidade.qmd)
+   - Do valor pago via Pix por empresas em 12 meses, `{python} fmt_pct(d7["Outras empresas"], 0)` vai
+     para outras empresas, `{python} fmt_pct(d7["Pessoas"], 0)` para pessoas e
+     `{python} fmt_pct(d7["Governo"], 0)` para o governo; o restante circula entre contas da própria
+     empresa (pergunta 8). A finalidade publicada pelo BC não diz se o pagamento é a fornecedor.
+8. [Quanto circula entre contas do mesmo titular?](analises/08-mesma-titularidade.qmd)
+   - `{python} fmt_pct(d7["Mesmo titular"], 0)` do valor pago via Pix por empresas em 12 meses é a
+     empresa movendo dinheiro entre contas suas.
 
-**Competição**
+**Competição.** Quanto custam capital de giro, cheque especial e cartão PJ, e o que o Pix já
+tirou de boleto e TED, para ter uma referência concreta do que o parcelamento substituiria. E o
+risco de fraude que acompanha o meio.
 
-- Desde 2019, o [boleto não perdeu espaço](analises/11-substituicao-meios.qmd); a TED perdeu as
-  transferências pequenas, não o valor. Nos 12 meses até `{python} fmt_mes(a11["ult"])`, foram pagos
-  `{python} fmt_pct(a11["var_boleto_q19"], 0)` mais boletos que em 2019, com valor real
-  `{python} fmt_pct(a11["var_boleto_v19"], 0)` maior; a TED caiu
-  `{python} fmt_pct(-a11["var_ted_q19"], 0)` em quantidade, mas subiu
-  `{python} fmt_pct(a11["var_ted_v19"], 0)` em valor real. A série não separa o que é pago por empresas.
-- A [taxa mediana entre os bancos](analises/09-preco-credito.qmd) é de `{python} fmt_num(a9["mediana_giro"], 2)`% ao mês no capital
-  de giro de até 1 ano e de `{python} fmt_num(a9["mediana_cheque"], 2)`% ao mês
-  (`{python} fmt_pct(ao_ano(a9["mediana_cheque"]), 0)` ao ano) no cheque especial PJ; cartão de
-  crédito PJ não tem taxa publicada. Na CAIXA:
-  `{python} caixa9("Capital de giro até 1 ano (PJ)", "capital de giro")`;
-  `{python} caixa9("Cheque especial (PJ)", "cheque especial PJ")`.
-- Os estados onde as empresas movimentam mais via Pix em relação ao
-  [crédito que tomam](analises/10-demanda-sem-credito.qmd) são
-  `{python} ", ".join(titulo(e) for e in a10["baixo"]["estado"].iloc[:2])` e
-  `{python} titulo(a10["baixo"]["estado"].iloc[2])`.
-- Houve `{python} fmt_num(a12["taxa12"], 1)` [contestações por fraude](analises/12-fraudes.qmd) aceitas a cada 100 mil Pix
-  em 12 meses, e só `{python} fmt_pct(a12["dev12"], 0)` do valor dessas fraudes voltou ao pagador.
+9. [Quanto custam capital de giro, cheque especial PJ e cartão PJ, por banco?](analises/09-preco-credito.qmd)
+   - A taxa mediana entre os bancos é de `{python} fmt_num(a9["mediana_giro"], 2)`% ao mês no capital
+     de giro de até 1 ano e de `{python} fmt_num(a9["mediana_cheque"], 2)`% ao mês
+     (`{python} fmt_pct(ao_ano(a9["mediana_cheque"]), 0)` ao ano) no cheque especial PJ; cartão de
+     crédito PJ não tem taxa publicada. Na CAIXA:
+     `{python} caixa9("Capital de giro até 1 ano (PJ)", "capital de giro")`;
+     `{python} caixa9("Cheque especial (PJ)", "cheque especial PJ")`.
+10. [Onde as empresas movimentam muito e tomam pouco crédito?](analises/10-demanda-sem-credito.qmd)
+    - Os estados onde as empresas movimentam mais via Pix em relação ao crédito que tomam são
+      `{python} ", ".join(titulo(e) for e in a10["baixo"]["estado"].iloc[:2])` e
+      `{python} titulo(a10["baixo"]["estado"].iloc[2])`.
+11. [O Pix entre empresas cresce à custa do boleto e da TED?](analises/11-substituicao-meios.qmd)
+    - Desde 2019, o boleto não perdeu espaço; a TED perdeu as transferências pequenas, não o valor.
+      Nos 12 meses até `{python} fmt_mes(a11["ult"])`, foram pagos
+      `{python} fmt_pct(a11["var_boleto_q19"], 0)` mais boletos que em 2019, com valor real
+      `{python} fmt_pct(a11["var_boleto_v19"], 0)` maior; a TED caiu
+      `{python} fmt_pct(-a11["var_ted_q19"], 0)` em quantidade, mas subiu
+      `{python} fmt_pct(a11["var_ted_v19"], 0)` em valor real. A série não separa o que é pago por
+      empresas.
+12. [Como evoluem contestações e fraudes no Pix?](analises/12-fraudes.qmd)
+    - Houve `{python} fmt_num(a12["taxa12"], 1)` contestações por fraude aceitas a cada 100 mil Pix
+      em 12 meses, e só `{python} fmt_pct(a12["dev12"], 0)` do valor dessas fraudes voltou ao pagador.
 
 Limite central: os dados públicos quase nunca isolam o MEI como pagador. Os números acima
 descrevem o conjunto das empresas (ver [Limites gerais](#limites-gerais)).
@@ -130,33 +146,6 @@ separação entre pagamentos a outras empresas e transferências entre contas do
 preço do crédito por banco e o cruzamento com a carteira de crédito do SCR. A comparação está nos
 capítulos sobre [empresas pagadoras](analises/02-empresas-pagando.qmd) e
 [ritmo de adoção](analises/05-ritmo-adocao.qmd).
-
-## Perguntas
-
-**Escala.** Quantas pequenas empresas existem e quantas já pagam via Pix
-todo mês, para saber se um comportamento observado em entrevistas descreve um nicho ou boa parte do mercado.
-
-1. [Quantos MEIs e pequenas empresas ativas existem, onde e em que setores?](analises/01-universo-empresas.qmd)
-2. [Quantas empresas pagam via Pix por mês, quanto e com que frequência, por UF e município?](analises/02-empresas-pagando.qmd)
-3. [Qual o valor típico de um Pix por porte e setor?](analises/03-valor-tipico.qmd)
-4. [Onde as empresas pagam mais do que recebem via Pix?](analises/04-pressao-caixa.qmd)
-
-**Momento.** Se o Pix entre empresas ainda cresce e em que meses o pagamento aperta, para situar
-a oferta no tempo e não confundir sazonalidade com tendência.
-
-5. [O Pix entre empresas ainda cresce ou estabilizou?](analises/05-ritmo-adocao.qmd)
-6. [Há meses previsíveis de pico de pagamento por empresas?](analises/06-sazonalidade.qmd)
-7. [Quanto do Pix das empresas vai para outras empresas, e com que finalidade?](analises/07-destino-finalidade.qmd)
-8. [Quanto circula entre contas do mesmo titular?](analises/08-mesma-titularidade.qmd)
-
-**Competição.** Quanto custam capital de giro, cheque especial e cartão PJ, e o que o Pix já
-tirou de boleto e TED, para ter uma referência concreta do que o parcelamento substituiria. E o
-risco de fraude que acompanha o meio.
-
-9. [Quanto custam capital de giro, cheque especial PJ e cartão PJ, por banco?](analises/09-preco-credito.qmd)
-10. [Onde as empresas movimentam muito e tomam pouco crédito?](analises/10-demanda-sem-credito.qmd)
-11. [O Pix entre empresas cresce à custa do boleto e da TED?](analises/11-substituicao-meios.qmd)
-12. [Como evoluem contestações e fraudes no Pix?](analises/12-fraudes.qmd)
 
 []{#limites-gerais}
 
