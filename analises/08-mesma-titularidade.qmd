@@ -69,6 +69,10 @@ para outra conta sua. Mas o dado **não mostra a mistura entre pessoa e empresa*
 "mesma titularidade" só aparece quando os dois lados são do mesmo tipo (empresa→empresa ou
 pessoa→pessoa), nunca entre o CPF do dono e o CNPJ do MEI.
 
+::: {.panel-tabset}
+
+## Série
+
 ```{python}
 #| label: fig-serie
 #| fig-cap: "Parcela do valor do Pix B2B que é transferência entre contas do mesmo titular, por porte de quem recebe."
@@ -86,6 +90,8 @@ ax.set_ylabel("Mesmo titular / valor B2B")
 plt.show()
 ```
 
+## Dados
+
 ```{python}
 #| label: tbl-mesmatit
 #| tbl-cap: "Parcela de transferências entre contas do mesmo titular, últimos 12 meses."
@@ -98,6 +104,8 @@ tab = pd.DataFrame(linhas).T[["valor", "quantidade"]].map(fmt_pct)
 tab.columns = ["Parcela do valor", "Parcela da quantidade"]
 tabela(tab)
 ```
+
+:::
 
 ## Leitura
 
@@ -121,6 +129,7 @@ tabela(tab)
 - A mistura entre conta pessoal e conta do MEI é pergunta para pesquisa com usuários
   (questionário e entrevistas) e para dados internos dos bancos, que sabem quem é dono de qual MEI.
 
+::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 Fonte: `CnaePorteRecebedor` (visão do recebedor). O BC não publica dicionário; o significado
@@ -138,7 +147,9 @@ dos campos foi **verificado nos dados**:
 - **`vldinespec`** e **`vlcompra`**: no Pix Saque, `vldinespec` é igual ao valor total (dinheiro
   em espécie entregue); no Pix Troco, o valor se divide entre `vlcompra` (a compra) e
   `vldinespec` (o troco). Não são usados nesta análise.
+:::
 
+::: {.callout-important}
 ## Limites
 
 - **Não isola a mistura pessoa-empresa**, que é justamente o que a pergunta queria (ver acima).
@@ -146,3 +157,4 @@ dos campos foi **verificado nos dados**:
   (matriz e filiais). Para o MEI, que tem um só estabelecimento, isso não muda nada.
 - Valor movimentado não é renda nem caixa; transferência entre contas próprias é justamente o
   mesmo dinheiro contado de novo.
+:::

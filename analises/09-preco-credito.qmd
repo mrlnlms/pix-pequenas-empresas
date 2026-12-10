@@ -42,7 +42,6 @@ def txt_caixa(m):
 leitura_caixa = "; ".join(txt_caixa(m) for m in MODS_CAIXA)
 mediana_giro, mediana_cheque = A["mediana_giro"], A["mediana_cheque"]
 
-
 # Evolução da mediana entre bancos: a última janela baixada de cada mês
 mensal = j.copy()
 mensal["mes"] = mensal["inicio"].dt.to_period("M").dt.to_timestamp()
@@ -92,6 +91,10 @@ inad = (inad["carteira_inadimplencia"] / inad["carteira_ativa"]).loc[PORTES]
 mês no cheque especial PJ (`{python} fmt_pct(ao_ano(mediana_cheque), 0)` ao ano). **Cartão de
 crédito PJ não tem taxa publicada** pelo BC, e o Pix parcelado não aparece como modalidade.
 
+::: {.panel-tabset}
+
+## Por banco
+
 ```{python}
 #| label: fig-bancos
 #| fig-cap: "Taxa de juros ao mês por instituição (cada ponto é um banco), semana mais recente publicada. Traço: mediana entre os bancos. Losango vermelho: CAIXA."
@@ -116,20 +119,7 @@ ax.tick_params(axis="y", length=0)
 plt.show()
 ```
 
-```{python}
-#| label: tbl-resumo
-#| tbl-cap: "Taxa de juros ao mês entre as instituições, semana mais recente publicada."
-tab = pd.DataFrame({
-    "Instituições": resumo["count"].astype(int).astype(str),
-    "1º quartil": resumo["25%"].map(lambda v: fmt_num(v, 2) + "%"),
-    "Mediana": resumo["50%"].map(lambda v: fmt_num(v, 2) + "%"),
-    "3º quartil": resumo["75%"].map(lambda v: fmt_num(v, 2) + "%"),
-    "Mediana ao ano": resumo["50%"].map(lambda v: fmt_pct(ao_ano(v), 0)),
-    "CAIXA": [f"{fmt_num(caixa.loc[m, 'taxa_mes'], 2)}% ({int(caixa.loc[m, 'posicao'])}º de {int(resumo.loc[m, 'count'])})"
-              if m in caixa.index else "não informa" for m in ORDEM],
-})
-tabela(tab)
-```
+## Evolução
 
 ```{python}
 #| label: fig-evo
@@ -147,6 +137,25 @@ rotular_fins(ax, evo.index[-1], {f"{m} {fmt_num(evo[m].iloc[-1], 1)}%": evo[m].i
 ax.set_ylabel("Taxa ao mês (mediana)")
 plt.show()
 ```
+
+## Dados
+
+```{python}
+#| label: tbl-resumo
+#| tbl-cap: "Taxa de juros ao mês entre as instituições, semana mais recente publicada."
+tab = pd.DataFrame({
+    "Instituições": resumo["count"].astype(int).astype(str),
+    "1º quartil": resumo["25%"].map(lambda v: fmt_num(v, 2) + "%"),
+    "Mediana": resumo["50%"].map(lambda v: fmt_num(v, 2) + "%"),
+    "3º quartil": resumo["75%"].map(lambda v: fmt_num(v, 2) + "%"),
+    "Mediana ao ano": resumo["50%"].map(lambda v: fmt_pct(ao_ano(v), 0)),
+    "CAIXA": [f"{fmt_num(caixa.loc[m, 'taxa_mes'], 2)}% ({int(caixa.loc[m, 'posicao'])}º de {int(resumo.loc[m, 'count'])})"
+              if m in caixa.index else "não informa" for m in ORDEM],
+})
+tabela(tab)
+```
+
+:::
 
 ## O que as micro e pequenas empresas de fato tomam
 
@@ -191,6 +200,7 @@ tabela(t)
   `{python} fmt_pct(inad["Grande"])` nas grandes. Isso ajuda a entender por que a mediana entre
   bancos, que mistura todos os portes, provavelmente subestima o preço para o pequeno.
 
+::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Taxas: BC, serviço `taxaJuros` (Taxas de juros de operações de crédito, por instituição). As
@@ -206,7 +216,9 @@ tabela(t)
   definido pelo BC no leiaute do SCR (Micro, Pequeno, Médio, Grande). UF = sede da empresa.
 - Inadimplência: carteira com alguma parcela vencida há mais de 90 dias ÷ carteira ativa
   (definição do BC).
+:::
 
+::: {.callout-important}
 ## Limites
 
 - **Taxa sem recorte de porte**: grandes empresas tomam capital de giro mais barato e puxam as
@@ -221,3 +233,4 @@ tabela(t)
   cheque especial PJ, foi de `{python} fmt_num(osc["Cheque especial (PJ)"].iloc[0], 2)`% na janela
   iniciada em `{python} f"{osc.index[0]:%d/%m}"` para `{python} fmt_num(osc["Cheque especial (PJ)"].iloc[-1], 2)`%
   na de `{python} f"{osc.index[-1]:%d/%m}"`. Leia os níveis, não a casa decimal.
+:::

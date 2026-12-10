@@ -37,6 +37,10 @@ subiu `{python} fmt_pct(A["var_boleto_v19"], 0)`. Da TED, só nas transferência
 quantidade caiu `{python} fmt_pct(-A["var_ted_q19"], 0)` em relação a 2019, mas o valor real subiu
 `{python} fmt_pct(A["var_ted_v19"], 0)`.
 
+::: {.panel-tabset}
+
+## Quantidade
+
 ```{python}
 #| label: fig-qtd
 #| fig-cap: "Quantidade de transações em 12 meses, por instrumento (bilhões). Pix em gráfico separado pela diferença de escala. Fonte: BC, Estatísticas de Meios de Pagamento."
@@ -52,6 +56,8 @@ ax.set_ylabel("Bilhões de transações (12 meses)")
 plt.show()
 ```
 
+## Valor real
+
 ```{python}
 #| label: fig-valor
 #| fig-cap: "Valor real pago em 12 meses, boleto e TED (R$ trilhões, a preços do último IPCA). Fonte: BC, Estatísticas de Meios de Pagamento; IPCA (IBGE)."
@@ -65,6 +71,8 @@ ax.set_ylabel("R$ trilhões (12 meses)")
 plt.show()
 ```
 
+## Pix
+
 ```{python}
 #| label: fig-pix
 #| fig-cap: "Pix: quantidade de transações em 12 meses (bilhões). Fonte: BC, Estatísticas de Meios de Pagamento."
@@ -76,6 +84,8 @@ rotular_fins(ax, ult, {f"Pix {fmt_num(q12['Pix'].iloc[-1] / 1e9, 0)} bi": q12["P
 ax.set_ylabel("Bilhões (12 meses)")
 plt.show()
 ```
+
+## Dados
 
 ```{python}
 #| label: tbl-resumo
@@ -90,6 +100,8 @@ for i in ["Pix", "Boleto", "TED", "Cheque", "DOC"]:
                  "Valor médio (R$)": fmt_num(v12[i].iloc[-1] / q12[i].iloc[-1], 0) if q12[i].iloc[-1] else "—"}
 tabela(pd.DataFrame(linhas).T)
 ```
+
+:::
 
 ## Leitura
 
@@ -112,6 +124,7 @@ tabela(pd.DataFrame(linhas).T)
 - **Cheque e DOC** praticamente sumiram: o cheque caiu `{python} fmt_pct(-var_cheque_q19, 0)` em
   quantidade desde 2019, e o DOC foi descontinuado.
 
+::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Fonte: BC, Estatísticas de Meios de Pagamento (`MPV_DadosAbertos`, série mensal). Na fonte,
@@ -122,7 +135,9 @@ tabela(pd.DataFrame(linhas).T)
 - O Pix desta série inclui o Pix liquidado dentro do próprio banco; por isso é maior que o das
   outras tabelas do estudo (o Pix do SPI foi, em média, `{python} fmt_pct(sh_spi, 0)` do total
   desta série nos últimos 12 meses).
+:::
 
+::: {.callout-important}
 ## Limites
 
 - **Sem recorte PF/PJ**: nem a série mensal nem a trimestral do BC separam pessoas e empresas.
@@ -133,3 +148,4 @@ tabela(pd.DataFrame(linhas).T)
 - **Boleto não é crédito**: o prazo do boleto é negociado entre vendedor e comprador e não aparece
   nestes dados.
 - Valor movimentado não é renda nem caixa.
+:::

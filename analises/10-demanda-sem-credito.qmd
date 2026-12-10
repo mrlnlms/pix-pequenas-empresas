@@ -27,6 +27,10 @@ para o que movimentam são `{python} ", ".join(titulo(e) for e in baixo["estado"
 outro extremo, `{python} titulo(alto["estado"].iloc[0])` chega a
 `{python} fmt_pct(alto["razao"].iloc[0], 1)`.
 
+::: {.panel-tabset}
+
+## Por estado
+
 ```{python}
 #| label: fig-uf
 #| fig-cap: "Saldo de crédito ÷ Pix pago por empresas em 12 meses, por estado. Azul: crédito de todas as empresas; laranja: só micro e pequenas. Fonte: BC, Transações Pix por Município e SCR.data."
@@ -47,6 +51,8 @@ ax.set_xlabel("Saldo de crédito PJ ÷ Pix pago por empresas (12 meses)")
 plt.show()
 ```
 
+## Mapa
+
 ```{python}
 #| label: fig-mapa
 #| fig-cap: "Saldo de crédito PJ ÷ Pix pago por empresas em 12 meses (todas as empresas). Mais claro: menos crédito para o que movimentam. Fonte: BC, Transações Pix por Município e SCR.data."
@@ -55,6 +61,8 @@ mapa(ax, d.set_index("estado_ibge")["razao"], nivel="uf", cmap=SEQUENCIAL,
      rotulo_barra="Crédito ÷ Pix pago", formato_barra=mtick.PercentFormatter(1.0, decimals=0))
 plt.show()
 ```
+
+## Dados
 
 ```{python}
 #| label: tbl-uf
@@ -69,6 +77,8 @@ t = pd.DataFrame({
 tabela(t, index=False)
 ```
 
+:::
+
 ## Leitura
 
 - **Para o recorte das micro e pequenas, a ordem muda**: os menores valores ficam em
@@ -79,6 +89,7 @@ tabela(t, index=False)
   hipótese é que haja lugar para mais crédito ali; os dados não mostram se existe demanda, só que
   o crédito tomado é pequeno em relação ao que as empresas movimentam (ver limites).
 
+::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Pix: `TransacoesPixPorMunicipio`, `VL_PagadorPJ` somado por estado de
@@ -88,7 +99,9 @@ tabela(t, index=False)
   Micro e pequenas = porte "Micro" + "Pequeno" do SCR.
 - Razão = estoque de crédito ÷ fluxo de Pix pago. Não é taxa de uso de crédito; serve para
   comparar estados entre si.
+:::
 
+::: {.callout-important}
 ## Limites
 
 - **Cruzamento só por estado.** O SCR não abre por município.
@@ -101,3 +114,4 @@ tabela(t, index=False)
 - O Pix das empresas inclui transferências entre contas próprias (a tabela por município não
   separa).
 - Valor movimentado não é renda nem caixa.
+:::

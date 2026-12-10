@@ -55,14 +55,9 @@ setores = sec_sh.loc[top_mei.index[:10]]
 `{python} fmt_pct(peq / total, 0)` são MEI, micro ou pequenas. Há
 `{python} fmt_num(mei_mil_br, 0)` MEIs para cada mil habitantes.
 
-```{python}
-#| label: tbl-porte
-#| tbl-cap: "Empresas ativas por porte (matrizes, base do CNPJ da Receita Federal)."
-ordem = [c for c in ORDEM_PORTE + ["Não informado"] if c in por_porte.index]
-t = pd.DataFrame({"Empresas (mil)": (por_porte[ordem] / 1e3).map(lambda v: fmt_num(v, 0)),
-                  "Participação": (por_porte[ordem] / total).map(fmt_pct)})
-tabela(t)
-```
+::: {.panel-tabset}
+
+## Mapa
 
 ```{python}
 #| label: fig-mapa
@@ -74,6 +69,8 @@ mapa(ax, mun["mei_mil"].clip(upper=lim), nivel="municipio", cmap=SEQUENCIAL,
      formato_barra=mtick.FuncFormatter(lambda v, _: fmt_num(v, 0)))
 plt.show()
 ```
+
+## Por estado
 
 ```{python}
 #| label: fig-uf
@@ -90,6 +87,32 @@ ax.tick_params(axis="y", length=0)
 ax.set_xlabel("MEIs por mil habitantes")
 plt.show()
 ```
+
+## Dados
+
+```{python}
+#| label: tbl-uf
+#| tbl-cap: "Empresas ativas por estado."
+t = uf.sort_values("MEI", ascending=False)
+t = pd.DataFrame({
+    "Estado": [ufs[c] for c in t.index],
+    "MEI (mil)": (t["MEI"] / 1e3).map(lambda v: fmt_num(v, 0)),
+    "Micro exceto MEI (mil)": (t["Micro (exceto MEI)"] / 1e3).map(lambda v: fmt_num(v, 0)),
+    "Pequeno porte (mil)": (t["Pequeno porte"] / 1e3).map(lambda v: fmt_num(v, 0)),
+    "Demais (mil)": (t["Demais"] / 1e3).map(lambda v: fmt_num(v, 0)),
+    "MEI por mil hab.": t["mei_mil"].map(lambda v: fmt_num(v, 0)),
+    "MEI / total": t["sh_mei"].map(fmt_pct),
+})
+tabela(t, index=False)
+```
+
+:::
+
+## Por porte e setor
+
+::: {.panel-tabset}
+
+## Setores
 
 ```{python}
 #| label: fig-setor
@@ -111,21 +134,18 @@ ax.legend(loc="lower right")
 plt.show()
 ```
 
+## Dados
+
 ```{python}
-#| label: tbl-uf
-#| tbl-cap: "Empresas ativas por estado."
-t = uf.sort_values("MEI", ascending=False)
-t = pd.DataFrame({
-    "Estado": [ufs[c] for c in t.index],
-    "MEI (mil)": (t["MEI"] / 1e3).map(lambda v: fmt_num(v, 0)),
-    "Micro exceto MEI (mil)": (t["Micro (exceto MEI)"] / 1e3).map(lambda v: fmt_num(v, 0)),
-    "Pequeno porte (mil)": (t["Pequeno porte"] / 1e3).map(lambda v: fmt_num(v, 0)),
-    "Demais (mil)": (t["Demais"] / 1e3).map(lambda v: fmt_num(v, 0)),
-    "MEI por mil hab.": t["mei_mil"].map(lambda v: fmt_num(v, 0)),
-    "MEI / total": t["sh_mei"].map(fmt_pct),
-})
-tabela(t, index=False)
+#| label: tbl-porte
+#| tbl-cap: "Empresas ativas por porte (matrizes, base do CNPJ da Receita Federal)."
+ordem = [c for c in ORDEM_PORTE + ["Não informado"] if c in por_porte.index]
+t = pd.DataFrame({"Empresas (mil)": (por_porte[ordem] / 1e3).map(lambda v: fmt_num(v, 0)),
+                  "Participação": (por_porte[ordem] / total).map(fmt_pct)})
+tabela(t)
 ```
+
+:::
 
 ## Leitura
 
@@ -140,6 +160,7 @@ tabela(t, index=False)
 - Este é o universo por trás de qualquer percentual de uma pesquisa com MEIs: a amostra pode
   ser comparada com estas distribuições por estado e setor.
 
+::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Fonte: dados abertos do CNPJ (Receita Federal), arquivo mais recente. **Empresa ativa** =
@@ -155,10 +176,13 @@ tabela(t, index=False)
   (`{python} fmt_num(sem_mun, 0)` empresas ficaram sem município, inclusive as do exterior).
 - Setor: seção CNAE da atividade principal da matriz.
 - População: IBGE, estimativa 2026.
+:::
 
+::: {.callout-important}
 ## Limites
 
 - **"Ativa" no cadastro não quer dizer operando**: muitas empresas ativas não têm movimento.
   O capítulo 2 compara com as que pagam via Pix.
 - **Não diz de que banco cada empresa é cliente.**
 - O porte da Receita é declaratório (enquadramento) e não se atualiza com o faturamento real.
+:::

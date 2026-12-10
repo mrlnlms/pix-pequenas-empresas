@@ -83,6 +83,10 @@ De `{python} periodo12`, cada empresa pagadora fez em média `{python} fmt_num(f
 Para cada 100 empresas ativas na Receita, há
 cerca de `{python} fmt_num(100 * taxa_br, 0)` pagando via Pix num mês típico.
 
+::: {.panel-tabset}
+
+## Empresas pagadoras
+
 ```{python}
 #| label: fig-serie
 #| fig-cap: "Empresas que pagaram pelo menos um Pix no mês (milhões), soma dos municípios."
@@ -94,6 +98,8 @@ rotular_fins(ax, ultimo, {f"{fmt_num(pag_ult / 1e6, 1)} mi": pag_ult / 1e6})
 ax.set_ylabel("Milhões de empresas")
 plt.show()
 ```
+
+## Frequência
 
 ```{python}
 #| label: fig-freq
@@ -107,6 +113,27 @@ ax.set_ylabel("Pix por empresa")
 plt.show()
 ```
 
+## Dados
+
+```{python}
+#| label: tbl-serie
+#| tbl-cap: "Empresas pagadoras via Pix e Pix por empresa pagadora, no mesmo mês de cada ano. Fonte: BC, Transações Pix por Município."
+s = nac[nac.index.month == ultimo.month]
+tabela(pd.DataFrame({
+    "Mês": [fmt_mes(i) for i in s.index],
+    "Empresas pagadoras (mi)": (s["qt_pes_pagadorpj"] / 1e6).map(lambda v: fmt_num(v, 1)),
+    "Pix por empresa pagadora": s["freq"].map(lambda v: fmt_num(v, 0)),
+}), index=False)
+```
+
+:::
+
+## Por estado e município
+
+::: {.panel-tabset}
+
+## Mapa
+
 ```{python}
 #| label: fig-mapa
 #| fig-cap: "Empresas pagadoras via Pix num mês típico (média dos últimos 12 meses) ÷ empresas ativas na Receita, por município. Escala cortada em 30% e 70%."
@@ -116,6 +143,8 @@ mapa(ax, v.clip(0.3, 0.7), nivel="municipio", cmap=SEQUENCIAL, norm=mpl.colors.N
      rotulo_barra="Pagadoras ÷ ativas", formato_barra=mtick.PercentFormatter(1.0, decimals=0))
 plt.show()
 ```
+
+## Dados
 
 ```{python}
 #| label: tbl-uf
@@ -131,6 +160,8 @@ t = pd.DataFrame({
 })
 tabela(t, index=False)
 ```
+
+:::
 
 ## Leitura
 
@@ -149,6 +180,7 @@ tabela(t, index=False)
   empresas pagadoras), a média cai para R$ `{python} fmt_num(vl_emp_peq / 1e3, 0)` mil. Ainda é
   média, não mediana, e grandes empresas também têm sede em municípios pequenos.
 
+::: {.callout-note collapse="true"}
 ## Comparação com a FGV
 
 A série [Geografia do Pix](https://eaesp.fgv.br/node/13938) do FGV Cemif usa a mesma tabela do BC (Pix por
@@ -186,7 +218,9 @@ município), mas do **lado da pessoa física pagadora**. No
   (Censo 2022); aqui o denominador é o cadastro de empresas ativas da Receita, que tem os
   problemas descritos nos limites. A adesão de pessoas físicas pela população adulta não foi refeita aqui
   porque o estudo não usa a população adulta por município.
+:::
 
+::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Empresas pagadoras: `QT_PES_PagadorPJ` de `TransacoesPixPorMunicipio` (quantidade de pessoas
@@ -200,7 +234,9 @@ município), mas do **lado da pessoa física pagadora**. No
   pagadoras dos municípios com menos de `{python} fmt_num(POP_PEQ / 1e3, 0)` mil habitantes
   (IBGE, estimativa mais recente), nos últimos 12 meses, nominal.
 - Valores ao longo do tempo a preços de `{python} mes_base_ipca()` (IPCA).
+:::
 
+::: {.callout-important}
 ## Limites
 
 - **A razão pagadoras ÷ ativas é aproximada**: o BC não diz se conta o CNPJ completo (cada
@@ -213,3 +249,4 @@ município), mas do **lado da pessoa física pagadora**. No
 - Uma empresa que paga em mais de um mês conta em cada mês; a soma de municípios assume que cada
   empresa aparece só no município do seu cadastro.
 - Valor movimentado não é renda nem caixa.
+:::

@@ -53,6 +53,10 @@ receberam (`{python} fmt_pct(A["sh_pop_paga_mais"], 0)` ponderando pela populaç
 (`{python} titulo(uf["estado"].iloc[0])`) a `{python} fmt_num(uf["razao"].iloc[-1], 2)`
 (`{python} titulo(uf["estado"].iloc[-1])`).
 
+::: {.panel-tabset}
+
+## Mapa
+
 ```{python}
 #| label: fig-mapa
 #| fig-cap: "Valor pago via Pix por empresas do município ÷ valor recebido por elas, últimos 12 meses. Vermelho: pagam mais do que recebem; azul: recebem mais. Fonte: BC, Transações Pix por Município."
@@ -63,6 +67,8 @@ mapa(ax, v, nivel="municipio", cmap=DIVERGENTE, norm=norm, rotulo_barra="Pago ÷
      formato_barra=mtick.FuncFormatter(lambda x, _: fmt_num(x, 1)))
 plt.show()
 ```
+
+## Por estado
 
 ```{python}
 #| label: fig-uf
@@ -84,6 +90,8 @@ ax.tick_params(axis="y", length=0)
 plt.show()
 ```
 
+## Dados
+
 ```{python}
 #| label: tbl-grandes
 #| tbl-cap: "Municípios com 100 mil habitantes ou mais: os 10 em que as empresas mais pagam em relação ao que recebem, e os 10 no extremo oposto (últimos 12 meses)."
@@ -99,6 +107,19 @@ tab = pd.concat([fmt_tab(grandes.iloc[::-1].head(10)),
                  fmt_tab(grandes.head(10).iloc[::-1])])
 tabela(tab, index=False)
 ```
+
+```{python}
+#| label: tbl-uf
+#| tbl-cap: "Valor pago e recebido via Pix por empresas, por estado (últimos 12 meses). Fonte: BC, Transações Pix por Município."
+tabela(pd.DataFrame({
+    "Estado": uf["estado"].map(titulo),
+    "Pago por empresas (R$ bi)": (uf["vl_pagadorpj"] / 1e9).map(lambda v: fmt_num(v, 1)),
+    "Recebido por empresas (R$ bi)": (uf["vl_recebedorpj"] / 1e9).map(lambda v: fmt_num(v, 1)),
+    "Pago ÷ recebido": uf["razao"].map(lambda v: fmt_num(v, 2)),
+}), index=False)
+```
+
+:::
 
 ## Leitura
 
@@ -117,6 +138,7 @@ tabela(tab, index=False)
   saída das empresas é relativamente grande — um Pix parcelado atua justamente na saída. Mas a razão
   não diz que essas empresas estão apertadas: ver limites.
 
+::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Fonte: `TransacoesPixPorMunicipio`, colunas `VL_PagadorPJ` e `VL_RecebedorPJ` somadas nos
@@ -129,7 +151,9 @@ tabela(tab, index=False)
 - População: IBGE, estimativa 2026. Empresas: ativas no cadastro da Receita (capítulo 1).
 - Proporção ponderada = soma da população (ou das empresas) dos municípios em que as empresas
   pagam mais do que recebem ÷ total. Capitais e interior: razão de somas de cada grupo.
+:::
 
+::: {.callout-important}
 ## Limites
 
 - **Pix é só parte do caixa**: uma empresa que recebe por cartão ou boleto e paga por Pix
@@ -140,3 +164,4 @@ tabela(tab, index=False)
 - **Empresa é um bloco só**: sem recorte de porte por município. Municípios pequenos têm poucas
   empresas e a razão oscila mais.
 - Valor movimentado não é renda nem caixa.
+:::

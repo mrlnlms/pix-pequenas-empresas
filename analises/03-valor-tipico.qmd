@@ -55,6 +55,10 @@ evo = evo[evo.index >= "2021-07-01"]
 médias e grandes, o Pix vindo de outra empresa tem média de R$
 `{python} fmt_num(tk_porte.loc["Demais", "De empresas"], 0)`.
 
+::: {.panel-tabset}
+
+## Por porte
+
 ```{python}
 #| label: fig-porte
 #| fig-cap: "Valor médio por Pix recebido, por porte de quem recebe e origem do pagamento (últimos 12 meses, sem transferências entre contas do mesmo titular). Escala logarítmica."
@@ -78,6 +82,8 @@ ax.legend(loc="lower right", ncols=2)
 plt.show()
 ```
 
+## Por setor
+
 ```{python}
 #| label: fig-setor
 #| fig-cap: "Pequenas empresas (MEI, micro e pequeno porte): valor médio por Pix recebido, por setor (os 12 setores com mais valor recebido; últimos 12 meses, sem mesmo titular). Escala logarítmica."
@@ -98,17 +104,7 @@ ax.set_xlim(right=tk_setor["De empresas"].max() * 4)
 plt.show()
 ```
 
-```{python}
-#| label: tbl-porte
-#| tbl-cap: "Valor médio e quantidade de Pix recebidos, por porte de quem recebe (últimos 12 meses, sem mesmo titular)."
-tab = pd.DataFrame({
-    "Médio de empresas (R$)": tk_porte["De empresas"].map(lambda v: fmt_num(v, 0)),
-    "Médio de pessoas (R$)": tk_porte["De pessoas"].map(lambda v: fmt_num(v, 0)),
-    "Pix de empresas (milhões)": (qtd_porte["De empresas"] / 1e6).map(lambda v: fmt_num(v, 0)),
-    "Pix de pessoas (milhões)": (qtd_porte["De pessoas"] / 1e6).map(lambda v: fmt_num(v, 0)),
-}).loc[ORDEM_PORTE]
-tabela(tab)
-```
+## Evolução
 
 ```{python}
 #| label: fig-evo
@@ -123,6 +119,22 @@ eixo_anos(ax, evo.index[0], evo.index[-1], 22)
 rotular_fins(ax, evo.index[-1], {f"{p} R$ {fmt_num(evo[p].iloc[-1], 0)}": evo[p].iloc[-1] for p in ORDEM_PORTE})
 plt.show()
 ```
+
+## Dados
+
+```{python}
+#| label: tbl-porte
+#| tbl-cap: "Valor médio e quantidade de Pix recebidos, por porte de quem recebe (últimos 12 meses, sem mesmo titular)."
+tab = pd.DataFrame({
+    "Médio de empresas (R$)": tk_porte["De empresas"].map(lambda v: fmt_num(v, 0)),
+    "Médio de pessoas (R$)": tk_porte["De pessoas"].map(lambda v: fmt_num(v, 0)),
+    "Pix de empresas (milhões)": (qtd_porte["De empresas"] / 1e6).map(lambda v: fmt_num(v, 0)),
+    "Pix de pessoas (milhões)": (qtd_porte["De pessoas"] / 1e6).map(lambda v: fmt_num(v, 0)),
+}).loc[ORDEM_PORTE]
+tabela(tab)
+```
+
+:::
 
 ## Leitura
 
@@ -143,6 +155,7 @@ plt.show()
   paga a fornecedores de porte variado, então o valor que ele paga não é nenhuma destas médias
   isoladas — e a tabela não mostra o lado de quem paga.
 
+::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Fonte: `CnaePorteRecebedor`. Valor médio = soma do valor ÷ soma da quantidade (razão de
@@ -151,7 +164,9 @@ plt.show()
   **recebe**. MEI separado das demais microempresas pelo campo `mei`.
 - Comparação entre portes e setores num mesmo período: valores nominais. Evolução: a preços de
   `{python} mes_base_ipca()` (IPCA).
+:::
 
+::: {.callout-important}
 ## Limites
 
 - **É média, não mediana**: a tabela é agregada, não dá para saber a distribuição. Poucos Pix
@@ -159,3 +174,4 @@ plt.show()
 - **Valor de quem recebe, não de quem paga.** A tabela não informa o porte nem o setor do
   pagador; o MEI como pagador não aparece.
 - Setores pela seção CNAE, com nomes abreviados.
+:::

@@ -51,6 +51,10 @@ do valor pago via Pix por empresas foi para outras empresas — e
 dinheiro entre contas suas. A "finalidade" publicada pelo BC não diz se o pagamento é a
 fornecedor: ela só separa Pix comum, Pix Saque e Pix Troco.
 
+::: {.panel-tabset}
+
+## Destinos
+
 ```{python}
 #| label: fig-destino
 #| fig-cap: "Pix pago por empresas: participação de cada destino no valor do mês (nominal). Fonte: BC, Pix por CNAE e porte do recebedor."
@@ -66,6 +70,8 @@ ax.set_ylabel("Participação no valor")
 plt.show()
 ```
 
+## Dados
+
 ```{python}
 #| label: tbl-destino
 #| tbl-cap: "Pix pago por empresas, por destino, últimos 12 meses (nominal)."
@@ -77,11 +83,17 @@ tab = pd.DataFrame({
 tabela(tab)
 ```
 
+:::
+
 ## Pagamentos a outras empresas: como e para quem
 
 A tabela não tem a finalidade econômica do pagamento, mas tem a **forma de iniciação**, que dá
 uma pista: QR Code dinâmico costuma ser gerado pelo recebedor para uma cobrança específica
 (fatura, pedido); chave e dados manuais indicam que o pagador digitou o destino.
+
+::: {.panel-tabset}
+
+## Forma de iniciação
 
 ```{python}
 #| label: tbl-forma
@@ -103,6 +115,8 @@ f = f.rename(columns={"vllanliq": "Valor", "qtlanliq": "Quantidade"}).map(fmt_pc
 tabela(f)
 ```
 
+## Porte de quem recebe
+
 ```{python}
 #| label: tbl-porte
 #| tbl-cap: "Pix para outras empresas por porte de quem recebe, últimos 12 meses."
@@ -113,6 +127,8 @@ p = pd.DataFrame({
 })
 tabela(p)
 ```
+
+:::
 
 ## Leitura
 
@@ -139,6 +155,7 @@ tabela(p)
 - **Geografia**: `{python} fmt_pct(mesma_reg, 0)` do valor B2B com região informada dos dois lados
   fica dentro da mesma região (B2B total, incluindo mesmo titular: só esta tabela tem região).
 
+::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Empresas pagadoras = naturezas B2B, B2P e B2G. "Mesmo titular" = B2B com `mesmatit = S`
@@ -147,7 +164,9 @@ tabela(p)
 - Fonte: `CnaePorteRecebedor`, cujos totais por natureza batem com `EstatisticasTransacoesPix`.
   A geografia usa `EstatisticasTransacoesPix`, a única com região de pagador e recebedor.
 - Finalidade e forma de iniciação só são informadas a partir de jul/2021.
+:::
 
+::: {.callout-important}
 ## Limites
 
 - **Porte só de quem recebe.** Em valor, o lado pagador é dominado por grandes empresas, e não
@@ -156,3 +175,4 @@ tabela(p)
   pagamento a sócio.
 - Descrição dos códigos de forma de iniciação é inferida; o BC não publica dicionário.
 - Valor movimentado não é renda nem caixa.
+:::

@@ -50,6 +50,10 @@ periodo12 = A["periodo12"]
 fraude aceitas a cada 100 mil Pix (contra `{python} fmt_num(taxa12_ant, 1)` nos 12 meses
 anteriores), e só `{python} fmt_pct(dev12, 0)` do valor dessas fraudes voltou ao pagador.
 
+::: {.panel-tabset}
+
+## Contestações
+
 ```{python}
 #| label: fig-taxa
 #| fig-cap: "Contestações aceitas (suspeita de fraude, via MED) a cada 100 mil Pix liquidados no mês. Fonte: BC, Estatísticas de Fraudes Pix e Estatísticas de Transações Pix."
@@ -61,6 +65,8 @@ eixo_anos(ax, taxa.index[0], ultimo, 5)
 ax.set_ylabel("Por 100 mil Pix")
 plt.show()
 ```
+
+## Devolução
 
 ```{python}
 #| label: fig-devol
@@ -74,6 +80,8 @@ eixo_anos(ax, f.index[0], ultimo, 5)
 ax.set_ylabel("Valor devolvido / valor aceito")
 plt.show()
 ```
+
+## Dados
 
 ```{python}
 #| label: tbl-destino-valor
@@ -100,6 +108,8 @@ tab = pd.DataFrame({"R$ milhões": (v / 1e6).map(lambda x: fmt_num(x, 0)),
 tabela(tab)
 ```
 
+:::
+
 ## Leitura
 
 - Nos últimos 12 meses, o valor de contestações aceitas somou R$
@@ -113,6 +123,7 @@ tabela(tab)
   quando o Pix pago com crédito cai num golpe e a devolução via MED não recupera o valor —
   o caso da maioria das contestações aceitas.
 
+::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 O BC não publica dicionário destes campos. As definições abaixo foram **verificadas nos dados**:
@@ -129,7 +140,9 @@ O BC não publica dicionário destes campos. As definições abaixo foram **veri
 
 A série começa em `{python} fmt_mes(f.index.min())`; o BC publica 30 dias após o fim do mês,
 por isso termina em `{python} fmt_mes(ultimo)`.
+:::
 
+::: {.callout-important}
 ## Limites
 
 - **Sem recorte PF/PJ**: não dá para saber quanto das fraudes envolve empresas, como pagadoras
@@ -138,3 +151,4 @@ por isso termina em `{python} fmt_mes(ultimo)`.
   ou contestado por outro canal, não entra.
 - Contestação aceita indica suspeita de fraude aceita no processo do MED, não fraude
   comprovada.
+:::

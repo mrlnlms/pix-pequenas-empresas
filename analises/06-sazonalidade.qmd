@@ -55,6 +55,10 @@ corrigidos pelo número de dias úteis, `{python} nome_mes(topo)` e `{python} no
 `{python} fmt_pct(1 - p_carn.loc[fundo, "Outras empresas"], 0)` quando o Carnaval conta como dia
 não útil (média de `{python} periodo`).
 
+::: {.panel-tabset}
+
+## Perfil sazonal
+
 ```{python}
 #| label: fig-perfil
 #| fig-cap: "Pix pago por empresas a outras empresas (sem mesma titularidade), valor real por dia útil, em relação à média móvel de 12 meses (1 = mês típico). Barras: média dos anos; pontos: cada ano."
@@ -69,6 +73,8 @@ ax.set_ylabel("Valor por dia útil / média móvel")
 plt.show()
 ```
 
+## Dados
+
 ```{python}
 #| label: tbl-destinos
 #| tbl-cap: "Índice sazonal médio por destino do pagamento (1,00 = mês típico). As quatro primeiras colunas e o total por dia útil dividem o valor do mês pelos dias úteis; a última repete o cálculo da versão anterior do capítulo (total do mês, sem separar destinos)."
@@ -77,6 +83,8 @@ tab["Total do mês (versão anterior)"] = p_mes["Total"]
 tab.index = MESES_PT
 tabela(tab.map(lambda v: fmt_num(v, 2)))
 ```
+
+:::
 
 ## Leitura
 
@@ -114,6 +122,7 @@ tabela(tab.map(lambda v: fmt_num(v, 2)))
   `{python} fmt_pct(p_mes.loc[12, "Total"] - 1, 0)` em dezembro). Só pesquisa com as empresas
   confirma se há aperto nesse período ou em datas que o dado mensal não mostra (ver limites).
 
+::: {.callout-note collapse="true"}
 ## Como foi calculado
 
 - Fonte: Pix por CNAE e porte do recebedor (CnaePorteRecebedor), que separa mesma titularidade.
@@ -135,7 +144,9 @@ tabela(tab.map(lambda v: fmt_num(v, 2)))
   com Carnaval soma a segunda e a terça de Carnaval aos dias não úteis.
 - Contribuição de cada destino ao pico do total = peso do destino no valor do período × (índice do
   destino − 1). A soma das contribuições aproxima o índice do total.
+:::
 
+::: {.callout-important}
 ## Limites
 
 - **Dado mensal**: não mostra o dia do vencimento (dia 5, dia 20, fim de mês), que é onde o
@@ -148,3 +159,4 @@ tabela(tab.map(lambda v: fmt_num(v, 2)))
 - **Empresa é um bloco só**: o calendário do MEI pode ser diferente do das grandes empresas.
 - Poucos anos completos (`{python} int(anos_mes.min())` a `{python} int(anos_mes.max())` por mês):
   a média de cada mês é sensível a um ano atípico.
+:::
