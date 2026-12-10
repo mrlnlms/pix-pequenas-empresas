@@ -110,6 +110,8 @@ Links: [catálogo](https://dadosabertos.bcb.gov.br/dataset/pix) ·
 [navegador de dados](https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/aplicacao#!/) ·
 [página do BC](https://www.bcb.gov.br/estabilidadefinanceira/estatisticaspix)
 
+---
+
 #### Taxas de juros por instituição {#juros}
 
 Taxa média cobrada por cada instituição financeira, por modalidade de crédito, calculada
@@ -124,6 +126,8 @@ Links: [catálogo](https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-ope
 [documentação da API](https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/documentacao) ·
 [página do BC](https://www.bcb.gov.br/estatisticas/txjuros)
 
+---
+
 #### SCR.data {#scr}
 
 Dados agregados do Sistema de Informações de Créditos (SCR): saldo da carteira ativa,
@@ -137,6 +141,8 @@ Links: [catálogo](https://dadosabertos.bcb.gov.br/dataset/scr_data) ·
 [metodologia (PDF)](https://www.bcb.gov.br/pda/desig/metodologia_versao2.pdf) ·
 [tutorial (PDF)](https://www.bcb.gov.br/content/estabilidadefinanceira/scr/scr.data/tutorial.pdf)
 
+---
+
 #### Estatísticas de meios de pagamento {#meios}
 
 Série mensal com quantidade (em milhares) e valor (em R$ milhões) de cada instrumento: Pix,
@@ -149,6 +155,8 @@ Usado no capítulo [11](analises/11-substituicao-meios.qmd).
 Links: [catálogo](https://dadosabertos.bcb.gov.br/dataset/estatisticas-meios-pagamentos) ·
 [documentação da API](https://olinda.bcb.gov.br/olinda/servico/MPV_DadosAbertos/versao/v1/documentacao) ·
 [página do BC](https://www.bcb.gov.br/estatisticas/spbadendos)
+
+---
 
 #### IPCA (SGS 433) {#ipca}
 
