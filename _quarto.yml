@@ -1,0 +1,75 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Pix e pequenas empresas"
+  subtitle: "Análises com dados abertos — o mercado do Pix Parcelado PJ"
+  date: last-modified
+  language: pt
+  # Navegação pelo menu no topo; o menu lateral do livro é escondido em styles.css para o
+  # conteúdo ficar centralizado e os gráficos poderem ocupar as duas margens.
+  navbar:
+    left:
+      - text: "Tamanho do terreno"
+        menu:
+          - analises/01-universo-empresas.qmd
+          - analises/02-empresas-pagando.qmd
+          - analises/03-valor-tipico.qmd
+          - analises/04-pressao-caixa.qmd
+      - text: "Momento"
+        menu:
+          - analises/05-ritmo-adocao.qmd
+          - analises/06-sazonalidade.qmd
+          - analises/07-destino-finalidade.qmd
+          - analises/08-mesma-titularidade.qmd
+      - text: "Competição"
+        menu:
+          - analises/09-preco-credito.qmd
+          - analises/10-demanda-sem-credito.qmd
+          - analises/11-substituicao-meios.qmd
+          - analises/12-fraudes.qmd
+  chapters:
+    - index.qmd
+    - part: "Tamanho do terreno"
+      chapters:
+        - analises/01-universo-empresas.qmd
+        - analises/02-empresas-pagando.qmd
+        - analises/03-valor-tipico.qmd
+        - analises/04-pressao-caixa.qmd
+    - part: "Momento"
+      chapters:
+        - analises/05-ritmo-adocao.qmd
+        - analises/06-sazonalidade.qmd
+        - analises/07-destino-finalidade.qmd
+        - analises/08-mesma-titularidade.qmd
+    - part: "Competição"
+      chapters:
+        - analises/09-preco-credito.qmd
+        - analises/10-demanda-sem-credito.qmd
+        - analises/11-substituicao-meios.qmd
+        - analises/12-fraudes.qmd
+
+lang: pt-BR
+
+crossref:
+  chapters: false
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: false
+    fig-column: page
+    number-sections: false
+    code-fold: true
+    code-summary: "Código"
+    fig-width: 8
+    fig-height: 4.2
+    fig-dpi: 150
+
+execute:
+  echo: false
+  warning: false
+
+jupyter: python3

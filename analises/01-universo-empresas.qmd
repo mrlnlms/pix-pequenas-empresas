@@ -1,0 +1,163 @@
+# 1. Quantos MEIs e pequenas empresas existem, onde e em que setores? {#sec-universo}
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
+import numpy as np
+import pandas as pd
+from _comum import (tabela, titulo, ler, fmt_num, fmt_pct, mapa, SEQUENCIAL, SECOES_CNAE, UF_NOME,
+                    ORDEM_PORTE, AZUL, LARANJA, VERDE_AGUA, AMARELO, CINZA)
+
+todas = ler("empresas_municipio")
+grupos = todas.groupby("grupo_natureza")["empresas"].sum()
+e = todas[todas["grupo_natureza"] == "Entidade empresarial"]
+pop = ler("populacao")
+ufs = UF_NOME
+
+total = e["empresas"].sum()
+por_porte = e.groupby("porte_classe")["empresas"].sum()
+n_mei = por_porte.get("MEI", 0)
+peq = por_porte.reindex(["MEI", "Micro (exceto MEI)", "Pequeno porte"]).sum()
+sem_mun = e.loc[e["municipio_ibge"].isna(), "empresas"].sum()
+
+# Por município: MEIs e pequenas por mil habitantes
+em = e.dropna(subset=["municipio_ibge"]).copy()
+em["municipio_ibge"] = em["municipio_ibge"].astype(int)
+mun = em.pivot_table(index="municipio_ibge", columns="porte_classe", values="empresas", aggfunc="sum", fill_value=0)
+mun = mun.join(pop.set_index("municipio_ibge")["populacao"], how="inner")
+mun["mei_mil"] = mun["MEI"] / mun["populacao"] * 1e3
+mei_mil_br = n_mei / pop["populacao"].sum() * 1e3
+
+# Por UF
+uf = em.assign(cod_uf=em["municipio_ibge"] // 100000).pivot_table(
+    index="cod_uf", columns="porte_classe", values="empresas", aggfunc="sum", fill_value=0)
+pop_uf = pop.assign(cod_uf=pop["municipio_ibge"] // 100000).groupby("cod_uf")["populacao"].sum()
+uf = uf.join(pop_uf)
+uf["mei_mil"] = uf["MEI"] / uf["populacao"] * 1e3
+uf["sh_mei"] = uf["MEI"] / uf[[c for c in ORDEM_PORTE if c in uf]].sum(axis=1)
+uf = uf.sort_values("mei_mil")
+
+# Por setor
+sec = e.dropna(subset=["secao"]).pivot_table(index="secao", columns="porte_classe", values="empresas",
+                                              aggfunc="sum", fill_value=0)
+sec_sh = sec / sec.sum()
+top_mei = sec_sh["MEI"].sort_values(ascending=False)
+setores = sec_sh.loc[top_mei.index[:10]]
+```
+
+**Pergunta.** Quantos MEIs e pequenas empresas ativas existem, onde e em que setores?
+
+**Resultado.** São `{python} fmt_num(total / 1e6, 1)` milhões de empresas ativas no Brasil, das quais
+`{python} fmt_num(n_mei / 1e6, 1)` milhões (`{python} fmt_pct(n_mei / total, 0)`) são MEI e
+`{python} fmt_pct(peq / total, 0)` são MEI, micro ou pequenas. Há
+`{python} fmt_num(mei_mil_br, 0)` MEIs para cada mil habitantes.
+
+```{python}
+#| label: tbl-porte
+#| tbl-cap: "Empresas ativas por porte (matrizes, base do CNPJ da Receita Federal)."
+ordem = [c for c in ORDEM_PORTE + ["Não informado"] if c in por_porte.index]
+t = pd.DataFrame({"Empresas (mil)": (por_porte[ordem] / 1e3).map(lambda v: fmt_num(v, 0)),
+                  "Participação": (por_porte[ordem] / total).map(fmt_pct)})
+tabela(t)
+```
+
+```{python}
+#| label: fig-mapa
+#| fig-cap: "MEIs ativos por mil habitantes, por município."
+fig, ax = plt.subplots(figsize=(7.5, 7))
+lim = mun["mei_mil"].quantile(0.98)
+mapa(ax, mun["mei_mil"].clip(upper=lim), nivel="municipio", cmap=SEQUENCIAL,
+     norm=mpl.colors.Normalize(0, lim), rotulo_barra="MEIs por mil habitantes",
+     formato_barra=mtick.FuncFormatter(lambda v, _: fmt_num(v, 0)))
+plt.show()
+```
+
+```{python}
+#| label: fig-uf
+#| fig-cap: "MEIs ativos por mil habitantes, por estado."
+fig, ax = plt.subplots(figsize=(8, 6.2))
+y = np.arange(len(uf))
+ax.barh(y, uf["mei_mil"], color=AZUL, height=0.6)
+ax.set_yticks(y, [ufs[c] for c in uf.index])
+for yy, v in zip(y, uf["mei_mil"]):
+    ax.annotate(fmt_num(v, 0), (v, yy), xytext=(4, 0), textcoords="offset points", va="center",
+                fontsize=8, color="#191919")
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+ax.set_xlabel("MEIs por mil habitantes")
+plt.show()
+```
+
+```{python}
+#| label: fig-setor
+#| fig-cap: "Distribuição por setor (seção CNAE da atividade principal): os 10 setores com mais MEIs. Participação no total de cada porte."
+mostrar = ["MEI", "Micro (exceto MEI)", "Pequeno porte"]
+cores = dict(zip(mostrar, [AZUL, LARANJA, VERDE_AGUA]))
+fig, ax = plt.subplots(figsize=(8, 5.2))
+y = np.arange(len(setores))
+h = 0.26
+for i, p in enumerate(mostrar):
+    ax.barh(y + (i - 1) * h, setores[p], height=h - 0.03, color=cores[p], label=p)
+ax.set_yticks(y, [SECOES_CNAE[s] for s in setores.index])
+ax.invert_yaxis()
+ax.xaxis.set_major_formatter(mtick.PercentFormatter(1.0, decimals=0))
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+ax.legend(loc="lower right")
+plt.show()
+```
+
+```{python}
+#| label: tbl-uf
+#| tbl-cap: "Empresas ativas por estado."
+t = uf.sort_values("MEI", ascending=False)
+t = pd.DataFrame({
+    "Estado": [ufs[c] for c in t.index],
+    "MEI (mil)": (t["MEI"] / 1e3).map(lambda v: fmt_num(v, 0)),
+    "Micro exceto MEI (mil)": (t["Micro (exceto MEI)"] / 1e3).map(lambda v: fmt_num(v, 0)),
+    "Pequeno porte (mil)": (t["Pequeno porte"] / 1e3).map(lambda v: fmt_num(v, 0)),
+    "Demais (mil)": (t["Demais"] / 1e3).map(lambda v: fmt_num(v, 0)),
+    "MEI por mil hab.": t["mei_mil"].map(lambda v: fmt_num(v, 0)),
+    "MEI / total": t["sh_mei"].map(fmt_pct),
+})
+tabela(t, index=False)
+```
+
+## Leitura
+
+- **O MEI é a maior parte do universo**: `{python} fmt_pct(n_mei / total, 0)` das empresas ativas. Por
+  estado, vai de `{python} fmt_num(uf["mei_mil"].iloc[0], 0)` MEIs por mil habitantes
+  (`{python} ufs[uf.index[0]]`) a `{python} fmt_num(uf["mei_mil"].iloc[-1], 0)`
+  (`{python} ufs[uf.index[-1]]`).
+- **Setores do MEI**: `{python} SECOES_CNAE[top_mei.index[0]].lower()`
+  (`{python} fmt_pct(top_mei.iloc[0], 0)` dos MEIs), `{python} SECOES_CNAE[top_mei.index[1]].lower()`
+  (`{python} fmt_pct(top_mei.iloc[1], 0)`) e `{python} SECOES_CNAE[top_mei.index[2]].lower()`
+  (`{python} fmt_pct(top_mei.iloc[2], 0)`).
+- Este é o universo por trás de qualquer percentual de uma pesquisa com MEIs: a amostra pode
+  ser comparada com estas distribuições por estado e setor.
+
+## Como foi calculado
+
+- Fonte: dados abertos do CNPJ (Receita Federal), arquivo mais recente. **Empresa ativa** =
+  estabelecimento matriz com situação cadastral "ativa" (uma linha por CNPJ básico; filiais
+  não contam) e natureza jurídica de **entidade empresarial**. Ficam fora os demais CNPJs
+  ativos: `{python} fmt_num(grupos.get("Entidade sem fins lucrativos", 0) / 1e3, 0)` mil entidades
+  sem fins lucrativos, `{python} fmt_num(grupos.get("Pessoa física", 0) / 1e3, 0)` mil pessoas
+  físicas com CNPJ (quase todas produtores rurais, concentrados no interior de São Paulo) e
+  `{python} fmt_num(grupos.get("Administração pública", 0) / 1e3, 0)` mil órgãos públicos.
+- **MEI**: opção pelo MEI vigente na tabela do Simples. **Porte** das demais: campo de porte da
+  tabela de empresas (microempresa, empresa de pequeno porte, demais).
+- Município: o código da Receita foi convertido para o do IBGE por UF e nome
+  (`{python} fmt_num(sem_mun, 0)` empresas ficaram sem município, inclusive as do exterior).
+- Setor: seção CNAE da atividade principal da matriz.
+- População: IBGE, estimativa 2026.
+
+## Limites
+
+- **"Ativa" no cadastro não quer dizer operando**: muitas empresas ativas não têm movimento.
+  O capítulo 2 compara com as que pagam via Pix.
+- **Não diz de que banco cada empresa é cliente.**
+- O porte da Receita é declaratório (enquadramento) e não se atualiza com o faturamento real.

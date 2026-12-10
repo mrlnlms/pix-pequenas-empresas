@@ -1,0 +1,146 @@
+# 8. Quanto circula entre contas do mesmo titular? {#sec-mesmatit}
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
+import pandas as pd
+from _comum import (tabela, titulo, rotular_fins, ler, transacoes, fmt_mes, fmt_num, fmt_pct, rotular_fim, eixo_anos,
+                    AZUL, LARANJA, VERDE_AGUA, AMARELO, porte_recebedor, ORDEM_PORTE)
+
+c = ler("cnae_porte")
+c = c[c["naturezarel"] != "Outros"].copy()
+c["porte_rec"] = porte_recebedor(c)
+ultimo = c["mes"].max()
+ini12 = ultimo - pd.DateOffset(months=11)
+u12 = c[c["mes"] >= ini12]
+periodo12 = f"{fmt_mes(ini12)} a {fmt_mes(ultimo)}"
+
+# --- Verificações ---
+# 1) Totais por natureza batem com EstatisticasTransacoesPix?
+t = transacoes()
+tot_t = t[t["mes"] >= ini12].groupby("natureza", observed=True)["valor"].sum()
+tot_c = u12.groupby("naturezarel", observed=True)["vllanliq"].sum()
+dif_tot = (tot_c / tot_t - 1).abs().max()
+# 2) Em que naturezas aparece mesmatit = S?
+nat_s = u12[u12["mesmatit"] == "S"].groupby("naturezarel", observed=True)["vllanliq"].sum()
+nat_s = nat_s[nat_s > 0]
+naturezas_com_s = ", ".join(sorted(nat_s.index.astype(str)))
+
+def parcela_s(df, by=None):
+    g = df.groupby(([by] if by else []) + ["mesmatit"], observed=True)[["vllanliq", "qtlanliq"]].sum()
+    if by:
+        g = g.unstack("mesmatit")
+        return pd.DataFrame({"valor": g["vllanliq"]["S"] / g["vllanliq"].sum(axis=1),
+                             "quantidade": g["qtlanliq"]["S"] / g["qtlanliq"].sum(axis=1)})
+    g = g.T
+    return {"valor": g.loc["vllanliq", "S"] / g.loc["vllanliq"].sum(),
+            "quantidade": g.loc["qtlanliq", "S"] / g.loc["qtlanliq"].sum()}
+
+b2b12 = u12[u12["naturezarel"] == "B2B"]
+p2p12 = u12[u12["naturezarel"] == "P2P"]
+s_b2b = parcela_s(b2b12)
+s_b2b_porte = parcela_s(b2b12, "porte_rec")
+s_p2p = parcela_s(p2p12)
+s_p2p_mei = parcela_s(p2p12, "mei").loc[["N", "S"]]
+vl_b2b_s = b2b12.loc[b2b12["mesmatit"] == "S", "vllanliq"].sum()
+
+serie = (c[c["naturezarel"] == "B2B"].groupby(["mes", "porte_rec", "mesmatit"], observed=True)["vllanliq"]
+           .sum().unstack("mesmatit"))
+serie = (serie["S"] / serie.sum(axis=1)).unstack("porte_rec")
+
+# Fronteira pessoa-empresa: o que os dados permitem ver
+pf_mei = u12[(u12["tipopessoa"] == "PF") & (u12["mei"] == "S")]
+mei_pj = u12[(u12["tipopessoa"] == "PJ") & (u12["mei"] == "S")]
+b2p_para_dono = pf_mei.loc[pf_mei["naturezarel"] == "B2P", "vllanliq"].sum()
+p2b_para_mei = mei_pj.loc[mei_pj["naturezarel"] == "P2B", "vllanliq"].sum()
+rec_mei_total = mei_pj["vllanliq"].sum()
+```
+
+**Pergunta.** Quanto dinheiro circula entre contas do mesmo titular — sinal de mistura entre
+pessoa e empresa?
+
+**Resultado.** De `{python} periodo12`, `{python} fmt_pct(s_b2b["valor"], 0)` do valor do Pix
+entre empresas (R$ `{python} fmt_num(vl_b2b_s / 1e12, 1)` trilhões) foi a empresa transferindo
+para outra conta sua. Mas o dado **não mostra a mistura entre pessoa e empresa**: a marca de
+"mesma titularidade" só aparece quando os dois lados são do mesmo tipo (empresa→empresa ou
+pessoa→pessoa), nunca entre o CPF do dono e o CNPJ do MEI.
+
+```{python}
+#| label: fig-serie
+#| fig-cap: "Parcela do valor do Pix B2B que é transferência entre contas do mesmo titular, por porte de quem recebe."
+s = serie[ORDEM_PORTE].dropna(how="all")
+s = s[s.index >= "2021-01-01"]
+cores = dict(zip(ORDEM_PORTE, [AZUL, LARANJA, VERDE_AGUA, AMARELO]))
+fig, ax = plt.subplots()
+for p in ORDEM_PORTE:
+    ax.plot(s.index, s[p], color=cores[p])
+ax.yaxis.set_major_formatter(mtick.PercentFormatter(1.0, decimals=0))
+ax.set_ylim(0, 1)
+eixo_anos(ax, s.index[0], s.index[-1], 20)
+rotular_fins(ax, s.index[-1], {f"{p} {fmt_pct(s[p].iloc[-1], 0)}": s[p].iloc[-1] for p in ORDEM_PORTE})
+ax.set_ylabel("Mesmo titular / valor B2B")
+plt.show()
+```
+
+```{python}
+#| label: tbl-mesmatit
+#| tbl-cap: "Parcela de transferências entre contas do mesmo titular, últimos 12 meses."
+linhas = {"B2B — total": s_b2b}
+for p in ORDEM_PORTE:
+    linhas[f"B2B — recebedor {p}"] = s_b2b_porte.loc[p].to_dict()
+linhas["P2P — total"] = s_p2p
+linhas["P2P — recebedor PF marcado como MEI"] = s_p2p_mei.loc["S"].to_dict()
+tab = pd.DataFrame(linhas).T[["valor", "quantidade"]].map(fmt_pct)
+tab.columns = ["Parcela do valor", "Parcela da quantidade"]
+tabela(tab)
+```
+
+## Leitura
+
+- **Quanto maior a empresa recebedora, mais o B2B é movimentação interna**:
+  `{python} fmt_pct(s_b2b_porte.loc["Demais", "valor"], 0)` do valor recebido pelas empresas
+  "Demais" (médias e grandes) vem de conta da própria empresa, contra
+  `{python} fmt_pct(s_b2b_porte.loc["MEI", "valor"], 0)` no MEI. Para os números de "Pix entre
+  empresas" deste relatório, a consequência é tirar essa parcela antes de falar em pagamento
+  ([capítulo 5](05-ritmo-adocao.qmd) e [capítulo 7](07-destino-finalidade.qmd) já fazem isso).
+- **Entre pessoas também**: `{python} fmt_pct(s_p2p["valor"], 0)` do valor P2P é a pessoa
+  movendo dinheiro entre contas suas.
+- **Fronteira pessoa-empresa — o que dá para ver.** O BC marca algumas pessoas físicas
+  recebedoras como `mei = S` (leitura provável: CPF de quem é titular de um MEI; o BC não
+  define). Nos últimos 12 meses, essas pessoas receberam R$
+  `{python} fmt_num(b2p_para_dono / 1e9, 0)` bilhões de empresas (B2P) — o que inclui a retirada
+  do dono do próprio MEI, mas também salário e pagamento de qualquer outra empresa. Do outro
+  lado, MEIs receberam R$ `{python} fmt_num(p2b_para_mei / 1e9, 0)` bilhões de pessoas (P2B),
+  de `{python} fmt_num(rec_mei_total / 1e9, 0)` bilhões recebidos no total — o que inclui o dono
+  colocando dinheiro no MEI, mas sobretudo vendas a consumidores. **Nenhum dos dois números isola
+  a mistura**; servem só como teto.
+- A mistura entre conta pessoal e conta do MEI é pergunta para pesquisa com usuários
+  (questionário e entrevistas) e para dados internos dos bancos, que sabem quem é dono de qual MEI.
+
+## Como foi calculado
+
+Fonte: `CnaePorteRecebedor` (visão do recebedor). O BC não publica dicionário; o significado
+dos campos foi **verificado nos dados**:
+
+- **Totais**: somados por natureza, batem com `EstatisticasTransacoesPix` (maior diferença nos
+  últimos 12 meses: `{python} fmt_pct(dif_tot, 2)`).
+- **`mesmatit`** (mesma titularidade): `S` só aparece nas naturezas
+  `{python} naturezas_com_s`. Ou seja, marca transferências em que pagador e recebedor são o
+  mesmo CNPJ (ou o mesmo CPF), nunca PF→PJ ou PJ→PF.
+- **`mei`**: descreve o recebedor. Em linhas PJ, o CNPJ é MEI. Em linhas PF também aparece
+  `S` — leitura provável: pessoa titular de MEI.
+- **`porte`**: porte do recebedor PJ (Microempresa, Pequeno Porte, Demais). Neste relatório,
+  MEI é separado das demais microempresas.
+- **`vldinespec`** e **`vlcompra`**: no Pix Saque, `vldinespec` é igual ao valor total (dinheiro
+  em espécie entregue); no Pix Troco, o valor se divide entre `vlcompra` (a compra) e
+  `vldinespec` (o troco). Não são usados nesta análise.
+
+## Limites
+
+- **Não isola a mistura pessoa-empresa**, que é justamente o que a pergunta queria (ver acima).
+- Não se sabe se "mesmo titular" considera o CNPJ completo (mesmo estabelecimento) ou só a raiz
+  (matriz e filiais). Para o MEI, que tem um só estabelecimento, isso não muda nada.
+- Valor movimentado não é renda nem caixa; transferência entre contas próprias é justamente o
+  mesmo dinheiro contado de novo.

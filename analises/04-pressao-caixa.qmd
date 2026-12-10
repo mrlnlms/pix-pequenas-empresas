@@ -1,0 +1,135 @@
+# 4. Onde as empresas pagam mais do que recebem via Pix? {#sec-pressao}
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
+import numpy as np
+import pandas as pd
+from _comum import (tabela, titulo, ler, fmt_mes, fmt_num, fmt_pct, mapa, DIVERGENTE, AZUL, LARANJA, CINZA)
+
+m = ler("municipio")
+pop = ler("populacao")
+ultimo = m["mes"].max()
+ini12 = ultimo - pd.DateOffset(months=11)
+periodo12 = f"{fmt_mes(ini12)} a {fmt_mes(ultimo)}"
+u = m[m["mes"] >= ini12]
+
+nao_inf = u[u["estado"] == "NAO INFORMADO"]
+sh_nao_inf = nao_inf["vl_pagadorpj"].sum() / u["vl_pagadorpj"].sum()
+u = u[u["estado"] != "NAO INFORMADO"]
+
+cols = ["vl_pagadorpj", "vl_recebedorpj", "qt_pagadorpj", "qt_recebedorpj"]
+g = (u.groupby(["municipio_ibge", "municipio", "estado", "estado_ibge"])[cols].sum().reset_index()
+       .merge(pop[["municipio_ibge", "populacao"]], on="municipio_ibge", how="left"))
+g["razao"] = g["vl_pagadorpj"] / g["vl_recebedorpj"]
+
+nac = u[cols].sum()
+razao_nac = nac["vl_pagadorpj"] / nac["vl_recebedorpj"]
+sh_mun_paga_mais = (g["razao"] > 1).mean()
+mediana = g["razao"].median()
+pop_paga_mais = g.loc[g["razao"] > 1, "populacao"].sum() / g["populacao"].sum()
+
+uf = u.groupby(["estado", "estado_ibge"])[["vl_pagadorpj", "vl_recebedorpj"]].sum().reset_index()
+uf["razao"] = uf["vl_pagadorpj"] / uf["vl_recebedorpj"]
+uf = uf.sort_values("razao")
+
+grandes = g[g["populacao"] >= 100_000].sort_values("razao")
+
+# Por tamanho de município (razão de somas dentro da faixa)
+faixas = pd.cut(g["populacao"], [0, 20_000, 100_000, 500_000, np.inf],
+                labels=["até 20 mil", "20 a 100 mil", "100 a 500 mil", "mais de 500 mil"])
+por_faixa = g.groupby(faixas, observed=True)[["vl_pagadorpj", "vl_recebedorpj"]].sum()
+por_faixa = por_faixa["vl_pagadorpj"] / por_faixa["vl_recebedorpj"]
+```
+
+**Pergunta.** Onde as empresas pagam mais do que recebem via Pix?
+
+**Resultado.** No Brasil como um todo, as empresas pagam e recebem praticamente o mesmo via Pix
+(razão `{python} fmt_num(razao_nac, 2)` de `{python} periodo12`), mas em
+`{python} fmt_pct(sh_mun_paga_mais, 0)` dos municípios as empresas locais pagaram mais do que
+receberam. Por estado, a razão vai de `{python} fmt_num(uf["razao"].iloc[0], 2)`
+(`{python} titulo(uf["estado"].iloc[0])`) a `{python} fmt_num(uf["razao"].iloc[-1], 2)`
+(`{python} titulo(uf["estado"].iloc[-1])`).
+
+```{python}
+#| label: fig-mapa
+#| fig-cap: "Valor pago via Pix por empresas do município ÷ valor recebido por elas, últimos 12 meses. Vermelho: pagam mais do que recebem; azul: recebem mais."
+fig, ax = plt.subplots(figsize=(7.5, 7))
+norm = mpl.colors.TwoSlopeNorm(vcenter=1.0, vmin=0.6, vmax=1.4)
+v = g.set_index("municipio_ibge")["razao"].clip(0.6, 1.4)
+mapa(ax, v, nivel="municipio", cmap=DIVERGENTE, norm=norm, rotulo_barra="Pago ÷ recebido",
+     formato_barra=mtick.FuncFormatter(lambda x, _: fmt_num(x, 1)))
+plt.show()
+```
+
+```{python}
+#| label: fig-uf
+#| fig-cap: "Valor pago ÷ valor recebido via Pix por empresas, por estado (últimos 12 meses)."
+fig, ax = plt.subplots(figsize=(8, 6.2))
+y = np.arange(len(uf))
+cores = [LARANJA if r > 1 else AZUL for r in uf["razao"]]
+ax.barh(y, uf["razao"] - 1, left=1, color=cores, height=0.6)
+ax.axvline(1, color="#bdbdbd", linewidth=0.8)
+ax.set_yticks(y, uf["estado"].map(titulo))
+for yy, r in zip(y, uf["razao"]):
+    ax.annotate(fmt_num(r, 2), (r, yy), xytext=(4 if r > 1 else -4, 0), textcoords="offset points",
+                ha="left" if r > 1 else "right", va="center", fontsize=8, color="#191919")
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda x, _: fmt_num(x, 1)))
+ax.set_xlim(uf["razao"].min() - 0.08, uf["razao"].max() + 0.06)
+ax.tick_params(axis="y", length=0)
+plt.show()
+```
+
+```{python}
+#| label: tbl-grandes
+#| tbl-cap: "Municípios com 100 mil habitantes ou mais: os 10 em que as empresas mais pagam em relação ao que recebem, e os 10 no extremo oposto (últimos 12 meses)."
+def fmt_tab(df):
+    return pd.DataFrame({
+        "Município": df["municipio"].map(titulo) + " (" + df["estado"].map(titulo) + ")",
+        "Pago ÷ recebido": df["razao"].map(lambda v: fmt_num(v, 2)),
+        "Pago por empresas (R$ bi)": (df["vl_pagadorpj"] / 1e9).map(lambda v: fmt_num(v, 1)),
+        "População (mil)": (df["populacao"] / 1e3).map(lambda v: fmt_num(v, 0)),
+    })
+tab = pd.concat([fmt_tab(grandes.iloc[::-1].head(10)),
+                 pd.DataFrame([["…", "", "", ""]], columns=["Município", "Pago ÷ recebido", "Pago por empresas (R$ bi)", "População (mil)"]),
+                 fmt_tab(grandes.head(10).iloc[::-1])])
+tabela(tab, index=False)
+```
+
+## Leitura
+
+- **Por tamanho de município**, a razão é: `{python} "; ".join(f"{k} {fmt_num(v, 2)}" for k, v in por_faixa.items())`. A mediana
+  dos municípios é `{python} fmt_num(mediana, 2)`, e os municípios em que as empresas pagam mais
+  do que recebem somam `{python} fmt_pct(pop_paga_mais, 0)` da população.
+- **Onde a razão fica abaixo de 1**, as empresas locais recebem via Pix mais do que pagam.
+  Os dados não dizem por quê; o setor das empresas de cada município (capítulo 1, base da
+  Receita) pode ajudar a explicar.
+- Para o Pix Parcelado PJ, os municípios em vermelho são candidatos a lugares onde o Pix de
+  saída das empresas é relativamente grande — um Pix parcelado atua justamente na saída. Mas a razão
+  não diz que essas empresas estão apertadas: ver limites.
+
+## Como foi calculado
+
+- Fonte: `TransacoesPixPorMunicipio`, colunas `VL_PagadorPJ` e `VL_RecebedorPJ` somadas nos
+  últimos 12 meses (razão de somas). O município é o do cadastro de quem paga ou recebe; a
+  soma de todos os municípios bate com os totais nacionais de `EstatisticasTransacoesPix`.
+- O registro "Não informado" (`{python} fmt_pct(sh_nao_inf, 1)` do valor pago por empresas) fica
+  fora do mapa e das tabelas.
+- No mapa, a escala é cortada em 0,6 e 1,4 para que poucos municípios extremos não apaguem as
+  cores dos demais.
+- População: IBGE, estimativa 2026.
+
+## Limites
+
+- **Pix é só parte do caixa**: uma empresa que recebe por cartão ou boleto e paga por Pix
+  aparece "pagando mais" sem estar apertada. A razão mede o lado Pix, não o saldo de caixa.
+- **Transferências entre contas próprias entram nos dois lados**: a tabela por município não
+  separa mesma titularidade. Se as contas da mesma empresa estão cadastradas no mesmo município,
+  elas se anulam na razão; filiais em municípios diferentes não se anulam.
+- **Empresa é um bloco só**: sem recorte de porte por município. Municípios pequenos têm poucas
+  empresas e a razão oscila mais.
+- Valor movimentado não é renda nem caixa.

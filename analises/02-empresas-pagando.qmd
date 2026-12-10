@@ -1,0 +1,147 @@
+# 2. Quantas empresas pagam via Pix por mês? {#sec-pagadoras}
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
+import numpy as np
+import pandas as pd
+from _comum import (tabela, titulo, ler, deflacionar, mes_base_ipca, fmt_mes, fmt_num, fmt_pct, mapa,
+                    SEQUENCIAL, UF_NOME, eixo_anos, rotular_fins, AZUL, LARANJA)
+
+m = ler("municipio")
+m = m[m["estado"] != "NAO INFORMADO"]
+e = ler("empresas_municipio")
+e = e[e["grupo_natureza"] == "Entidade empresarial"]
+pop = ler("populacao")
+ufs = UF_NOME
+
+ultimo = m["mes"].max()
+ini12 = ultimo - pd.DateOffset(months=11)
+periodo12 = f"{fmt_mes(ini12)} a {fmt_mes(ultimo)}"
+
+# Série nacional
+nac = m.groupby("mes")[["qt_pes_pagadorpj", "qt_pagadorpj", "vl_pagadorpj"]].sum()
+nac["vl_real"] = deflacionar(nac.reset_index(), col="vl_pagadorpj")
+nac["freq"] = nac["qt_pagadorpj"] / nac["qt_pes_pagadorpj"]
+nac["vl_emp_real"] = nac["vl_real"] / nac["qt_pes_pagadorpj"]
+pag_ult = nac.loc[ultimo, "qt_pes_pagadorpj"]
+pag_ano_ant = nac.loc[ultimo - pd.DateOffset(years=1), "qt_pes_pagadorpj"]
+
+ativas = e["empresas"].sum()
+
+# Município: média mensal de empresas pagadoras nos 12 meses ÷ empresas ativas
+u = m[m["mes"] >= ini12]
+mun = u.groupby(["municipio_ibge", "estado_ibge"])[["qt_pes_pagadorpj", "qt_pagadorpj", "vl_pagadorpj"]].sum() / 12
+mun = mun.reset_index()
+at = e.dropna(subset=["municipio_ibge"]).groupby("municipio_ibge")["empresas"].sum()
+at.index = at.index.astype(int)
+mun = mun.merge(at.rename("ativas"), left_on="municipio_ibge", right_index=True, how="left")
+mun["taxa"] = mun["qt_pes_pagadorpj"] / mun["ativas"]
+
+uf = mun.groupby("estado_ibge")[["qt_pes_pagadorpj", "qt_pagadorpj", "vl_pagadorpj", "ativas"]].sum()
+uf["taxa"] = uf["qt_pes_pagadorpj"] / uf["ativas"]
+uf["freq"] = uf["qt_pagadorpj"] / uf["qt_pes_pagadorpj"]
+uf["vl_emp"] = uf["vl_pagadorpj"] / uf["qt_pes_pagadorpj"]
+uf = uf.sort_values("taxa")
+taxa_br = mun["qt_pes_pagadorpj"].sum() / mun["ativas"].sum()
+freq_12 = u["qt_pagadorpj"].sum() / u["qt_pes_pagadorpj"].sum()
+vl_emp_12 = u["vl_pagadorpj"].sum() / u["qt_pes_pagadorpj"].sum()
+estab = ler("estabelecimentos_municipio")
+```
+
+**Pergunta.** Quantas empresas pagam via Pix por mês, quanto e com que frequência?
+
+**Resultado.** Em `{python} fmt_mes(ultimo)`, `{python} fmt_num(pag_ult / 1e6, 1)` milhões de empresas
+pagaram pelo menos um Pix (`{python} fmt_pct(pag_ult / pag_ano_ant - 1, 0)` a mais que um ano antes).
+De `{python} periodo12`, cada empresa pagadora fez em média `{python} fmt_num(freq_12, 0)` Pix por mês,
+somando R$ `{python} fmt_num(vl_emp_12 / 1e3, 0)` mil. Para cada 100 empresas ativas na Receita, há
+cerca de `{python} fmt_num(100 * taxa_br, 0)` pagando via Pix num mês típico.
+
+```{python}
+#| label: fig-serie
+#| fig-cap: "Empresas que pagaram pelo menos um Pix no mês (milhões), soma dos municípios."
+fig, ax = plt.subplots()
+ax.plot(nac.index, nac["qt_pes_pagadorpj"] / 1e6, color=AZUL)
+ax.set_ylim(bottom=0)
+eixo_anos(ax, nac.index[0], ultimo, 8)
+rotular_fins(ax, ultimo, {f"{fmt_num(pag_ult / 1e6, 1)} mi": pag_ult / 1e6})
+ax.set_ylabel("Milhões de empresas")
+plt.show()
+```
+
+```{python}
+#| label: fig-freq
+#| fig-cap: "Pix pagos por empresa pagadora no mês."
+fig, ax = plt.subplots(figsize=(8, 3.2))
+ax.plot(nac.index, nac["freq"], color=AZUL)
+ax.set_ylim(bottom=0)
+eixo_anos(ax, nac.index[0], ultimo, 8)
+rotular_fins(ax, ultimo, {fmt_num(nac["freq"].iloc[-1], 0): nac["freq"].iloc[-1]})
+ax.set_ylabel("Pix por empresa")
+plt.show()
+```
+
+```{python}
+#| label: fig-mapa
+#| fig-cap: "Empresas pagadoras via Pix num mês típico (média dos últimos 12 meses) ÷ empresas ativas na Receita, por município. Escala cortada em 30% e 70%."
+fig, ax = plt.subplots(figsize=(7.5, 7))
+v = mun.set_index("municipio_ibge")["taxa"]
+mapa(ax, v.clip(0.3, 0.7), nivel="municipio", cmap=SEQUENCIAL, norm=mpl.colors.Normalize(0.3, 0.7),
+     rotulo_barra="Pagadoras ÷ ativas", formato_barra=mtick.PercentFormatter(1.0, decimals=0))
+plt.show()
+```
+
+```{python}
+#| label: tbl-uf
+#| tbl-cap: "Empresas pagadoras via Pix por estado (média mensal dos últimos 12 meses)."
+t = uf.sort_values("taxa", ascending=False)
+t = pd.DataFrame({
+    "Estado": [ufs[c] for c in t.index],
+    "Pagadoras por mês (mil)": (t["qt_pes_pagadorpj"] / 1e3).map(lambda v: fmt_num(v, 0)),
+    "Ativas na Receita (mil)": (t["ativas"] / 1e3).map(lambda v: fmt_num(v, 0)),
+    "Pagadoras ÷ ativas": t["taxa"].map(lambda v: fmt_pct(v, 0)),
+    "Pix por pagadora": t["freq"].map(lambda v: fmt_num(v, 0)),
+    "Pago por pagadora (R$ mil)": (t["vl_emp"] / 1e3).map(lambda v: fmt_num(v, 0)),
+})
+tabela(t, index=False)
+```
+
+## Leitura
+
+- **Cerca de metade das empresas ativas paga via Pix num mês típico**, e a base de pagadoras
+  ainda cresce. A
+  frequência também subiu: de `{python} fmt_num(nac.loc["2021-11-01", "freq"], 0)` Pix por
+  empresa pagadora em nov/2021 para `{python} fmt_num(nac["freq"].iloc[-1], 0)` em
+  `{python} fmt_mes(ultimo)`.
+- **Por estado**, a razão entre pagadoras e ativas vai de `{python} fmt_pct(uf["taxa"].iloc[0], 0)`
+  (`{python} ufs[uf.index[0]]`) a `{python} fmt_pct(uf["taxa"].iloc[-1], 0)`
+  (`{python} ufs[uf.index[-1]]`).
+- O valor médio por empresa pagadora (R$ `{python} fmt_num(vl_emp_12 / 1e3, 0)` mil por mês) é
+  puxado pelas grandes; a mediana seria muito menor, mas a tabela não permite calcular.
+
+## Como foi calculado
+
+- Empresas pagadoras: `QT_PES_PagadorPJ` de `TransacoesPixPorMunicipio` (quantidade de pessoas
+  jurídicas pagadoras no mês), somada entre municípios. Frequência = `QT_PagadorPJ` ÷
+  `QT_PES_PagadorPJ` (razão de somas).
+- Empresas ativas: matrizes de entidades empresariais com situação "ativa" na base do CNPJ
+  (capítulo 1).
+- Razão pagadoras ÷ ativas: média mensal das pagadoras nos últimos 12 meses ÷ ativas no
+  cadastro mais recente.
+- Valores ao longo do tempo a preços de `{python} mes_base_ipca()` (IPCA).
+
+## Limites
+
+- **A razão pagadoras ÷ ativas é aproximada**: o BC não diz se conta o CNPJ completo (cada
+  filial) ou o CNPJ básico; a Receita aqui conta só matrizes (contando as filiais, o total de
+  CNPJs ativos sobe `{python} fmt_pct(estab["estabelecimentos"].sum() / estab["matrizes"].sum() - 1, 0)`).
+  As pagadoras do BC provavelmente incluem também entidades sem fins lucrativos, órgãos
+  públicos e produtores rurais com CNPJ, que ficaram fora do denominador; a razão tende a
+  estar um pouco acima da real. Use para comparar lugares, não como taxa exata.
+- **MEI misturado com as demais empresas**: o lado pagador não tem recorte de porte.
+- Uma empresa que paga em mais de um mês conta em cada mês; a soma de municípios assume que cada
+  empresa aparece só no município do seu cadastro.
+- Valor movimentado não é renda nem caixa.

@@ -1,0 +1,10 @@
+pandas
+pyarrow
+requests
+matplotlib
+jupyter
+nbformat
+nbclient
+pyyaml
+tabulate
+duckdb

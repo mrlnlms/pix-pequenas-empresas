@@ -1,0 +1,13 @@
+.venv/
+data/raw/
+data/processed/
+_book/
+.quarto/
+__pycache__/
+*_files/
+
+/.quarto/
+**/*.quarto_ipynb
+
+# rascunho de escopo interno, não versionar
+/Pix e pequenas empresas análises possíveis com dados abertos.md

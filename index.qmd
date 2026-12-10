@@ -1,0 +1,237 @@
+# Apresentação {.unnumbered}
+
+Este estudo olha, com dados públicos, o mercado em que um Pix parcelado para empresas atuaria:
+crédito em que a empresa pagadora parcela e quem recebe vê um Pix comum, com o MEI e as pequenas
+empresas no papel de pagador.
+
+## Sobre o estudo
+
+O ponto de partida foi uma descoberta: o Banco Central publica dados abertos detalhados sobre o
+Pix, inclusive do lado das empresas, mês a mês desde 2020 e por município. Somados ao cadastro de
+CNPJ da Receita Federal, às séries de crédito e de meios de pagamento do BC e à população do
+IBGE, eles permitem olhar o mercado de pequenas empresas no Pix sem depender de dado interno.
+
+O trabalho é exploratório. Não parte de hipóteses fechadas: faz doze perguntas sobre o mercado
+em que o Pix parcelado entraria e vê até onde os dados públicos conseguem responder. Serve
+também de contexto para pesquisas com usuários sobre o tema.
+As perguntas estão em três blocos, um capítulo por pergunta, e um quarto uso atravessa todos.
+
+**Escala (tamanho do terreno).** Quantas pequenas empresas existem e quantas já pagam via Pix
+todo mês, para saber se um comportamento observado em entrevistas descreve um nicho ou boa parte do mercado.
+
+1. Quantos MEIs e pequenas empresas ativas existem, onde e em que setores? → [capítulo 1](analises/01-universo-empresas.qmd)
+2. Quantas empresas pagam via Pix por mês, quanto e com que frequência, por UF e município? → [capítulo 2](analises/02-empresas-pagando.qmd)
+3. Qual o valor típico de um Pix por porte e setor? → [capítulo 3](analises/03-valor-tipico.qmd)
+4. Onde as empresas pagam mais do que recebem via Pix? → [capítulo 4](analises/04-pressao-caixa.qmd)
+
+**Momento.** Se o Pix entre empresas ainda cresce e em que meses o pagamento aperta, para situar
+a oferta no tempo e não confundir sazonalidade com tendência.
+
+5. O Pix entre empresas ainda cresce ou estabilizou? → [capítulo 5](analises/05-ritmo-adocao.qmd)
+6. Há meses previsíveis de pico de pagamento por empresas? → [capítulo 6](analises/06-sazonalidade.qmd)
+7. Quanto do Pix das empresas vai para outras empresas, e com que finalidade? → [capítulo 7](analises/07-destino-finalidade.qmd)
+8. Quanto circula entre contas do mesmo titular? → [capítulo 8](analises/08-mesma-titularidade.qmd)
+
+**Competição.** Quanto custam capital de giro, cheque especial e cartão PJ, e o que o Pix já
+tirou de boleto e TED, para ter uma referência concreta do que o parcelamento substituiria. E o
+risco de fraude que acompanha o meio.
+
+9. Quanto custam capital de giro, cheque especial PJ e cartão PJ, por banco? → [capítulo 9](analises/09-preco-credito.qmd)
+10. Onde as empresas movimentam muito e tomam pouco crédito? → [capítulo 10](analises/10-demanda-sem-credito.qmd)
+11. O Pix entre empresas cresce à custa do boleto e da TED? → [capítulo 11](analises/11-substituicao-meios.qmd)
+12. Como evoluem contestações e fraudes no Pix? → [capítulo 12](analises/12-fraudes.qmd)
+
+**Onde olhar.** Atravessa os três blocos: os recortes por UF, município e setor (capítulos
+[1](analises/01-universo-empresas.qmd), [2](analises/02-empresas-pagando.qmd),
+[4](analises/04-pressao-caixa.qmd) e [10](analises/10-demanda-sem-credito.qmd)) mostram onde há
+mais pequenas empresas, onde elas pagam mais do que recebem e onde movimentam muito e tomam
+pouco crédito, o que ajuda a escolher onde olhar com mais atenção.
+
+Os números descrevem o mercado de pequenas empresas no Pix, não especificamente o MEI pagador:
+os dados quase nunca isolam o MEI como pagador (ver [Limites gerais](#limites-gerais)).
+
+## Fontes
+
+Todos os dados são públicos e baixados pelos scripts em `scripts/download_*.py`. Os capítulos
+só leem as tabelas já preparadas em `data/processed/`, nunca chamam as APIs.
+
+::: {.panel-tabset}
+
+### Visão geral
+
+| Origem | Conjunto | O que é | Período usado |
+|--------------|------------------------|--------------------------------------------|------------------|
+| Banco Central | Estatísticas do Pix | Transações liquidadas no SPI, por perfil, município e setor; fraudes (MED) | nov/2020 a nov/2026 |
+| Banco Central | Taxas de juros por instituição | Taxa média de cada banco por modalidade de crédito | nov/2020 a nov/2026 |
+| Banco Central | SCR.data | Carteira de crédito agregada por UF, porte e modalidade | jan/2020 a out/2026 |
+| Banco Central | Estatísticas de meios de pagamento | Quantidade e valor mensais de Pix, TED, boleto, DOC, TEC e cheque | jan/2019 a out/2026 |
+| Banco Central | IPCA (SGS 433) | Inflação mensal, usada para deflacionar valores | jan/2019 a out/2026 |
+| Receita Federal | Dados abertos do CNPJ | Cadastro de todas as empresas e estabelecimentos | retrato de nov/2026 |
+| IBGE | Estimativas de população | População estimada por município | 2026 |
+| IBGE | Malhas territoriais | Contornos de municípios e UFs para os mapas | versão atual da API |
+
+### Banco Central
+
+#### Estatísticas do Pix {#pix}
+
+Conjunto oficial do Banco Central com as transações Pix liquidadas no Sistema de Pagamentos
+Instantâneos (SPI). Não inclui Pix entre clientes do mesmo banco liquidado nos livros do
+próprio banco. Quatro tabelas, baixadas mês a mês (uma chamada por mês, de nov/2020 até o
+último mês completo):
+
+- **`EstatisticasTransacoesPix`**: valor e quantidade por tipo de pagador e de recebedor
+  (PF ou PJ), região, faixa de idade, forma de iniciação (chave, QR Code, manual...),
+  natureza e finalidade. É a base da série nacional de Pix entre empresas (capítulos 5, 6 e 7).
+- **`TransacoesPixPorMunicipio`**: por município, valor, quantidade e número de pessoas
+  pagando e recebendo, separados em PF e PJ. É a única tabela que conta *quantas empresas*
+  pagam (capítulos 2, 4 e 10).
+- **`CnaePorteRecebedor`**: transações por perfil de **quem recebe**: porte, se é MEI, seção
+  CNAE e se pagador e recebedor são o mesmo titular (capítulos 3 e 8).
+- **`EstatisticasFraudesPix`**: contestações, devoluções pelo Mecanismo Especial de
+  Devolução (MED) e marcações de fraude em usuários e chaves; série a partir de jan/2022
+  (capítulo 12).
+
+Usado nos capítulos [2](analises/02-empresas-pagando.qmd), [3](analises/03-valor-tipico.qmd), [4](analises/04-pressao-caixa.qmd), [5](analises/05-ritmo-adocao.qmd), [6](analises/06-sazonalidade.qmd), [7](analises/07-destino-finalidade.qmd), [8](analises/08-mesma-titularidade.qmd), [10](analises/10-demanda-sem-credito.qmd), [12](analises/12-fraudes.qmd).
+
+Links: [catálogo](https://dadosabertos.bcb.gov.br/dataset/pix) ·
+[documentação da API](https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/documentacao) ·
+[navegador de dados](https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/aplicacao#!/) ·
+[página do BC](https://www.bcb.gov.br/estabilidadefinanceira/estatisticaspix)
+
+#### Taxas de juros por instituição {#juros}
+
+Taxa média cobrada por cada instituição financeira, por modalidade de crédito, calculada
+sobre janelas móveis de 5 dias úteis. Usamos as modalidades PJ (capital de giro, cheque
+especial, conta garantida, desconto de duplicatas e de cheques, antecipação de faturas de
+cartão, vendor) e, para comparação, as de PF. Como as janelas vizinhas se sobrepõem, o script
+baixa uma janela por mês desde nov/2020, mais a mais recente (223 instituições no total).
+
+Usado no capítulo [9](analises/09-preco-credito.qmd).
+
+Links: [catálogo](https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito) ·
+[documentação da API](https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/documentacao) ·
+[página do BC](https://www.bcb.gov.br/estatisticas/txjuros)
+
+#### SCR.data {#scr}
+
+Dados agregados do Sistema de Informações de Créditos (SCR): saldo da carteira ativa,
+inadimplência e ativo problemático, abertos por UF, tipo de cliente (PF/PJ), porte,
+modalidade, segmento da instituição e CNAE. Usamos a versão 2, um arquivo zip por ano, só
+as linhas de clientes PJ. O BC publica cada mês com cerca de 30 dias de defasagem.
+
+Usado nos capítulos [9](analises/09-preco-credito.qmd), [10](analises/10-demanda-sem-credito.qmd).
+
+Links: [catálogo](https://dadosabertos.bcb.gov.br/dataset/scr_data) ·
+[metodologia (PDF)](https://www.bcb.gov.br/pda/desig/metodologia_versao2.pdf) ·
+[tutorial (PDF)](https://www.bcb.gov.br/content/estabilidadefinanceira/scr/scr.data/tutorial.pdf)
+
+#### Estatísticas de meios de pagamento {#meios}
+
+Série mensal com quantidade (em milhares) e valor (em R$ milhões) de cada instrumento: Pix,
+TED, boleto, DOC, TEC e cheque. Não separa PF de PJ e, diferente das tabelas do Pix, inclui
+o Pix liquidado dentro do mesmo banco. Usada só para comparar instrumentos entre si
+(capítulo 11).
+
+Usado no capítulo [11](analises/11-substituicao-meios.qmd).
+
+Links: [catálogo](https://dadosabertos.bcb.gov.br/dataset/estatisticas-meios-pagamentos) ·
+[documentação da API](https://olinda.bcb.gov.br/olinda/servico/MPV_DadosAbertos/versao/v1/documentacao) ·
+[página do BC](https://www.bcb.gov.br/estatisticas/spbadendos)
+
+#### IPCA (SGS 433) {#ipca}
+
+Variação mensal do IPCA, do Sistema Gerenciador de Séries Temporais do BC. Serve de
+deflator: valores ao longo do tempo aparecem a preços do último mês com IPCA divulgado.
+
+Usado nos capítulos [2](analises/02-empresas-pagando.qmd), [3](analises/03-valor-tipico.qmd), [5](analises/05-ritmo-adocao.qmd), [6](analises/06-sazonalidade.qmd), [11](analises/11-substituicao-meios.qmd).
+
+Links: [série na API do SGS](https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2019) ·
+[busca de séries do SGS](https://www3.bcb.gov.br/sgspub/localizarseries/localizarSeries.do?method=prepararTelaLocalizarSeries)
+
+### Receita Federal
+
+#### Dados abertos do CNPJ {#cnpj}
+
+Cadastro público de todos os CNPJs, publicado mensalmente em arquivos zip. Baixamos só o
+necessário (cerca de 7 GB): **Estabelecimentos** (situação cadastral, CNAE, município),
+**Empresas** (natureza jurídica e porte), **Simples** (opção pelo Simples e pelo MEI) e as
+tabelas de municípios e CNAEs. Filtramos para situação ativa e para natureza jurídica de
+entidade empresarial (o que exclui órgãos públicos, entidades sem fins lucrativos e produtor
+rural pessoa física). O código de município da Receita não é o do IBGE; a conversão é feita
+pelo nome, dentro de cada UF (detalhes em `scripts/prepare_receita_cnpj.py`).
+
+Usado nos capítulos [1](analises/01-universo-empresas.qmd), [2](analises/02-empresas-pagando.qmd).
+
+Links: [conjunto no dados.gov.br](https://dados.gov.br/dados/conjuntos-dados/cadastro-nacional-da-pessoa-juridica---cnpj) ·
+[arquivos da Receita](https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9)
+
+### IBGE
+
+#### Estimativas de população {#populacao}
+
+População residente estimada por município, publicada anualmente pelo IBGE (tabela 6579 do
+SIDRA; usamos o ano mais recente, 2026). Serve de denominador nas taxas por habitante, como
+MEIs por mil habitantes.
+
+Usado nos capítulos [1](analises/01-universo-empresas.qmd), [2](analises/02-empresas-pagando.qmd), [4](analises/04-pressao-caixa.qmd).
+
+Links: [página das estimativas](https://www.ibge.gov.br/estatisticas/sociais/populacao/9103-estimativas-de-populacao.html) ·
+[tabela 6579 no SIDRA](https://sidra.ibge.gov.br/tabela/6579) ·
+[API de dados agregados](https://servicodados.ibge.gov.br/api/docs/agregados?versao=3)
+
+#### Malhas territoriais {#malhas}
+
+Contornos dos municípios e das UFs em GeoJSON, na qualidade mínima (traçado simplificado,
+suficiente para mapas do país inteiro), usados para desenhar os mapas dos capítulos.
+
+Usado nos capítulos [1](analises/01-universo-empresas.qmd), [2](analises/02-empresas-pagando.qmd), [4](analises/04-pressao-caixa.qmd), [10](analises/10-demanda-sem-credito.qmd).
+
+Links: [página da malha municipal](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html) ·
+[API de malhas](https://servicodados.ibge.gov.br/api/docs/malhas?versao=3)
+
+:::
+
+## Limites gerais
+
+- **Os dados abertos quase nunca isolam o MEI como pagador.** As tabelas de transações tratam
+  "empresa" como um bloco só (todas as pessoas jurídicas, de MEI a grande empresa); o recorte
+  MEI existe apenas do lado de quem recebe. Por isso o texto fala de **empresas / PJ no Pix**
+  como contexto, nunca como dado do MEI pagador.
+- **Boa parte do "Pix entre empresas" é a empresa movendo o próprio dinheiro** entre contas
+  suas (cerca de metade do valor; [capítulo 8](analises/08-mesma-titularidade.qmd)). Os capítulos
+  que falam de pagamento tiram essa parcela quando a tabela permite.
+- **Valor movimentado não é renda nem caixa.** O mesmo dinheiro pode circular várias vezes.
+- **Só Pix liquidado no SPI.** Segundo o catálogo do BC, as estatísticas de transações "não
+  incluem Pix liquidados nos livros do participante", isto é, transações entre clientes do
+  mesmo banco que não passam pelo SPI. Exceção: a série de meios de pagamento
+  ([capítulo 11](analises/11-substituicao-meios.qmd)), que inclui esse Pix.
+- **Sem dicionário de dados oficial.** O catálogo do BC (conferido em 10/12/2026) não publica
+  a definição dos campos do Pix. Onde o significado de um campo foi verificado nos próprios
+  dados, o capítulo diz como; onde é inferido, diz que é inferido.
+
+## Reprodução
+
+::: {.callout-note collapse="true"}
+## Como baixar os dados e gerar o livro
+
+Os scripts de download só baixam o que falta; os de preparo geram `data/processed/`. Os
+capítulos só leem `data/processed/`.
+
+```
+.venv/bin/python scripts/download_ipca.py
+.venv/bin/python scripts/download_ibge.py
+.venv/bin/python scripts/download_bcb_pix.py
+.venv/bin/python scripts/download_bcb_juros.py
+.venv/bin/python scripts/download_bcb_scr.py
+.venv/bin/python scripts/download_bcb_meios_pagamento.py
+.venv/bin/python scripts/download_receita_cnpj.py     # ~7 GB
+
+.venv/bin/python scripts/prepare_bcb_pix.py            # Pix, fraudes e IPCA
+.venv/bin/python scripts/prepare_ibge.py
+.venv/bin/python scripts/prepare_bcb_credito.py        # SCR e juros
+.venv/bin/python scripts/prepare_bcb_meios_pagamento.py
+.venv/bin/python scripts/prepare_receita_cnpj.py       # depois de prepare_bcb_pix (usa os nomes de município)
+
+QUARTO_PYTHON=.venv/bin/python quarto render
+```
+:::

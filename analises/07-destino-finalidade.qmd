@@ -1,0 +1,162 @@
+# 7. Para quem as empresas pagam via Pix? {#sec-destino}
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
+import pandas as pd
+from _comum import (tabela, titulo, rotular_fins, transacoes, ler, fmt_mes, fmt_num, fmt_pct, rotular_fim, eixo_anos,
+                    AZUL, LARANJA, VERDE_AGUA, AMARELO, NAT_EMPRESA_PAGA, porte_recebedor, ORDEM_PORTE)
+
+# Destino com mesma titularidade: CnaePorteRecebedor (totais por natureza batem com
+# EstatisticasTransacoesPix)
+c = ler("cnae_porte")
+emp = c[c["naturezarel"].isin(NAT_EMPRESA_PAGA)].copy()
+nat = emp["naturezarel"].astype(str)
+emp["destino"] = nat.map({"B2B": "Outras empresas", "B2P": "Pessoas", "B2G": "Governo"})
+emp.loc[(nat == "B2B") & (emp["mesmatit"] == "S"), "destino"] = "Mesmo titular"
+DESTINOS = ["Outras empresas", "Mesmo titular", "Pessoas", "Governo"]
+
+ultimo = emp["mes"].max()
+ini12 = ultimo - pd.DateOffset(months=11)
+u12 = emp[emp["mes"] >= ini12]
+periodo12 = f"{fmt_mes(ini12)} a {fmt_mes(ultimo)}"
+
+# Participação por destino: razão de somas (nominal, mesmo período)
+dest12 = u12.groupby("destino")[["vllanliq", "qtlanliq"]].sum().loc[DESTINOS]
+dest12_sh = dest12 / dest12.sum()
+ticket12 = dest12["vllanliq"] / dest12["qtlanliq"]
+
+serie = emp.groupby(["mes", "destino"])["vllanliq"].sum().unstack("destino")
+sh_v = serie.div(serie.sum(axis=1), axis=0)
+
+# Só pagamentos a outras empresas: finalidade, forma de iniciação, porte de quem recebe
+b2b = u12[u12["destino"] == "Outras empresas"].copy()
+fin = b2b.groupby("finalidade", observed=True)[["vllanliq", "qtlanliq"]].sum()
+fin = fin / fin.sum()
+forma = b2b.groupby("formainic", observed=True)[["vllanliq", "qtlanliq"]].sum()
+forma_sh = (forma / forma.sum()).sort_values("vllanliq", ascending=False)
+forma_sh = forma_sh[forma_sh.index != "Outros"]
+b2b["porte_rec"] = porte_recebedor(b2b)
+por_porte = b2b.groupby("porte_rec", observed=True)[["vllanliq", "qtlanliq"]].sum()
+por_porte_sh = por_porte / por_porte.sum()
+
+# Mesma região de pagador e recebedor (B2B total, EstatisticasTransacoesPix: a única com região)
+t = transacoes()
+t12 = t[(t["mes"] >= ini12) & (t["natureza"] == "B2B")]
+reg = t12[(t12["pag_regiao"] != "Nao informado") & (t12["rec_regiao"] != "Nao informado")]
+mesma_reg = reg.loc[reg["pag_regiao"].astype(str) == reg["rec_regiao"].astype(str), "valor"].sum() / reg["valor"].sum()
+```
+
+**Pergunta.** Quanto do Pix das empresas vai para outras empresas, e com que finalidade?
+
+**Resultado.** De `{python} periodo12`, `{python} fmt_pct(dest12_sh.loc["Outras empresas", "vllanliq"], 0)`
+do valor pago via Pix por empresas foi para outras empresas — e
+`{python} fmt_pct(dest12_sh.loc["Mesmo titular", "vllanliq"], 0)` foi a própria empresa movendo
+dinheiro entre contas suas. A "finalidade" publicada pelo BC não diz se o pagamento é a
+fornecedor: ela só separa Pix comum, Pix Saque e Pix Troco.
+
+```{python}
+#| label: fig-destino
+#| fig-cap: "Pix pago por empresas: participação de cada destino no valor do mês (nominal)."
+fig, ax = plt.subplots()
+cores = dict(zip(DESTINOS, [AZUL, LARANJA, VERDE_AGUA, AMARELO]))
+for d in DESTINOS:
+    ax.plot(sh_v.index, sh_v[d], color=cores[d])
+ax.yaxis.set_major_formatter(mtick.PercentFormatter(1.0, decimals=0))
+ax.set_ylim(0, None)
+eixo_anos(ax, sh_v.index[0], sh_v.index[-1], 18)
+rotular_fins(ax, sh_v.index[-1], {f"{d} {fmt_pct(sh_v[d].iloc[-1], 0)}": sh_v[d].iloc[-1] for d in DESTINOS})
+ax.set_ylabel("Participação no valor")
+plt.show()
+```
+
+```{python}
+#| label: tbl-destino
+#| tbl-cap: "Pix pago por empresas, por destino, últimos 12 meses (nominal)."
+tab = pd.DataFrame({
+    "Participação no valor": dest12_sh["vllanliq"].map(fmt_pct),
+    "Participação na quantidade": dest12_sh["qtlanliq"].map(fmt_pct),
+    "Valor médio por Pix (R$)": ticket12.map(lambda v: fmt_num(v, 0)),
+})
+tabela(tab)
+```
+
+## Pagamentos a outras empresas: como e para quem
+
+A tabela não tem a finalidade econômica do pagamento, mas tem a **forma de iniciação**, que dá
+uma pista: QR Code dinâmico costuma ser gerado pelo recebedor para uma cobrança específica
+(fatura, pedido); chave e dados manuais indicam que o pagador digitou o destino.
+
+```{python}
+#| label: tbl-forma
+#| tbl-cap: "Pix para outras empresas por forma de iniciação, últimos 12 meses. Códigos como publicados pelo BC; descrição inferida (o BC não publica dicionário)."
+desc = {
+    "DICT": "Chave Pix",
+    "MANU": "Dados da conta digitados",
+    "QRDN": "QR Code dinâmico",
+    "QRES": "QR Code estático",
+    "INIC": "Iniciador de pagamento",
+    "AUTO": "Pix Automático",
+    "APDN": "sem definição publicada",
+    "APES": "sem definição publicada",
+    "N/D": "Não disponível",
+}
+f = forma_sh.copy()
+f.index = [f"{i} — {desc.get(str(i), '?')}" for i in f.index]
+f = f.rename(columns={"vllanliq": "Valor", "qtlanliq": "Quantidade"}).map(fmt_pct)
+tabela(f)
+```
+
+```{python}
+#| label: tbl-porte
+#| tbl-cap: "Pix para outras empresas por porte de quem recebe, últimos 12 meses."
+p = pd.DataFrame({
+    "Participação no valor": por_porte_sh["vllanliq"].map(fmt_pct),
+    "Participação na quantidade": por_porte_sh["qtlanliq"].map(fmt_pct),
+    "Valor médio por Pix (R$)": (por_porte["vllanliq"] / por_porte["qtlanliq"]).map(lambda v: fmt_num(v, 0)),
+})
+tabela(p)
+```
+
+## Leitura
+
+- **Só parte do valor que sai é pagamento a outra empresa**: fora as transferências entre
+  contas próprias, empresas pagam via Pix a outras empresas
+  `{python} fmt_pct(dest12_sh.loc["Outras empresas", "vllanliq"], 0)` do valor, e a pessoas,
+  `{python} fmt_pct(dest12_sh.loc["Pessoas", "vllanliq"], 0)`. Em quantidade, a ordem se inverte:
+  `{python} fmt_pct(dest12_sh.loc["Pessoas", "qtlanliq"], 0)` das transações vão para pessoas
+  (a tabela não separa salário, pagamento a autônomo ou retirada do dono).
+- **Valor médio**: R$ `{python} fmt_num(ticket12["Outras empresas"], 0)` por Pix para outra empresa,
+  contra R$ `{python} fmt_num(ticket12["Pessoas"], 0)` por Pix para pessoa.
+- **Finalidade**: nos pagamentos a outras empresas, `{python} fmt_pct(fin.loc["Pix", "vllanliq"])`
+  do valor está como "Pix" comum. O campo não ajuda a responder "pagar fornecedor".
+- **Forma de iniciação**: QR Code dinâmico responde por
+  `{python} fmt_pct(forma_sh.loc["QRDN", "qtlanliq"], 0)` das transações para outras empresas, mas
+  `{python} fmt_pct(forma_sh.loc["QRDN", "vllanliq"], 0)` do valor — cobranças de valor menor. O
+  grosso do valor sai por dados da conta digitados
+  (`{python} fmt_pct(forma_sh.loc["MANU", "vllanliq"], 0)`) e por chave
+  (`{python} fmt_pct(forma_sh.loc["DICT", "vllanliq"], 0)`). Ligar isso a "pagamentos em lote de
+  sistemas da empresa" seria leitura provável, não verificada: a tabela não identifica o canal.
+- **Quem recebe**: MEIs recebem `{python} fmt_pct(por_porte_sh.loc["MEI", "qtlanliq"], 0)` das
+  transações entre empresas e `{python} fmt_pct(por_porte_sh.loc["MEI", "vllanliq"], 0)` do valor.
+- **Geografia**: `{python} fmt_pct(mesma_reg, 0)` do valor B2B com região informada dos dois lados
+  fica dentro da mesma região (B2B total, incluindo mesmo titular: só esta tabela tem região).
+
+## Como foi calculado
+
+- Empresas pagadoras = naturezas B2B, B2P e B2G. "Mesmo titular" = B2B com `mesmatit = S`
+  (verificado em [capítulo 8](08-mesma-titularidade.qmd)). Participações por razão de somas, em valores nominais
+  (comparação dentro do mesmo período).
+- Fonte: `CnaePorteRecebedor`, cujos totais por natureza batem com `EstatisticasTransacoesPix`.
+  A geografia usa `EstatisticasTransacoesPix`, a única com região de pagador e recebedor.
+- Finalidade e forma de iniciação só são informadas a partir de jul/2021.
+
+## Limites
+
+- **Porte só de quem recebe.** Em valor, o lado pagador é dominado por grandes empresas, e não
+  há como separar o MEI pagador.
+- **"Finalidade" não é finalidade econômica.** Não há como separar fornecedor, aluguel ou
+  pagamento a sócio.
+- Descrição dos códigos de forma de iniciação é inferida; o BC não publica dicionário.

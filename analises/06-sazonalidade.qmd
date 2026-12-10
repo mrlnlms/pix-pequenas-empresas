@@ -1,0 +1,105 @@
+# 6. Há meses de pico no pagamento por empresas? {#sec-sazonalidade}
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
+import numpy as np
+import pandas as pd
+from _comum import (tabela, titulo, transacoes, deflacionar, fmt_mes, fmt_num, fmt_pct, MESES_PT,
+                    AZUL, CINZA, TEXTO_2, NAT_EMPRESA_PAGA)
+
+t = transacoes()
+t = t[t["natureza"].isin(NAT_EMPRESA_PAGA)].copy()
+t["valor_real"] = deflacionar(t)
+s = t.groupby("mes")[["quantidade", "valor_real"]].sum()
+
+# Razão para a média móvel centrada de 12 meses (2x12): tira a tendência de crescimento,
+# sobra o efeito do mês. Só meses com janela completa entram.
+mm = s.rolling(12, center=True).mean().rolling(2).mean().shift(-1)
+razao = (s / mm).dropna()
+razao["ano"] = razao.index.year
+razao["m"] = razao.index.month
+
+# Começa em 2022: em 2021 o Pix ainda estava em implantação acelerada
+razao = razao[razao.index >= "2022-01-01"]
+perfil = razao.groupby("m")[["quantidade", "valor_real"]].mean()
+anos = sorted(razao["ano"].unique())
+periodo = f"{fmt_mes(razao.index.min())} a {fmt_mes(razao.index.max())}"
+
+topo_v = perfil["valor_real"].idxmax()
+fundo_v = perfil["valor_real"].idxmin()
+topo_q = perfil["quantidade"].idxmax()
+fundo_q = perfil["quantidade"].idxmin()
+```
+
+**Pergunta.** Há meses previsíveis de pico de pagamento por empresas?
+
+**Resultado.** Sim. Descontada a tendência de crescimento, o valor pago via Pix por empresas
+fica em média `{python} fmt_pct(perfil.loc[topo_v, "valor_real"] - 1, 0)` acima do normal em
+`{python} MESES_PT[topo_v - 1]` e `{python} fmt_pct(1 - perfil.loc[fundo_v, "valor_real"], 0)`
+abaixo em `{python} MESES_PT[fundo_v - 1]` (média de `{python} periodo`).
+
+```{python}
+#| label: fig-perfil
+#| fig-cap: "Valor real pago via Pix por empresas, em relação à média móvel de 12 meses (1 = mês típico). Barras: média dos anos; pontos: cada ano."
+def grafico(col, rotulo):
+    fig, ax = plt.subplots()
+    x = np.arange(1, 13)
+    ax.bar(x, perfil[col] - 1, bottom=1, color=AZUL, width=0.6)
+    for ano in anos:
+        r = razao[razao["ano"] == ano]
+        ax.scatter(r["m"], r[col], s=14, color=CINZA, zorder=3, linewidths=0)
+    ax.axhline(1, color="#bdbdbd", linewidth=0.8)
+    ax.set_xticks(x, MESES_PT)
+    ax.yaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: fmt_num(v, 2)))
+    ax.set_ylabel(rotulo)
+    plt.show()
+
+grafico("valor_real", "Valor / média móvel")
+```
+
+```{python}
+#| label: fig-perfil-qtd
+#| fig-cap: "Quantidade de Pix pagos por empresas, em relação à média móvel de 12 meses."
+grafico("quantidade", "Quantidade / média móvel")
+```
+
+```{python}
+#| label: tbl-perfil
+#| tbl-cap: "Índice sazonal médio (1,00 = mês típico)."
+tab = perfil.rename(columns={"quantidade": "Quantidade", "valor_real": "Valor real"})
+tab.index = MESES_PT
+tab = tab.map(lambda v: fmt_num(v, 2))
+tabela(tab)
+```
+
+## Leitura
+
+- Em valor, o mês mais forte é `{python} MESES_PT[topo_v - 1]` e o mais fraco é
+  `{python} MESES_PT[fundo_v - 1]`. Em quantidade, o pico é `{python} MESES_PT[topo_q - 1]` e
+  o vale, `{python} MESES_PT[fundo_q - 1]`.
+- Pontos próximos da barra indicam que o padrão se repete todo ano — é isso que o torna
+  previsível. Pontos espalhados indicam um mês que varia de ano para ano.
+- Para o Pix Parcelado PJ, os meses acima de 1 são candidatos a momento de aperto de caixa
+  (mais pagamentos saindo). Só pesquisa com as empresas confirma se o aperto acontece nesses
+  meses.
+
+## Como foi calculado
+
+- "Pago por empresas" = naturezas B2B, B2P e B2G (empresa pagando empresa, pessoa ou governo).
+- Valores deflacionados pelo IPCA antes de calcular o índice.
+- Índice sazonal = valor do mês ÷ média móvel centrada de 12 meses (2×12). Retira a tendência
+  de crescimento, que de outro modo faria todo mês do fim do ano parecer "pico". Média dos
+  meses de `{python} periodo`; os primeiros meses do Pix (2020–2021) ficam de fora por estarem
+  em implantação.
+
+## Limites
+
+- **Dado mensal**: não mostra o dia do vencimento (dia 5, dia 20, fim de mês), que é onde o
+  aperto de caixa costuma se concentrar.
+- **Número de dias úteis** muda de mês para mês e explica parte da diferença (fevereiro,
+  por exemplo, é mais curto). O índice não corrige isso.
+- **Empresa é um bloco só**: o calendário do MEI pode ser diferente do das grandes empresas.
+- Pagamento de salários (B2P) e impostos (B2G) entram no total — são parte do caixa que sai.

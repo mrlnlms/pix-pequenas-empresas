@@ -1,0 +1,198 @@
+# 9. Quanto custam as alternativas de crédito da empresa? {#sec-juros}
+
+```{python}
+import sys
+sys.path.insert(0, ".")
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
+import numpy as np
+import pandas as pd
+from _comum import (tabela, ler, fmt_mes, fmt_num, fmt_pct, eixo_anos, rotular_fins,
+                    AZUL, LARANJA, VERDE_AGUA, AMARELO, CINZA, TEXTO)
+
+j = ler("juros")
+ult = j["inicio"].max()
+janela = j[j["inicio"] == ult]
+periodo_janela = f"{janela['inicio'].iloc[0]:%d/%m/%Y} a {janela['fim'].iloc[0]:%d/%m/%Y}"
+
+# Modalidades PJ prefixadas que competem com crédito de curto prazo, + duas PF de referência
+MODS = {
+    ("PESSOA JURÍDICA", "Capital de giro com prazo até 365 dias - Prefixado"): "Capital de giro até 1 ano (PJ)",
+    ("PESSOA JURÍDICA", "Capital de giro com prazo superior a 365 dias - Prefixado"): "Capital de giro acima de 1 ano (PJ)",
+    ("PESSOA JURÍDICA", "Desconto de duplicatas - Prefixado"): "Desconto de duplicatas (PJ)",
+    ("PESSOA JURÍDICA", "Antecipação de faturas de cartão de crédito - Prefixado"): "Antecipação de fatura de cartão (PJ)",
+    ("PESSOA JURÍDICA", "Conta garantida - Prefixado"): "Conta garantida (PJ)",
+    ("PESSOA JURÍDICA", "Cheque especial - Prefixado"): "Cheque especial (PJ)",
+    ("PESSOA FÍSICA", "Crédito pessoal não consignado - Prefixado"): "Crédito pessoal não consignado (PF)",
+    ("PESSOA FÍSICA", "Cartão de crédito - parcelado - Prefixado"): "Cartão de crédito parcelado (PF)",
+}
+ORDEM = list(MODS.values())
+j["mod"] = [MODS.get((s, m)) for s, m in zip(j["segmento"], j["modalidade"])]
+j = j.dropna(subset=["mod"])
+janela = j[j["inicio"] == ult]
+
+resumo = janela.groupby("mod")["taxa_mes"].describe(percentiles=[.25, .5, .75]).loc[ORDEM]
+mediana_giro = resumo.loc["Capital de giro até 1 ano (PJ)", "50%"]
+mediana_cheque = resumo.loc["Cheque especial (PJ)", "50%"]
+
+def ao_ano(taxa_mes):
+    return (1 + taxa_mes / 100) ** 12 - 1
+
+# Evolução da mediana entre bancos: a última janela baixada de cada mês
+mensal = j.copy()
+mensal["mes"] = mensal["inicio"].dt.to_period("M").dt.to_timestamp()
+mensal = mensal[mensal["inicio"] == mensal.groupby("mes")["inicio"].transform("max")]
+evo = mensal.groupby(["mes", "mod"])["taxa_mes"].median().unstack("mod")
+# oscilação semana a semana: as duas janelas do último mês
+jan_mes = sorted(j.loc[j["inicio"].dt.to_period("M") == ult.to_period("M"), "inicio"].unique())
+osc = j[j["inicio"].isin(jan_mes)].groupby(["inicio", "mod"])["taxa_mes"].median().unstack("mod")
+
+# SCR: o que micro e pequenas empresas de fato tomam
+s = ler("scr_pj")
+mes_scr = s["mes"].max()
+u = s[s["mes"] == mes_scr]
+GRUPOS = {
+    "Capital de giro": ["Capital de giro com prazo de vencimento superior a 365 dias",
+                        "Capital de giro com prazo de vencimento até 365 dias",
+                        "Capital de giro com teto rotativo"],
+    "Cartão de crédito": ["Cartão de crédito - compra à vista e parcelado lojista",
+                          "Cartão de crédito - não migrado",
+                          "Crédito rotativo vinculado a cartão de crédito",
+                          "Cartão de crédito - compra, fatura parcelada ou saque financiado pela instituição financeira emitente do cartão",
+                          "Cartão de crédito - compra ou fatura parcelada pela instituição financeira emitente do cartão"],
+    "Cheque especial e conta garantida": ["Cheque especial", "Conta Garantida"],
+    "Desconto e antecipação de recebíveis": ["Desconto de duplicatas", "Desconto de cheques",
+                                             "Antecipação de fatura de cartão de crédito",
+                                             "Outros direitos creditórios descontados",
+                                             "Outros títulos descontados", "Recebíveis adquiridos"],
+    "Veículos e outros bens": ["Aquisição de bens - veículos automotores", "Aquisição de bens - outros bens",
+                               "Arrendamento financeiro de veículos automotores",
+                               "Arrendamento financeiro exceto veículos automotores e imóveis"],
+    "Microcrédito": ["Microcrédito"],
+}
+sub2grupo = {sub: g for g, subs in GRUPOS.items() for sub in subs}
+u = u.assign(grupo=u["submodalidade"].astype(str).str.strip().map(sub2grupo).fillna("Outras (projeto, imobiliário, infraestrutura, outros empréstimos)"))
+PORTES = ["Micro", "Pequeno", "Médio", "Grande"]
+cart = u.groupby(["grupo", "porte"], observed=True)["carteira_ativa"].sum().unstack("porte")[PORTES]
+cart_sh = cart / cart.sum()
+inad = u.groupby("porte", observed=True)[["carteira_inadimplencia", "carteira_ativa"]].sum()
+inad = (inad["carteira_inadimplencia"] / inad["carteira_ativa"]).loc[PORTES]
+```
+
+**Pergunta.** Quanto custam capital de giro, cheque especial e cartão para empresas, por banco?
+
+**Resultado.** Na semana de `{python} periodo_janela`, a taxa mediana entre os bancos foi de
+`{python} fmt_num(mediana_giro, 2)`% ao mês no capital de giro de até 1 ano
+(`{python} fmt_pct(ao_ano(mediana_giro), 0)` ao ano) e de `{python} fmt_num(mediana_cheque, 2)`% ao
+mês no cheque especial PJ (`{python} fmt_pct(ao_ano(mediana_cheque), 0)` ao ano). **Cartão de
+crédito PJ não tem taxa publicada** pelo BC, e o Pix parcelado não aparece como modalidade.
+
+```{python}
+#| label: fig-bancos
+#| fig-cap: "Taxa de juros ao mês por instituição (cada ponto é um banco), semana mais recente publicada. Traço: mediana entre os bancos."
+fig, ax = plt.subplots(figsize=(8, 5))
+rng = np.random.default_rng(0)
+for i, mod in enumerate(ORDEM):
+    v = janela.loc[janela["mod"] == mod, "taxa_mes"]
+    ax.scatter(v, i + rng.uniform(-0.18, 0.18, len(v)), s=14, color=AZUL if "(PJ)" in mod else LARANJA,
+               alpha=0.6, linewidths=0, zorder=2)
+    ax.plot([v.median()] * 2, [i - 0.3, i + 0.3], color=TEXTO, linewidth=1.5, zorder=3)
+ax.set_yticks(range(len(ORDEM)), ORDEM)
+ax.invert_yaxis()
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"{fmt_num(v, 0)}%"))
+ax.set_xlabel("Taxa ao mês")
+ax.tick_params(axis="y", length=0)
+plt.show()
+```
+
+```{python}
+#| label: tbl-resumo
+#| tbl-cap: "Taxa de juros ao mês entre as instituições, semana mais recente publicada."
+tab = pd.DataFrame({
+    "Instituições": resumo["count"].astype(int).astype(str),
+    "1º quartil": resumo["25%"].map(lambda v: fmt_num(v, 2) + "%"),
+    "Mediana": resumo["50%"].map(lambda v: fmt_num(v, 2) + "%"),
+    "3º quartil": resumo["75%"].map(lambda v: fmt_num(v, 2) + "%"),
+    "Mediana ao ano": resumo["50%"].map(lambda v: fmt_pct(ao_ano(v), 0)),
+})
+tabela(tab)
+```
+
+```{python}
+#| label: fig-evo
+#| fig-cap: "Mediana entre os bancos da taxa ao mês, por modalidade (uma semana por mês)."
+mostrar = ["Cheque especial (PJ)", "Cartão de crédito parcelado (PF)", "Crédito pessoal não consignado (PF)",
+           "Capital de giro até 1 ano (PJ)"]
+cores = dict(zip(mostrar, [AZUL, LARANJA, VERDE_AGUA, AMARELO]))
+fig, ax = plt.subplots()
+for m in mostrar:
+    ax.plot(evo.index, evo[m], color=cores[m])
+ax.set_ylim(bottom=0)
+ax.yaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"{fmt_num(v, 0)}%"))
+eixo_anos(ax, evo.index[0], evo.index[-1], 30)
+rotular_fins(ax, evo.index[-1], {f"{m} {fmt_num(evo[m].iloc[-1], 1)}%": evo[m].iloc[-1] for m in mostrar})
+ax.set_ylabel("Taxa ao mês (mediana)")
+plt.show()
+```
+
+## O que as micro e pequenas empresas de fato tomam
+
+As taxas acima valem para empresas de qualquer porte. O SCR mostra **onde está o saldo** de
+crédito de cada porte — inclusive cartão de crédito PJ, que não tem taxa publicada.
+
+```{python}
+#| label: tbl-carteira
+#| tbl-cap: "Composição da carteira de crédito PJ por porte do tomador (participação no saldo)."
+t = cart_sh.loc[cart_sh["Micro"].sort_values(ascending=False).index].map(fmt_pct)
+t.loc["Saldo total (R$ bi)"] = (cart.sum() / 1e9).map(lambda v: fmt_num(v, 0))
+t.loc["Inadimplência (atraso > 90 dias)"] = inad.map(fmt_pct)
+tabela(t)
+```
+
+## Leitura
+
+- **Cheque especial PJ custa cerca de `{python} fmt_num(mediana_cheque / mediana_giro, 0)` vezes o
+  capital de giro**: mediana de `{python} fmt_num(mediana_cheque, 2)`% contra
+  `{python} fmt_num(mediana_giro, 2)`% ao mês. A dispersão entre bancos é grande nas duas
+  modalidades (ver @fig-bancos).
+- **A faixa de preço com que um crédito de curto prazo para empresas compete** vai do capital de
+  giro (1º quartil `{python} fmt_num(resumo.loc["Capital de giro até 1 ano (PJ)", "25%"], 1)`% a
+  3º quartil `{python} fmt_num(resumo.loc["Capital de giro até 1 ano (PJ)", "75%"], 1)`% ao mês)
+  ao cheque especial (`{python} fmt_num(resumo.loc["Cheque especial (PJ)", "25%"], 1)`% a
+  `{python} fmt_num(resumo.loc["Cheque especial (PJ)", "75%"], 1)`%). Para o dono de MEI que
+  recorre ao crédito pessoal, a referência é o crédito pessoal não consignado
+  (`{python} fmt_num(resumo.loc["Crédito pessoal não consignado (PF)", "50%"], 2)`% ao mês de mediana)
+  e o cartão parcelado PF (`{python} fmt_num(resumo.loc["Cartão de crédito parcelado (PF)", "50%"], 2)`%).
+- **Cartão de crédito PJ** é `{python} fmt_pct(cart_sh.loc["Cartão de crédito", "Micro"], 0)` do saldo
+  de crédito das microempresas, mas o BC não publica sua taxa. É o concorrente sem preço
+  visível.
+- **Inadimplência cai com o porte**: `{python} fmt_pct(inad["Micro"])` nas micro contra
+  `{python} fmt_pct(inad["Grande"])` nas grandes. Isso ajuda a entender por que a mediana entre
+  bancos, que mistura todos os portes, provavelmente subestima o preço para o pequeno.
+
+## Como foi calculado
+
+- Taxas: BC, serviço `taxaJuros` (Taxas de juros de operações de crédito, por instituição). As
+  modalidades "diárias" são publicadas em janelas móveis de 5 dias úteis; usamos a mais recente
+  (`{python} periodo_janela`) e, para a evolução, a última janela baixada de cada mês. Taxa média de cada
+  instituição na janela, como publicada; mediana entre as instituições **sem ponderar** pelo
+  volume de cada uma (o serviço não traz volume).
+- Taxa ao ano = (1 + taxa ao mês)^12 − 1, calculada aqui; o BC também publica a taxa anual.
+- Carteira: SCR.data v2, `{python} fmt_mes(mes_scr)`, clientes PJ. Porte do tomador como
+  definido pelo BC no leiaute do SCR (Micro, Pequeno, Médio, Grande). UF = sede da empresa.
+- Inadimplência: carteira com alguma parcela vencida há mais de 90 dias ÷ carteira ativa
+  (definição do BC).
+
+## Limites
+
+- **Taxa sem recorte de porte**: grandes empresas tomam capital de giro mais barato e puxam as
+  medianas para baixo; o preço para o MEI provavelmente é maior.
+- **Sem cartão PJ e sem Pix parcelado** na base de taxas. O produto PF de Pix parcelado também
+  não aparece como modalidade própria.
+- **MEI dentro de "Micro"** no SCR: não há corte para MEI.
+- Taxas prefixadas apenas; modalidades pós-fixadas ficam de fora da comparação.
+- **A mediana oscila de uma semana para outra** (são cerca de 30 bancos por modalidade): no
+  cheque especial PJ, foi de `{python} fmt_num(osc["Cheque especial (PJ)"].iloc[0], 2)`% na janela
+  iniciada em `{python} f"{osc.index[0]:%d/%m}"` para `{python} fmt_num(osc["Cheque especial (PJ)"].iloc[-1], 2)`%
+  na de `{python} f"{osc.index[-1]:%d/%m}"`. Leia os níveis, não a casa decimal.
