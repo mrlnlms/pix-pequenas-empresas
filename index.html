@@ -322,6 +322,11 @@ ul.task-list li input[type="checkbox"] {
 <p>Este estudo reúne dados públicos sobre pequenas empresas no Pix para dimensionar o mercado de um crédito parcelado no momento do pagamento: a empresa faz um Pix, parcela o valor, e quem recebe vê um pagamento comum, à vista.</p>
 <p>As análises respondem a doze perguntas, organizadas em três blocos (escala, momento e competição), e servem de contexto para pesquisas com usuários sobre o tema. O público de interesse é o MEI e a pequena empresa no papel de pagador. Como os dados públicos raramente isolam esse público, os resultados descrevem o conjunto das empresas, e cada capítulo indica quando um recorte por porte é possível.</p>
 <p>O estudo complementa a série <a href="https://eaesp.fgv.br/node/13938">Geografia do Pix</a>, do FGV Cemif, olhando as empresas no papel de pagadoras.</p>
+<section id="dados-e-método" class="level2">
+<h2 class="anchored" data-anchor-id="dados-e-método">Dados e método</h2>
+<p>O estudo combina as estatísticas do Pix do Banco Central, mensais desde novembro de 2020, com o cadastro de CNPJ da Receita Federal, as séries de crédito, juros e meios de pagamento do BC e a população do IBGE. Os dados do Pix vão até nov/2026; o período de cada fonte está em <a href="#fontes">Fontes</a>. Valores comparados ao longo do tempo são deflacionados pelo IPCA. O código e o passo a passo para reproduzir estão no <a href="https://github.com/mrlnlms/pix-pequenas-empresas#como-reproduzir">repositório</a>.</p>
+<p>A série Geografia do Pix, do FGV Cemif, usa as mesmas estatísticas do BC e já cobre o lado da pessoa física (adesão, transações por usuário e valor médio por região, estado e município); o <a href="https://hdl.handle.net/10438/42967">relatório de setembro de 2026</a> passa a incluir a participação de pessoas jurídicas nas transações. Este estudo acrescenta as empresas no papel de pagadoras, a separação entre pagamentos a outras empresas e transferências entre contas do mesmo titular, o preço do crédito por banco e o cruzamento com a carteira de crédito do SCR. A comparação está nos capítulos sobre <a href="./analises/02-empresas-pagando.html">empresas pagadoras</a> e <a href="./analises/05-ritmo-adocao.html">ritmo de adoção</a>.</p>
+</section>
 <section id="perguntas-principais-achados" class="level2">
 <h2 class="anchored" data-anchor-id="perguntas-principais-achados">Perguntas &amp; Principais achados</h2>
 <p><strong>Escala.</strong> Quantas pequenas empresas existem e quantas já pagam via Pix todo mês, para saber se um comportamento observado em entrevistas descreve um nicho ou boa parte do mercado.</p>
@@ -391,34 +396,6 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Se houver necessidade de parcelar, ela tende a ser irregular, não sazonal.</strong> Os pagamentos a outras empresas variam pouco ao longo do ano (nov e dez ficam ambos 7% acima do normal).</li>
 <li><strong>O concorrente de um crédito parcelado entre empresas pode ser o boleto com vencimento.</strong> O boleto não perdeu espaço com o Pix; os dados não separam o boleto pago por empresas nem mostram o prazo negociado.</li>
 </ul>
-</section>
-<section id="dados-e-método" class="level2">
-<h2 class="anchored" data-anchor-id="dados-e-método">Dados e método</h2>
-<p>O estudo combina as estatísticas do Pix do Banco Central, mensais desde novembro de 2020, com o cadastro de CNPJ da Receita Federal, as séries de crédito, juros e meios de pagamento do BC e a população do IBGE. Os dados do Pix vão até nov/2026; o período de cada fonte está em <a href="#fontes">Fontes</a>. Valores comparados ao longo do tempo são deflacionados pelo IPCA. O código e o passo a passo para reproduzir estão no <a href="https://github.com/mrlnlms/pix-pequenas-empresas#como-reproduzir">repositório</a>.</p>
-<p>A série Geografia do Pix, do FGV Cemif, usa as mesmas estatísticas do BC e já cobre o lado da pessoa física (adesão, transações por usuário e valor médio por região, estado e município); o <a href="https://hdl.handle.net/10438/42967">relatório de setembro de 2026</a> passa a incluir a participação de pessoas jurídicas nas transações. Este estudo acrescenta as empresas no papel de pagadoras, a separação entre pagamentos a outras empresas e transferências entre contas do mesmo titular, o preço do crédito por banco e o cruzamento com a carteira de crédito do SCR. A comparação está nos capítulos sobre <a href="./analises/02-empresas-pagando.html">empresas pagadoras</a> e <a href="./analises/05-ritmo-adocao.html">ritmo de adoção</a>.</p>
-<p><span id="limites-gerais"></span></p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Importante</span>Limites gerais
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<ul>
-<li><strong>Os dados abertos quase nunca isolam o MEI como pagador.</strong> As tabelas de transações tratam “empresa” como um bloco só (todas as pessoas jurídicas, de MEI a grande empresa); o recorte MEI existe apenas do lado de quem recebe. Por isso o texto fala de <strong>empresas / PJ no Pix</strong> como contexto, nunca como dado do MEI pagador.</li>
-<li><strong>Boa parte do “Pix entre empresas” é a empresa movendo o próprio dinheiro</strong> entre contas suas (cerca de metade do valor; <a href="./analises/08-mesma-titularidade.html">capítulo 8</a>). Os capítulos que falam de pagamento tiram essa parcela quando a tabela permite.</li>
-<li><strong>Valor movimentado não é renda nem caixa.</strong> O mesmo dinheiro pode circular várias vezes.</li>
-<li><strong>Só Pix liquidado no SPI.</strong> Segundo o catálogo do BC, as estatísticas de transações “não incluem Pix liquidados nos livros do participante”, isto é, transações entre clientes do mesmo banco que não passam pelo SPI. Exceção: a série de meios de pagamento (<a href="./analises/11-substituicao-meios.html">capítulo 11</a>), que inclui esse Pix.</li>
-<li><strong>Sem dicionário de dados oficial.</strong> O catálogo do BC (conferido em 10/12/2026) não publica a definição dos campos do Pix. Onde o significado de um campo foi verificado nos próprios dados, o capítulo diz como; onde é inferido, diz que é inferido.</li>
-</ul>
-</div>
-</div>
-</div>
 </section>
 <section id="fontes" class="level2">
 <h2 class="anchored" data-anchor-id="fontes">Fontes</h2>
@@ -557,6 +534,29 @@ ul.task-list li input[type="checkbox"] {
 <p>Usado nos capítulos <a href="./analises/01-universo-empresas.html">1</a>, <a href="./analises/02-empresas-pagando.html">2</a>, <a href="./analises/04-pressao-caixa.html">4</a>, <a href="./analises/10-demanda-sem-credito.html">10</a>.</p>
 <p>Links: <a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html">página da malha municipal</a> · <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3">API de malhas</a></p>
 </section>
+</div>
+</div>
+</div>
+<p><span id="limites-gerais"></span></p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Limites gerais
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Os dados abertos quase nunca isolam o MEI como pagador.</strong> As tabelas de transações tratam “empresa” como um bloco só (todas as pessoas jurídicas, de MEI a grande empresa); o recorte MEI existe apenas do lado de quem recebe. Por isso o texto fala de <strong>empresas / PJ no Pix</strong> como contexto, nunca como dado do MEI pagador.</li>
+<li><strong>Boa parte do “Pix entre empresas” é a empresa movendo o próprio dinheiro</strong> entre contas suas (cerca de metade do valor; <a href="./analises/08-mesma-titularidade.html">capítulo 8</a>). Os capítulos que falam de pagamento tiram essa parcela quando a tabela permite.</li>
+<li><strong>Valor movimentado não é renda nem caixa.</strong> O mesmo dinheiro pode circular várias vezes.</li>
+<li><strong>Só Pix liquidado no SPI.</strong> Segundo o catálogo do BC, as estatísticas de transações “não incluem Pix liquidados nos livros do participante”, isto é, transações entre clientes do mesmo banco que não passam pelo SPI. Exceção: a série de meios de pagamento (<a href="./analises/11-substituicao-meios.html">capítulo 11</a>), que inclui esse Pix.</li>
+<li><strong>Sem dicionário de dados oficial.</strong> O catálogo do BC (conferido em 10/12/2026) não publica a definição dos campos do Pix. Onde o significado de um campo foi verificado nos próprios dados, o capítulo diz como; onde é inferido, diz que é inferido.</li>
+</ul>
 </div>
 </div>
 </div>
