@@ -38,6 +38,24 @@ def caixa9(m, nome):
             f"entre {int(a9['resumo'].loc[m, 'count'])} instituições)")
 ```
 
+## Dados e método
+
+O estudo combina as estatísticas do Pix do Banco Central, mensais desde novembro de 2020, com o
+cadastro de CNPJ da Receita Federal, as séries de crédito, juros e meios de pagamento do BC e a
+população do IBGE. Os dados do Pix vão até `{python} fmt_mes(a2["ultimo"])`; o período de cada fonte está em
+[Fontes](#fontes). Valores comparados ao longo do tempo são deflacionados pelo IPCA. O código e o
+passo a passo para reproduzir estão no
+[repositório](https://github.com/mrlnlms/pix-pequenas-empresas#como-reproduzir).
+
+A série Geografia do Pix, do FGV Cemif, usa as mesmas
+estatísticas do BC e já cobre o lado da pessoa física (adesão, transações por usuário e valor
+médio por região, estado e município); o [relatório de setembro de 2026](https://hdl.handle.net/10438/42967) passa a
+incluir a participação de pessoas jurídicas nas transações. Este estudo acrescenta as empresas no papel de pagadoras, a
+separação entre pagamentos a outras empresas e transferências entre contas do mesmo titular, o
+preço do crédito por banco e o cruzamento com a carteira de crédito do SCR. A comparação está nos
+capítulos sobre [empresas pagadoras](analises/02-empresas-pagando.qmd) e
+[ritmo de adoção](analises/05-ritmo-adocao.qmd).
+
 ## Perguntas & Principais achados
 
 **Escala.** Quantas pequenas empresas existem e quantas já pagam via Pix todo mês, para saber se
@@ -128,46 +146,6 @@ hipóteses que só a pesquisa com usuários pode confirmar:
 - **O concorrente de um crédito parcelado entre empresas pode ser o boleto com vencimento.** O
   boleto não perdeu espaço com o Pix; os dados não separam o boleto pago por empresas nem mostram
   o prazo negociado.
-
-## Dados e método
-
-O estudo combina as estatísticas do Pix do Banco Central, mensais desde novembro de 2020, com o
-cadastro de CNPJ da Receita Federal, as séries de crédito, juros e meios de pagamento do BC e a
-população do IBGE. Os dados do Pix vão até `{python} fmt_mes(a2["ultimo"])`; o período de cada fonte está em
-[Fontes](#fontes). Valores comparados ao longo do tempo são deflacionados pelo IPCA. O código e o
-passo a passo para reproduzir estão no
-[repositório](https://github.com/mrlnlms/pix-pequenas-empresas#como-reproduzir).
-
-A série Geografia do Pix, do FGV Cemif, usa as mesmas
-estatísticas do BC e já cobre o lado da pessoa física (adesão, transações por usuário e valor
-médio por região, estado e município); o [relatório de setembro de 2026](https://hdl.handle.net/10438/42967) passa a
-incluir a participação de pessoas jurídicas nas transações. Este estudo acrescenta as empresas no papel de pagadoras, a
-separação entre pagamentos a outras empresas e transferências entre contas do mesmo titular, o
-preço do crédito por banco e o cruzamento com a carteira de crédito do SCR. A comparação está nos
-capítulos sobre [empresas pagadoras](analises/02-empresas-pagando.qmd) e
-[ritmo de adoção](analises/05-ritmo-adocao.qmd).
-
-[]{#limites-gerais}
-
-::: {.callout-important collapse="true"}
-## Limites gerais
-
-- **Os dados abertos quase nunca isolam o MEI como pagador.** As tabelas de transações tratam
-  "empresa" como um bloco só (todas as pessoas jurídicas, de MEI a grande empresa); o recorte
-  MEI existe apenas do lado de quem recebe. Por isso o texto fala de **empresas / PJ no Pix**
-  como contexto, nunca como dado do MEI pagador.
-- **Boa parte do "Pix entre empresas" é a empresa movendo o próprio dinheiro** entre contas
-  suas (cerca de metade do valor; [capítulo 8](analises/08-mesma-titularidade.qmd)). Os capítulos
-  que falam de pagamento tiram essa parcela quando a tabela permite.
-- **Valor movimentado não é renda nem caixa.** O mesmo dinheiro pode circular várias vezes.
-- **Só Pix liquidado no SPI.** Segundo o catálogo do BC, as estatísticas de transações "não
-  incluem Pix liquidados nos livros do participante", isto é, transações entre clientes do
-  mesmo banco que não passam pelo SPI. Exceção: a série de meios de pagamento
-  ([capítulo 11](analises/11-substituicao-meios.qmd)), que inclui esse Pix.
-- **Sem dicionário de dados oficial.** O catálogo do BC (conferido em 10/12/2026) não publica
-  a definição dos campos do Pix. Onde o significado de um campo foi verificado nos próprios
-  dados, o capítulo diz como; onde é inferido, diz que é inferido.
-:::
 
 ## Fontes
 
@@ -316,4 +294,26 @@ Usado nos capítulos [1](analises/01-universo-empresas.qmd), [2](analises/02-emp
 Links: [página da malha municipal](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html) ·
 [API de malhas](https://servicodados.ibge.gov.br/api/docs/malhas?versao=3)
 
+:::
+
+[]{#limites-gerais}
+
+::: {.callout-important collapse="true"}
+## Limites gerais
+
+- **Os dados abertos quase nunca isolam o MEI como pagador.** As tabelas de transações tratam
+  "empresa" como um bloco só (todas as pessoas jurídicas, de MEI a grande empresa); o recorte
+  MEI existe apenas do lado de quem recebe. Por isso o texto fala de **empresas / PJ no Pix**
+  como contexto, nunca como dado do MEI pagador.
+- **Boa parte do "Pix entre empresas" é a empresa movendo o próprio dinheiro** entre contas
+  suas (cerca de metade do valor; [capítulo 8](analises/08-mesma-titularidade.qmd)). Os capítulos
+  que falam de pagamento tiram essa parcela quando a tabela permite.
+- **Valor movimentado não é renda nem caixa.** O mesmo dinheiro pode circular várias vezes.
+- **Só Pix liquidado no SPI.** Segundo o catálogo do BC, as estatísticas de transações "não
+  incluem Pix liquidados nos livros do participante", isto é, transações entre clientes do
+  mesmo banco que não passam pelo SPI. Exceção: a série de meios de pagamento
+  ([capítulo 11](analises/11-substituicao-meios.qmd)), que inclui esse Pix.
+- **Sem dicionário de dados oficial.** O catálogo do BC (conferido em 10/12/2026) não publica
+  a definição dos campos do Pix. Onde o significado de um campo foi verificado nos próprios
+  dados, o capítulo diz como; onde é inferido, diz que é inferido.
 :::
