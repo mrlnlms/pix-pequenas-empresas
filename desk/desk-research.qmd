@@ -81,7 +81,7 @@ Lido no texto publicado no site do BC e no voto que o fundamenta (Voto 131/2026�
 | Vínculo com o Pix | O crédito é contratado junto com o Pix e só existe se o Pix for liquidado | 15-D §2º |
 | Valor | O crédito pode cobrir parte ou todo o Pix, nunca mais que o valor do Pix | 15-D §3º, 15-J |
 | Quem oferta | Só o banco ou instituição de pagamento que mantém a conta do pagador (diretamente, em parceria ou com terceiros); quem concede o crédito precisa ser instituição autorizada | 15-E |
-| Autorização prévia | O pagador precisa habilitar a oferta num espaço específico do app; a habilitação só vale **24 horas depois** e pode ser retirada a qualquer momento | 15-F |
+| Autorização prévia | O pagador precisa autorizar a oferta num espaço específico do app; a autorização só vale **24 horas depois** e pode ser retirada a qualquer momento | 15-F |
 | Oferta facultativa | Cada banco decide se oferece e pode restringir a clientes que atendam a seus critérios | 15-G |
 | Limite | Segue a política de crédito do banco; pode ser um limite próprio ou parte de outro (inclusive do cartão) | 15-H |
 | Modalidade e preço | **Livres**: o voto diz que a padronização é da experiência do usuário, "e não sobre as características comerciais do crédito". Não há teto de juros nem de parcelas | voto, item 8 |
@@ -107,7 +107,9 @@ um empresário individual:
   perfil e alerta quando o comprometimento da capacidade mensal de pagamento chega a 40%. Vigência
   principal em 01/07/2027 ([texto](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601)).
 - **Resolução BCB 602**: autorização seletiva do cliente para receber propaganda e ofertas ativas
-  de produtos ([texto](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602)).
+  de produtos: o cliente pode recusar as ofertas de cada produto; autorização prévia só para quem está em
+  situação de atenção qualificada (renda insuficiente, rotativo persistente, atraso de 90 dias ou mais).
+  Vigência em 31/03/2027 ([texto](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602)).
 
 Ou seja, um crédito no Pix oferecido ao MEI provavelmente entra no painel de dívidas e nas regras de
 oferta ativa, como no PF. Se o simulador obrigatório da 603 também vale para o app do MEI ("pessoas
@@ -115,8 +117,8 @@ naturais" sem a menção a empresários individuais) é ponto para o jurídico.
 
 **O que isso muda para o desenho de um produto PJ:**
 
-- A janela de 24 horas entre habilitar e usar contraria o aprendizado do PF de que "ter a oferta
-  disponível na hora pesou mais que a taxa". O produto precisará que a empresa habilite antes de
+- A janela de 24 horas entre autorizar e usar contraria o aprendizado do PF de que "ter a oferta
+  disponível na hora pesou mais que a taxa". O produto precisará que a empresa autorize antes de
   precisar, o que transfere peso para a comunicação e o onboarding.
 - A modalidade fica com a CAIXA: pode ser um limite próprio, parte de uma linha de capital de giro
   ou do cartão PJ. Se a cobrança for na fatura, sem rotativo.
@@ -209,7 +211,7 @@ O que as páginas públicas descrevem, a confirmar no benchmark:
 
 Para o benchmark nos apps, os pontos que nenhuma página pública responde: a taxa efetiva numa
 simulação real, o seguro prestamista, o número de parcelas para PJ, onde fica a área de consulta do
-contrato e como cada banco vai implantar a habilitação com 24 horas de antecedência.
+contrato e como cada banco vai implantar a autorização com 24 horas de antecedência.
 
 ## Insumos para as hipóteses de uso (perguntas 3.1 e 3.2)
 

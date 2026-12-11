@@ -56,7 +56,7 @@ demanda possível: cerca de `{python} fmt_num(a2["pag_ult"] / 1e6, 1)` milhões 
 via Pix todo mês, com valores médios que cabem nos produtos que já existem e sem calendário de
 pico. A desk research mostra a oferta e as regras: poucos bancos oferecem crédito no Pix à empresa,
 nenhum publica a taxa de juros, e a regra do BC que entra em vigor em julho de 2027 exige que o
-cliente habilite a oferta 24 horas antes. Lidas juntas, as duas apontam para a mesma pergunta da
+cliente autorize a oferta 24 horas antes. Lidas juntas, as duas apontam para a mesma pergunta da
 síntese: o que um produto no CNPJ entregaria ao MEI que o crédito no CPF já não entrega.
 :::
 
@@ -75,7 +75,7 @@ a desk research **reforça**, **tensiona** ou **completa** o que os dados mostra
 |---|---|---|---|
 | Público e momento | `{python} fmt_num(a2["pag_ult"] / 1e6, 1)` mi de empresas pagam via Pix por mês; o Pix entre empresas ainda cresce dois dígitos | Só 6 instituições oferecem crédito no Pix a empresas, quase todas desde 2024; regra nova em 2027 | Completa: demanda possível ampla, oferta nascente |
 | Valores | Pix médio entre empresas de R\$ `{python} fmt_num(tk.min(), 0)` a R\$ `{python} fmt_num(tk.max(), 0)` (por porte de quem recebe) | Parcelar Pix: R\$ 300 a R\$ 50 mil; Nubank PJ: teto de R\$ 15 mil | Reforça: os valores médios cabem nos produtos que existem |
-| Calendário | Nenhum mês se afasta mais de `{python} fmt_num(100 * desvio_max + 1, 0)`% do normal; o dado mensal não mostra o dia do vencimento | Res. BCB 603: a oferta só vale 24 horas depois de habilitada | **Tensiona**: a necessidade é irregular, mas a regra exige preparo prévio |
+| Calendário | Nenhum mês se afasta mais de `{python} fmt_num(100 * desvio_max + 1, 0)`% do normal; o dado mensal não mostra o dia do vencimento | Res. BCB 603: a oferta só vale 24 horas depois de autorizada | **Tensiona**: a necessidade é irregular, mas a regra exige preparo prévio |
 | Forma de pagar | `{python} fmt_pct(forma.loc["MANU", "vllanliq"] + forma.loc["DICT", "vllanliq"], 0)` do valor pago a outras empresas sai por dados digitados ou chave | Os produtos oferecem o crédito na etapa de "forma de pagamento" do Pix; o voto do BC exclui o Pix Automático | Reforça: o crédito precisa estar onde o pagador digita o destino |
 | Destino e situações de uso | `{python} fmt_pct(d7["Outras empresas"], 0)` do valor vai a outras empresas; `{python} fmt_pct(d7["Governo"], 1)` ao governo; pagamentos a pessoas sobem `{python} fmt_pct(b2p_dez - 1, 0)` em dezembro | BTG, Itaú e InfinitePay vendem o produto para "pagar fornecedor"; DAS do MEI de R\$ 82 a R\$ 87; MEI tem no máximo 1 empregado | Reforça fornecedor; enfraquece impostos e folha no MEI |
 | Fronteira CPF/CNPJ | O dado não isola a mistura entre o CPF do dono e o CNPJ do MEI | As Res. BCB 601 e 602 tratam o MEI como pessoa natural; o Parcelar Pix é só PF | Completa: a regra já trata o MEI quase como PF |
@@ -199,17 +199,17 @@ de `{python} MESES_PT[a6["topo"] - 1]` e `{python} MESES_PT[a6["topo2"] - 1]` é
 dia 20, fim de mês), que é onde o aperto de caixa costuma se concentrar.
 
 **Desk research.** A Resolução BCB 603 (vigência em 01/07/2027) só permite oferecer crédito durante
-o Pix a quem habilitou a oferta, e a habilitação só vale 24 horas depois. O BC justifica a espera
+o Pix a quem autorizou a oferta, e a autorização só vale 24 horas depois. O BC justifica a espera
 para "mitigar contratações impulsivas" e reduzir fraude. O DAS do MEI vence no dia 20.
 
 **Como se ligam.** É a tensão mais importante entre as duas pesquisas. O aprendizado do produto PF
 é que ter a oferta disponível na hora pesou mais que a taxa. Os dados dizem que, para empresas, a
 hora não é previsível no ano, e o aperto que poderia ser previsível (o dia do vencimento) os dados
-públicos não mostram. A regra diz que quem não habilitou antes não vê a oferta na hora. Juntando:
+públicos não mostram. A regra diz que quem não autorizou antes não vê a oferta na hora. Juntando:
 
-- O produto precisa ser habilitado **antes** da necessidade, e a habilitação vira parte central do
-  desenho (onboarding, comunicação, momento de oferecer a habilitação).
-- Campanhas em meses de pico têm pouco a explorar; a habilitação tende a funcionar melhor ligada a
+- O produto precisa ser autorizado **antes** da necessidade, e a autorização vira parte central do
+  desenho (onboarding, comunicação, momento de pedir a autorização).
+- Campanhas em meses de pico têm pouco a explorar; a autorização tende a funcionar melhor ligada a
   outros momentos (abertura de conta PJ, contratação de outro crédito, uso frequente do Pix).
 - Se o aperto se concentra em dias do mês, como sugere o limite do capítulo 6, só a pesquisa com
   usuários e os dados internos vão mostrar.
@@ -271,7 +271,7 @@ R\$ `{python} fmt_num(c8["p2b_para_mei"] / 1e9, 0)` bilhões de pessoas. Os dois
 retirada e o aporte do dono, mas também salário e vendas a consumidores (capítulo 8).
 
 **Desk research.** As Resoluções BCB 601 (painel de dívidas, alerta de 40% da renda) e 602
-(autorização para ofertas ativas) valem para "pessoas naturais, inclusive empresários
+(o cliente escolhe de quais ofertas ativas aceita receber; autorização prévia só para quem está em situação de atenção qualificada) valem para "pessoas naturais, inclusive empresários
 individuais". O MEI é juridicamente um empresário individual. O Parcelar Pix da CAIXA é só para
 pessoa física, e a conta Nu Empresas aceita MEI com o mesmo Pix no crédito da pessoa física.
 
@@ -412,7 +412,7 @@ terminaram em contestação.
 
 Do cruzamento saem perguntas que nenhuma das duas pesquisas sugeria sozinha:
 
-1. **Habilitação prévia.** "Você deixaria um crédito habilitado na conta da empresa para usar quando
+1. **Autorização prévia.** "Você deixaria um crédito autorizado na conta da empresa para usar quando
    precisar?" A regra de 24 horas torna essa resposta tão importante quanto a intenção de uso.
 2. **Fornecedor e prazo.** Como o MEI paga o fornecedor quando precisa de prazo: boleto a prazo,
    cartão PJ, cartão PF, Pix com crédito no CPF ou cheque especial.

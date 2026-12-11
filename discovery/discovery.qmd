@@ -75,7 +75,7 @@ material cita e como ela fica diante da verificação e da nossa pesquisa.
 | Afirmação | Onde | Fonte citada | Situação |
 |---|---|---|---|
 | "Sem regulação específica (atualizado)": em 04/12/2025 o BC desistiu de regular e vetou o nome "Pix Parcelado" | D | Agência Brasil, IstoÉ Dinheiro | **Desatualizada.** O fato de 2025 confere, mas em 23/10/2026 o BC aprovou a Resolução 603, que regula a oferta de crédito durante o Pix a partir de 01/07/2027. O veto ao nome continua valendo |
-| Pix parcelado é produto proprietário, não arranjo padronizado; cada instituição define parcelas e regras | C | Não citada | **Confirma**, com ressalva: as condições são de cada banco, mas a forma de oferecer (habilitação com 24 horas, simulação, devolução que abate o crédito) passa a seguir a Res. 603 |
+| Pix parcelado é produto proprietário, não arranjo padronizado; cada instituição define parcelas e regras | C | Não citada | **Confirma**, com ressalva: as condições são de cada banco, mas a forma de oferecer (autorização prévia que só vale 24 horas depois, simulação, devolução que abate o crédito) passa a seguir a Res. 603 |
 | Pelas Res. 601 a 603, "todas as instituições" exibem simulação antes da senha, com parcela, juros, IOF, CET e total | C | Não citada | **Exagera.** O simulador da 603 é exigido "nos aplicativos utilizados por pessoas naturais", e as regras só valem a partir de jul/2027. Hoje, mostrar CET antes de contratar já é prática e regra geral de crédito; o que os bancos mostram de fato só o benchmark nos apps confirma |
 | É proibido seguro prestamista pré-selecionado | D, B, C | CSMV Advogados | **Não verificada.** A venda casada é vedada pelo Código de Defesa do Consumidor, mas a regra específica sobre seguro pré-marcado não foi encontrada. Fica para o jurídico |
 
@@ -135,9 +135,9 @@ desconto de 52% dos fornecedores.
 
 | Proposta (Insights) | O que as outras duas fontes acrescentam |
 |---|---|
-| Mostrar o parcelamento em todos os pagamentos Pix elegíveis, não só quando falta saldo | Pela Res. 603, a oferta só aparece para quem habilitou o crédito com 24 horas de antecedência. "Todos os pagamentos" vale para o cliente habilitado; a habilitação é o passo que decide |
+| Mostrar o parcelamento em todos os pagamentos Pix elegíveis, não só quando falta saldo | Pela Res. 603, a oferta só aparece para quem autorizou o crédito com 24 horas de antecedência. "Todos os pagamentos" vale para quem autorizou; a autorização é o passo que decide |
 | Calculadora de vantagem à vista (parcela e custo total contra o desconto do fornecedor) | A simulação com CET já é exigida; a novidade seria a comparação com o desconto, que depende de o cliente informar o desconto. Os dados abertos não dizem se desconto à vista é comum entre empresas |
-| Oferta contextual a clientes com dinheiro aplicado | No MEI, a Res. 602 exige autorização prévia do cliente para ofertas ativas de crédito. A ideia depende dessa autorização |
+| Oferta contextual a clientes com dinheiro aplicado | A Res. 602 vale para o MEI: ele pode recusar ofertas ativas de cada produto; sem recusa, o banco pode ofertar. Só o cliente em situação de atenção qualificada (renda insuficiente, rotativo persistente, atraso de 90 dias ou mais) depende de autorização prévia, e para ele a oferta fica restrita a renegociação e portabilidade. Quem tem dinheiro aplicado dificilmente está nesse grupo |
 | Carência de 30 dias alinhada ao ciclo de venda | A InfinitePay já faz; é o único concorrente PJ com carência publicada |
 
 ## A Matriz CSD depois das três fontes
@@ -154,7 +154,7 @@ desconto de 52% dos fornecedores.
 | Qual a variação de uso ao longo dos meses? | Respondida para o Pix, aberta para o crédito | Capítulo 6: sem pico relevante nos pagamentos entre empresas |
 | Quanto o Pix parcelado representa no financiamento de compras? | Aberta | Não há estatística pública; o BC passa a identificar as operações depois de jul/2027 |
 | O cliente PJ quer o Pix parcelado? | Aberta | Pesquisa com usuários |
-| Em que momento da jornada o PJ decide parcelar? | Aberta | Pesquisa com usuários; a regra impõe que a habilitação venha antes |
+| Em que momento da jornada o PJ decide parcelar? | Aberta | Pesquisa com usuários; a regra impõe que a autorização venha antes |
 | O PJ sabe que tipo de limite o produto usa? | Aberta | Pesquisa com usuários |
 | Com que produto o PJ compara? | Aberta | Pesquisa com usuários; candidatos mapeados: cartão PJ, cartão PF, cheque especial, boleto a prazo |
 | O lançamento contábil pode confundir? | Aberta | Pesquisa com usuários |

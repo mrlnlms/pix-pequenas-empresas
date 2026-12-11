@@ -16,16 +16,16 @@ dominante de pagar fornecedor.
 ## Para o Banco Central e para o próprio dono, o MEI já é quase pessoa física
 
 As Resoluções BCB 601 e 602, aprovadas com a 603, criam o painel de dívidas consolidadas (com alerta
-quando as parcelas chegam a 40% da renda) e a autorização para receber ofertas de crédito. As duas
+quando as parcelas chegam a 40% da renda) e a escolha, pelo cliente, de quais ofertas de crédito aceita receber. As duas
 valem para "pessoas naturais, inclusive empresários individuais", e o MEI é um empresário
 individual. Um crédito no CNPJ do MEI tende a carregar as mesmas exigências de um crédito no CPF.
 
 | Regra | O que exige | Vale para empresas? | Vale para o MEI? |
 |---|---|---|---|
-| Res. BCB 603: crédito durante o Pix | Habilitação prévia com espera de 24 horas; valor devolvido abate o crédito; sem Pix Automático nem agendado | Sim | Sim |
+| Res. BCB 603: crédito durante o Pix | Autorização prévia, que só vale 24 horas depois; valor devolvido abate o crédito; sem Pix Automático nem agendado | Sim | Sim |
 | Simulador obrigatório (603, art. 15-N) | Simulação antes de contratar | Só "aplicativos utilizados por pessoas naturais" | A confirmar com o jurídico |
 | Res. BCB 601: painel de dívidas | Dívidas consolidadas; alerta quando as parcelas chegam a 40% da renda | Não | Sim, como empresário individual |
-| Res. BCB 602: ofertas ativas | Autorização do cliente para receber ofertas de crédito | Não | Sim, como empresário individual |
+| Res. BCB 602: ofertas ativas | O cliente escolhe de quais produtos aceita ofertas; sem escolha, o banco pode ofertar. Autorização prévia só para quem está em situação de atenção qualificada | Não | Sim, como empresário individual |
 
 Na prática, o dono também trata as duas contas como uma. Os dados do BC não ligam o CPF do dono ao
 CNPJ do MEI, mas o Sebrae mede: `{python} fmt_pct(SEBRAE_CONTA_PESSOAL, 0)` dos donos de pequenos
@@ -36,7 +36,7 @@ com ele que um produto no CNPJ compete.
 ::: {.nota}
 Resoluções [601](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601)
 e [602](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602).
-Vigência principal: 1º de julho de 2027. Mistura de contas: [Sebrae, Hábitos Financeiros dos
+Vigência: 601 e 603 em 1º de julho de 2027; 602 em 31 de março de 2027. Mistura de contas: [Sebrae, Hábitos Financeiros dos
 Pequenos Negócios 2025](https://agenciasebrae.com.br/cultura-empreendedora/61-dos-empreendedores-brasileiros-fazem-pagamentos-da-empresa-com-a-conta-pessoal/),
 6.250 entrevistas. Detalhes no
 [capítulo 8](https://mrlnlms.github.io/pix-pequenas-empresas/analises/08-mesma-titularidade.html).

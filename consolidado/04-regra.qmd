@@ -1,5 +1,5 @@
 ---
-title: "A regra decide o desenho: habilitar antes, e o risco fica com quem paga"
+title: "A regra decide o desenho: autorizar antes, e o risco fica com quem paga"
 ---
 
 ```{python}
@@ -8,12 +8,12 @@ from _setup import *
 
 ::: {.abertura}
 A Resolução BCB 603, em vigor a partir de julho de 2027, muda o centro do produto: a oferta só
-aparece para quem habilitou o crédito 24 horas antes, numa necessidade que não tem mês certo. As
+aparece para quem autorizou o crédito 24 horas antes, numa necessidade que não tem mês certo. As
 propostas do time passam por esse passo. E num golpe a regra protege pouco: o dinheiro raramente
 volta, e as parcelas continuam.
 :::
 
-## A necessidade não tem mês certo, e a regra exige habilitar antes
+## A necessidade não tem mês certo, e a regra exige autorizar antes
 
 ```{python}
 fig, ax = plt.subplots()
@@ -34,9 +34,9 @@ mostrar(fig)
 O pico de `{python} MESES_PT[topo - 1]` e `{python} MESES_PT[topo2 - 1]` é modesto: não há um mês em
 que concentrar a oferta. O aprendizado do produto PF diz que ter o crédito disponível na hora pesa
 mais que a taxa. A Resolução BCB 603, que vale a partir de 1º de julho de 2027 também para
-empresas, só permite oferecer crédito durante o Pix a quem habilitou a oferta, e a habilitação só
+empresas, só permite oferecer crédito durante o Pix a quem autorizou a oferta, e a autorização só
 vale 24 horas depois. Somadas, as três coisas mudam o centro do produto: a empresa precisa
-habilitar o crédito **antes** de precisar, e o momento de pedir essa habilitação (abertura de conta,
+autorizar o crédito **antes** de precisar, e o momento de pedir essa autorização (abertura de conta,
 outro crédito, uso frequente do Pix) passa a ser parte do desenho.
 
 ::: {.nota}
@@ -45,13 +45,13 @@ se concentrar. Regra: [Resolução BCB 603](https://www.bcb.gov.br/estabilidadef
 Detalhes no [capítulo 6](https://mrlnlms.github.io/pix-pequenas-empresas/analises/06-sazonalidade.html).
 :::
 
-## As propostas do time passam pela habilitação
+## As propostas do time passam pela autorização
 
 | Proposta do levantamento do time | O que a regra e os dados acrescentam |
 |---|---|
-| Mostrar o parcelamento em todos os pagamentos Pix, não só quando falta saldo | Pela Res. 603, a oferta só aparece para quem habilitou o crédito 24 horas antes. Vale para o cliente habilitado; o passo que decide é a habilitação |
+| Mostrar o parcelamento em todos os pagamentos Pix, não só quando falta saldo | Pela Res. 603, a oferta só aparece para quem autorizou o crédito 24 horas antes. Vale para quem autorizou; o passo que decide é a autorização |
 | Calculadora de vantagem à vista: parcela e custo total contra o desconto do fornecedor | A simulação com custo total já é prática exigida; a novidade é a comparação com o desconto, que nenhuma fonte mostra ser comum entre empresas |
-| Oferta a clientes com dinheiro aplicado, para não resgatar antes | No MEI, a Res. 602 exige autorização prévia para ofertas ativas de crédito |
+| Oferta a clientes com dinheiro aplicado, para não resgatar antes | A Res. 602 vale para o MEI: ele pode recusar ofertas ativas de cada produto; sem recusa, o banco pode ofertar. Só o cliente em situação de atenção qualificada (renda insuficiente, rotativo persistente, atraso de 90 dias ou mais) depende de autorização prévia, e para ele a oferta fica restrita a renegociação e portabilidade |
 | Primeira parcela em 30 dias, alinhada ao ciclo de venda | A InfinitePay já faz; é o único concorrente PJ com carência publicada |
 
 ::: {.nota}
@@ -89,7 +89,7 @@ Houve `{python} fmt_num(a12["taxa12"], 1)` contestações por fraude aceitas a c
 `{python} fmt_pct(c12["maior_nd_sh"], 0)` do valor, a conta que recebeu já estava sem saldo. A
 Resolução 603 manda usar o valor devolvido para abater o crédito, mas os dados mostram que o
 dinheiro raramente volta: num Pix com crédito, quem cai no golpe segue pagando as parcelas. A janela
-de 24 horas protege a habilitação, não o pagamento.
+de 24 horas protege a autorização, não o pagamento.
 
 ::: {.nota}
 Fraudes contestadas pelo MED, sem recorte entre pessoas e empresas, de `{python} a12["periodo12"]`.

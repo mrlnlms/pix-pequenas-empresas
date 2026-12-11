@@ -66,7 +66,7 @@ b2p_dez = capitulo(6)["p_mes"].loc[12, "Pessoas (B2P)"]
 ::: {.abertura}
 Muitas empresas pagam via Pix, os valores cabem nos produtos que já existem e quase nenhum banco
 oferece crédito à empresa nesse momento. Mas a regra do Banco Central que entra em vigor em julho de
-2027 exige que o cliente habilite a oferta 24 horas antes de usá-la, e a necessidade das empresas
+2027 exige que o cliente autorize a oferta 24 horas antes de usá-la, e a necessidade das empresas
 não tem mês certo. Um Pix Parcelado PJ teria de ser contratado antes de ser preciso, competiria com
 um cartão PJ cujo preço ninguém publica e, no MEI, com o crédito que o dono já tem no CPF, num
 público em que `{python} fmt_pct(SEBRAE_CONTA_PESSOAL, 0)` dos empresários já pagam despesas da
@@ -150,7 +150,7 @@ São médias do lado de quem recebe; o lado de quem paga não é público, e a c
 aparece. Detalhes no [capítulo 3](https://mrlnlms.github.io/pix-pequenas-empresas/analises/03-valor-tipico.html).
 :::
 
-## A necessidade não tem mês certo, e a regra exige habilitar antes
+## A necessidade não tem mês certo, e a regra exige autorizar antes
 
 ```{python}
 fig, ax = plt.subplots()
@@ -171,9 +171,9 @@ mostrar(fig)
 O pico de `{python} MESES_PT[topo - 1]` e `{python} MESES_PT[topo2 - 1]` é modesto: não há um mês em
 que concentrar a oferta. O aprendizado do produto PF diz que ter o crédito disponível na hora pesa
 mais que a taxa. A Resolução BCB 603, que vale a partir de 1º de julho de 2027 também para
-empresas, só permite oferecer crédito durante o Pix a quem habilitou a oferta, e a habilitação só
+empresas, só permite oferecer crédito durante o Pix a quem autorizou a oferta, e a autorização só
 vale 24 horas depois. Somadas, as três coisas mudam o centro do produto: a empresa precisa
-habilitar o crédito **antes** de precisar, e o momento de pedir essa habilitação (abertura de conta,
+autorizar o crédito **antes** de precisar, e o momento de pedir essa autorização (abertura de conta,
 outro crédito, uso frequente do Pix) passa a ser parte do desenho.
 
 ::: {.nota}
@@ -304,16 +304,16 @@ desk research. O preço real do cartão PJ só aparece simulando nos apps. Detal
 ## Para o Banco Central e para o próprio dono, o MEI já é quase pessoa física
 
 As Resoluções BCB 601 e 602, aprovadas com a 603, criam o painel de dívidas consolidadas (com alerta
-quando as parcelas chegam a 40% da renda) e a autorização para receber ofertas de crédito. As duas
+quando as parcelas chegam a 40% da renda) e a escolha, pelo cliente, de quais ofertas de crédito aceita receber. As duas
 valem para "pessoas naturais, inclusive empresários individuais", e o MEI é um empresário
 individual. Um crédito no CNPJ do MEI tende a carregar as mesmas exigências de um crédito no CPF.
 
 | Regra | O que exige | Vale para empresas? | Vale para o MEI? |
 |---|---|---|---|
-| Res. BCB 603: crédito durante o Pix | Habilitação prévia com espera de 24 horas; valor devolvido abate o crédito; sem Pix Automático nem agendado | Sim | Sim |
+| Res. BCB 603: crédito durante o Pix | Autorização prévia, que só vale 24 horas depois; valor devolvido abate o crédito; sem Pix Automático nem agendado | Sim | Sim |
 | Simulador obrigatório (603, art. 15-N) | Simulação antes de contratar | Só "aplicativos utilizados por pessoas naturais" | A confirmar com o jurídico |
 | Res. BCB 601: painel de dívidas | Dívidas consolidadas; alerta quando as parcelas chegam a 40% da renda | Não | Sim, como empresário individual |
-| Res. BCB 602: ofertas ativas | Autorização do cliente para receber ofertas de crédito | Não | Sim, como empresário individual |
+| Res. BCB 602: ofertas ativas | O cliente escolhe de quais produtos aceita ofertas; sem escolha, o banco pode ofertar. Autorização prévia só para quem está em situação de atenção qualificada | Não | Sim, como empresário individual |
 
 Na prática, o dono também trata as duas contas como uma. Os dados do BC não ligam o CPF do dono ao
 CNPJ do MEI, mas o Sebrae mede: `{python} fmt_pct(SEBRAE_CONTA_PESSOAL, 0)` dos donos de pequenos
@@ -324,7 +324,7 @@ com ele que um produto no CNPJ compete.
 ::: {.nota}
 Resoluções [601](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601)
 e [602](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602).
-Vigência principal: 1º de julho de 2027. Mistura de contas: [Sebrae, Hábitos Financeiros dos
+Vigência: 601 e 603 em 1º de julho de 2027; 602 em 31 de março de 2027. Mistura de contas: [Sebrae, Hábitos Financeiros dos
 Pequenos Negócios 2025](https://agenciasebrae.com.br/cultura-empreendedora/61-dos-empreendedores-brasileiros-fazem-pagamentos-da-empresa-com-a-conta-pessoal/),
 6.250 entrevistas. Detalhes no
 [capítulo 8](https://mrlnlms.github.io/pix-pequenas-empresas/analises/08-mesma-titularidade.html).
@@ -397,20 +397,20 @@ Houve `{python} fmt_num(a12["taxa12"], 1)` contestações por fraude aceitas a c
 `{python} fmt_pct(c12["maior_nd_sh"], 0)` do valor, a conta que recebeu já estava sem saldo. A
 Resolução 603 manda usar o valor devolvido para abater o crédito, mas os dados mostram que o
 dinheiro raramente volta: num Pix com crédito, quem cai no golpe segue pagando as parcelas. A janela
-de 24 horas protege a habilitação, não o pagamento.
+de 24 horas protege a autorização, não o pagamento.
 
 ::: {.nota}
 Fraudes contestadas pelo MED, sem recorte entre pessoas e empresas, de `{python} a12["periodo12"]`.
 Detalhes no [capítulo 12](https://mrlnlms.github.io/pix-pequenas-empresas/analises/12-fraudes.html).
 :::
 
-## As propostas do time passam pela habilitação
+## As propostas do time passam pela autorização
 
 | Proposta do levantamento do time | O que a regra e os dados acrescentam |
 |---|---|
-| Mostrar o parcelamento em todos os pagamentos Pix, não só quando falta saldo | Pela Res. 603, a oferta só aparece para quem habilitou o crédito 24 horas antes. Vale para o cliente habilitado; o passo que decide é a habilitação |
+| Mostrar o parcelamento em todos os pagamentos Pix, não só quando falta saldo | Pela Res. 603, a oferta só aparece para quem autorizou o crédito 24 horas antes. Vale para quem autorizou; o passo que decide é a autorização |
 | Calculadora de vantagem à vista: parcela e custo total contra o desconto do fornecedor | A simulação com custo total já é prática exigida; a novidade é a comparação com o desconto, que nenhuma fonte mostra ser comum entre empresas |
-| Oferta a clientes com dinheiro aplicado, para não resgatar antes | No MEI, a Res. 602 exige autorização prévia para ofertas ativas de crédito |
+| Oferta a clientes com dinheiro aplicado, para não resgatar antes | A Res. 602 vale para o MEI: ele pode recusar ofertas ativas de cada produto; sem recusa, o banco pode ofertar. Só o cliente em situação de atenção qualificada (renda insuficiente, rotativo persistente, atraso de 90 dias ou mais) depende de autorização prévia, e para ele a oferta fica restrita a renegociação e portabilidade |
 | Primeira parcela em 30 dias, alinhada ao ciclo de venda | A InfinitePay já faz; é o único concorrente PJ com carência publicada |
 
 ::: {.nota}
@@ -428,7 +428,7 @@ importam para escolher quem ouvir.
 |---|---|---|
 | O público é grande e ainda cresce | Dados abertos: cerca de `{python} fmt_num(100 * a2["taxa_br"], 0)` em cada 100 empresas ativas pagam via Pix num mês típico, e as pagadoras cresceram `{python} fmt_pct(a2["pag_ult"] / a2["pag_ano_ant"] - 1, 0)` em um ano | Questionário: com que frequência paga fornecedor via Pix |
 | A necessidade de parcelar é irregular, não sazonal | Dados abertos (capítulo 6) | Questionário: valor e dia do mês do último pagamento que gostaria de ter parcelado |
-| A empresa aceita habilitar o crédito antes de precisar | Regra (Res. 603) | Questionário: deixaria um crédito habilitado; entrevistas: o que faria habilitar |
+| A empresa aceita autorizar o crédito antes de precisar | Regra (Res. 603) | Questionário: deixaria um crédito autorizado; entrevistas: o que a faria autorizar |
 | O MEI resolve no CPF | Regra (Res. 601 e 602), Sebrae (`{python} fmt_pct(SEBRAE_CONTA_PESSOAL, 0)` pagam a empresa pela conta pessoal), Parcelar Pix só PF | Questionário: em nome de quem contrata crédito para a empresa; dados internos: donos de MEI que usam o Parcelar Pix para pagar empresas |
 | O boleto com vencimento já é o prazo do fornecedor | Dados abertos (capítulo 11), Qive, BTG parcelando os dois | Questionário: como paga quando precisa de prazo |
 | Parcela para não mexer no dinheiro aplicado | Produto PF da CAIXA (briefing), levantamento do time | Questionário e entrevistas |
@@ -457,10 +457,10 @@ a área. Hipóteses dos dados abertos: [página inicial do livro](https://mrlnlm
 
 O MEI já tem no CPF um crédito no Pix que cobre os valores entre empresas, custa menos que o
 cheque especial da empresa e, pela regra, recebe as mesmas proteções que teria no CNPJ. Um produto
-no CNPJ só se justifica se entregar algo que o CPF não entrega, e se a empresa aceitar habilitá-lo
+no CNPJ só se justifica se entregar algo que o CPF não entrega, e se a empresa aceitar autorizá-lo
 antes de precisar. O que o questionário precisa medir:
 
-- Se a empresa deixaria um crédito habilitado para usar quando precisasse.
+- Se a empresa deixaria um crédito autorizado para usar quando precisasse.
 - Como o MEI paga o fornecedor quando precisa de prazo: boleto a prazo, cartão PJ, cartão PF, Pix
   com crédito no CPF ou cheque especial.
 - Em nome de quem contrata o crédito usado na empresa, e por quê.

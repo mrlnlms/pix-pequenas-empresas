@@ -18,7 +18,7 @@ fazer.
 |---|---|---|
 | O público é grande e ainda cresce | Dados abertos: cerca de `{python} fmt_num(100 * a2["taxa_br"], 0)` em cada 100 empresas ativas pagam via Pix num mês típico, e as pagadoras cresceram `{python} fmt_pct(a2["pag_ult"] / a2["pag_ano_ant"] - 1, 0)` em um ano | Questionário: com que frequência paga fornecedor via Pix |
 | A necessidade de parcelar é irregular, não sazonal | Dados abertos (capítulo 6) | Questionário: valor e dia do mês do último pagamento que gostaria de ter parcelado |
-| A empresa aceita habilitar o crédito antes de precisar | Regra (Res. 603) | Questionário: deixaria um crédito habilitado; entrevistas: o que faria habilitar |
+| A empresa aceita autorizar o crédito antes de precisar | Regra (Res. 603) | Questionário: deixaria um crédito autorizado; entrevistas: o que a faria autorizar |
 | O MEI resolve no CPF | Regra (Res. 601 e 602), Sebrae (`{python} fmt_pct(SEBRAE_CONTA_PESSOAL, 0)` pagam a empresa pela conta pessoal), Parcelar Pix só PF | Questionário: em nome de quem contrata crédito para a empresa; dados internos: donos de MEI que usam o Parcelar Pix para pagar empresas |
 | O boleto com vencimento já é o prazo do fornecedor | Dados abertos (capítulo 11), Qive, BTG parcelando os dois | Questionário: como paga quando precisa de prazo |
 | Parcela para não mexer no dinheiro aplicado | Produto PF da CAIXA (briefing), levantamento do time | Questionário e entrevistas |
@@ -47,7 +47,7 @@ a área. Hipóteses dos dados abertos: [página inicial do livro](https://mrlnlm
 
 ## O que o questionário precisa medir
 
-- Se a empresa deixaria um crédito habilitado para usar quando precisasse.
+- Se a empresa deixaria um crédito autorizado para usar quando precisasse.
 - Como o MEI paga o fornecedor quando precisa de prazo: boleto a prazo, cartão PJ, cartão PF, Pix
   com crédito no CPF ou cheque especial.
 - Em nome de quem contrata o crédito usado na empresa, e por quê.
