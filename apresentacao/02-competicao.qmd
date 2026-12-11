@@ -50,30 +50,32 @@ Este slide soa como oportunidade. O próximo complica.
 
 ::: {.rotulo}
 Slide 10 · três colunas com o número em destaque · minigráfico `figuras/10-boleto-ted-cheque` na
-coluna do boleto · do consolidado (página Concorrência), reduzido
+coluna do boleto · do consolidado (página Concorrência), reduzido, só o boleto em cor · cada número
+com a sua base explícita (donos, saldo de crédito, notas fiscais)
 :::
 
 ::: {.destaques}
 ::: {}
 **`{python} fmt_pct(SEBRAE_CONTA_PESSOAL, 0)`**
-**Pela conta pessoal.** Dos donos de pequenos negócios pagam despesas da empresa pela conta pessoal,
-e a CAIXA já oferece o Parcelar Pix no CPF.
+**Pela conta pessoal.** `{python} fmt_pct(SEBRAE_CONTA_PESSOAL, 0)` dos donos de pequenos negócios
+pagam despesas da empresa pela conta pessoal, e a CAIXA já oferece o Parcelar Pix no CPF.
 :::
 ::: {}
-**`{python} fmt_pct(cart_micro, 0)`**
+**O mais usado**
 **Pelo cartão PJ.** É o crédito imediato mais usado pelas microempresas
-(`{python} fmt_pct(cart_micro, 0)` do saldo de crédito delas) e está por trás dos produtos do
-Nubank e do BTG.
+(`{python} fmt_pct(cart_micro, 0)` do saldo de crédito delas, contra
+`{python} fmt_pct(lim_micro, 0)` do cheque especial e da conta garantida somados) e o único sem
+preço público. Está por trás dos produtos do Nubank e do BTG.
 :::
 ::: {}
 **`{python} fmt_pct(QIVE_BOLETO, 0)`**
-**Pelo boleto a prazo.** É `{python} fmt_pct(QIVE_BOLETO, 0)` dos pagamentos nas notas fiscais
-entre empresas, contra `{python} fmt_pct(QIVE_PIX, 0)` do Pix.
+**Pelo boleto a prazo.** O boleto é `{python} fmt_pct(QIVE_BOLETO, 0)` dos pagamentos em notas
+fiscais entre empresas, contra `{python} fmt_pct(QIVE_PIX, 0)` do Pix.
 :::
 :::
 
 ```{python}
-cores3 = {"Boleto": AZUL, "TED": LARANJA, "Cheque": VERDE_AGUA}
+cores3 = {"Boleto": AZUL, "TED": CINZA, "Cheque": CINZA}  # o ponto do slide é o boleto
 fig, ax = plt.subplots(figsize=(4, 2.2))
 for i, c in cores3.items():
     ax.plot(ind.index, ind[i], color=c, linewidth=1.6)

@@ -126,7 +126,9 @@ Slide 14a · quando usar: "A fraude está aumentando?" · figura `figuras/14a-fr
 capítulo 12, figura 1, sem ajuste
 :::
 
-`{python} fmt_num(a12["taxa12"], 1)` contestações aceitas a cada 100 mil Pix nos últimos 12 meses.
+`{python} fmt_num(a12["taxa12"], 1)` contestações aceitas a cada 100 mil Pix, na média dos últimos
+12 meses; em `{python} fmt_mes(c12["ultimo"])`, último mês do gráfico,
+`{python} fmt_num(c12["taxa"].iloc[-1], 1)`.
 
 ```{python}
 exportar(c12["_figuras"]["fig-taxa"], "14a-fraudes-por-100mil")

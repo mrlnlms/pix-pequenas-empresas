@@ -8,8 +8,7 @@ from _slides import *
 
 ::: {.abertura}
 Um Pix Parcelado no CNPJ faz sentido se entregar algo que o CPF não entrega e se a empresa
-autorizar o crédito antes de precisar. O que as fontes públicas não respondem fica para a pesquisa
-com usuários.
+autorizar o crédito antes de precisar.
 :::
 
 ## Duas condições para um Pix Parcelado no CNPJ fazer sentido {#s16}

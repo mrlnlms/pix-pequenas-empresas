@@ -189,7 +189,7 @@ de quem recebe. Fonte: BC, Pix por CNAE e porte do recebedor.
 
 ::: {.rotulo}
 Slide 6 · figura `figuras/06-valor-por-porte` · do consolidado (página Espaço), sem o título
-interno
+interno, com pontos no lugar das barras (escala logarítmica)
 :::
 
 O Pix médio de uma empresa para outra vai de R\$ `{python} fmt_num(tk.min(), 0)` (quando quem
@@ -199,7 +199,7 @@ R\$ `{python} fmt_num(PARCELAR_PIX["max"] / 1e3, 0)` mil) e abaixo do teto do Nu
 (R\$ `{python} fmt_num(NUBANK_PJ_TETO / 1e3, 0)` mil por fatura).
 
 ```{python}
-def barras_com_faixa(valores, rotulos, figsize):
+def pontos_com_faixa(valores, rotulos, figsize):
     fig, ax = plt.subplots(figsize=figsize)
     n = len(valores)
     y = list(range(n))[::-1]
@@ -211,21 +211,22 @@ def barras_com_faixa(valores, rotulos, figsize):
     ax.axvline(NUBANK_PJ_TETO, color=LARANJA, linewidth=1.2, linestyle="--", zorder=1)
     ax.text(NUBANK_PJ_TETO * 1.06, -0.45, "teto Nubank PJ:\nR\\$ 15 mil", fontsize=8,
             color=LARANJA, va="bottom")
-    ax.barh(y, valores, color=AZUL, height=0.55, zorder=2)
+    # Pontos, não barras: na escala logarítmica o comprimento a partir de R$ 100 não quer dizer nada.
+    ax.scatter(valores, y, color=AZUL, s=70, zorder=3)
     for yy, v in zip(y, valores):
-        ax.text(v * 1.08, yy, f"R\\$ {fmt_num(v, 0)}", va="center", fontsize=9, color=TEXTO)
+        ax.text(v * 1.15, yy, f"R\\$ {fmt_num(v, 0)}", va="center", fontsize=9, color=TEXTO)
     ax.set_xscale("log")
     ax.set_xlim(100, 150_000)
     ax.set_ylim(-0.6, n - 0.1)
     ax.set_yticks(y, rotulos)
     ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"R\\$ {fmt_num(v, 0)}"))
-    ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", color="#f3f3f3")
     ax.tick_params(axis="y", length=0)
     ax.set_xlabel("Valor médio de um Pix recebido de outra empresa (escala logarítmica)")
     return fig
 
 
-fig = barras_com_faixa(tk.values, ["MEI", "Microempresa", "Pequeno porte", "Médias e grandes"],
+fig = pontos_com_faixa(tk.values, ["MEI", "Microempresa", "Pequeno porte", "Médias e grandes"],
                        (8, 3.4))
 exportar(fig, "06-valor-por-porte")
 ```
@@ -241,7 +242,7 @@ Pix na conta Nu Empresas (consultadas em dezembro de 2026).
 
 ::: {.rotulo}
 Slide 6a · quando usar: "O valor muda por setor?" · figura `figuras/06a-valor-por-setor` ·
-capítulo 3, figura 2, com a faixa do slide 6
+capítulo 3, figura 2, com a faixa e os pontos do slide 6
 :::
 
 O Pix médio vindo de outra empresa vai de R\$ `{python} fmt_num(tk_setor.min(), 0)`
@@ -250,7 +251,7 @@ O Pix médio vindo de outra empresa vai de R\$ `{python} fmt_num(tk_setor.min(),
 
 ```{python}
 ts = tk_setor.sort_values(ascending=False)
-fig = barras_com_faixa(ts.values, list(ts.index), (8, 5.2))
+fig = pontos_com_faixa(ts.values, list(ts.index), (8, 5.2))
 exportar(fig, "06a-valor-por-setor")
 ```
 
@@ -262,21 +263,27 @@ recebido. Fonte: BC, Pix por CNAE e porte do recebedor.
 ## A necessidade não tem mês certo {#s07}
 
 ::: {.rotulo}
-Slide 7 · figura `figuras/07-sazonalidade` · do consolidado (página Regra), sem o título interno
+Slide 7 · figura `figuras/07-sazonalidade` · do consolidado (página Regra), sem o título interno,
+na versão do capítulo 6 que conta o Carnaval como dia não útil
 :::
 
+```{python}
+pc = a6["p_carn"]["Outras empresas"]  # Carnaval contado como dia não útil (capítulo 6)
+t1, t2 = pc.sort_values().index[-1], pc.sort_values().index[-2]
+```
+
 Os pagamentos entre empresas variam pouco ao longo do ano. O pico de
-`{python} MESES_PT[topo - 1]` e `{python} MESES_PT[topo2 - 1]` fica
-`{python} fmt_pct(pa.max() - 1, 0)` acima de um mês típico. Não há um mês em que concentrar a
+`{python} MESES_PT[min(t1, t2) - 1]` e `{python} MESES_PT[max(t1, t2) - 1]` fica
+`{python} fmt_pct(pc.max() - 1, 0)` acima de um mês típico. Não há um mês em que concentrar a
 oferta.
 
 ```{python}
 fig, ax = plt.subplots(figsize=(8, 3.8))
 x = range(1, 13)
-cores = [AZUL if m in (topo, topo2) else CINZA for m in x]
+cores = [AZUL if m in (t1, t2) else CINZA for m in x]
 ax.axhspan(0.95, 1.05, color="#f0f0f0", zorder=0)
 ax.text(0.6, 1.045, "variação normal (±5%)", fontsize=8, color=TEXTO_2, va="top")
-ax.bar(x, pa - 1, bottom=1, color=cores, width=0.6, zorder=2)
+ax.bar(x, pc - 1, bottom=1, color=cores, width=0.6, zorder=2)
 ax.axhline(1, color="#bdbdbd", linewidth=0.8, zorder=1)
 ax.set_xticks(list(x), MESES_PT)
 ax.set_ylim(0.85, 1.12)
@@ -287,7 +294,8 @@ exportar(fig, "07-sazonalidade")
 
 ::: {.nota}
 Pagamentos a outras empresas, sem transferências entre contas próprias, em valor real e corrigidos
-por dias úteis. O dado é mensal e não mostra o dia do mês (o DAS do MEI vence no dia 20). Fonte:
+por dias úteis, com o Carnaval contado como dia não útil (sem ele, fevereiro aparece
+`{python} fmt_pct(1 - pa[2], 0)` abaixo do normal, em grande parte por ter menos dias de expediente). O dado é mensal e não mostra o dia do mês (o DAS do MEI vence no dia 20). Fonte:
 BC, Pix por CNAE e porte do recebedor; IPCA.
 :::
 
