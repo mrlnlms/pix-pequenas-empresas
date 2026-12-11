@@ -156,7 +156,8 @@ de produto; são diretrizes para orientar a conversa.
 
 ::: {.nota}
 Os caminhos partem da síntese de discovery do time; as diretrizes são nossa leitura a partir da
-regra e dos dados. Regras: Resoluções BCB 602 (arts. 4º a 6º) e 603 (art. 15-F).
+regra e dos dados. Fontes: Resoluções BCB 602 (arts. 4º a 6º) e 603 (art. 15-F); InfinitePay,
+página do Pix Parcelado (carência); BC, Pix por CNAE e porte do recebedor (valor por setor).
 :::
 
 ::: {.apresentador}

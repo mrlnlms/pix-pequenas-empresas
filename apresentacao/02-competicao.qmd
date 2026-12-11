@@ -35,8 +35,11 @@ Parcelar Pix só a pessoas físicas.
 | [Santander, Bradesco, CAIXA]{.sem-oferta} | [Sem oferta para o pagador PJ]{.sem-oferta} |
 
 ::: {.nota}
-Páginas das instituições e imprensa, consultadas em dezembro de 2026. O levantamento do time cita
-também o Inter e uma linha do BB para empresas, não confirmadas nas páginas oficiais.
+Fontes: páginas de Nu Empresas (Pix), BTG Pactual (Pagamentos Parcelados), Itaú Empresas (Pix e
+conta garantida), InfinitePay (Pix Parcelado) e Sicredi; Mobile Time, 03/08/2026 (BB e Pagaleve);
+páginas do Santander PJ e da CAIXA; Let's Money e Canaltech (Bradesco, só pessoa física). Consultas
+de 10 e 11/12/2026. O levantamento do time cita também o Inter e uma linha do BB para empresas, não
+confirmadas nas páginas oficiais.
 :::
 
 ::: {.apresentador}
@@ -89,9 +92,11 @@ exportar(fig, "10-boleto-ted-cheque")
 ```
 
 ::: {.nota}
-Sebrae, Hábitos Financeiros dos Pequenos Negócios 2025; BC, SCR.data; Qive, Panorama do Contas a
-Pagar 2026 (notas fiscais de janeiro a 15 de agosto); BC, Estatísticas de Meios de Pagamento, até
-`{python} fmt_mes(ult11)`. A série do BC não separa boletos pagos por empresas.
+Fontes: Sebrae, Hábitos Financeiros dos Pequenos Negócios 2025 (6.250 entrevistas); BC, SCR.data
+(saldo de crédito das empresas por porte, `{python} fmt_mes(c9["mes_scr"])`); Qive, Panorama do
+Contas a Pagar 2026 (notas fiscais de janeiro a 15 de agosto); BC, Estatísticas de Meios de
+Pagamento, até `{python} fmt_mes(ult11)`; CAIXA, página do Parcelar Pix; páginas de Nu Empresas e
+BTG Pactual. A série do BC não separa boletos pagos por empresas.
 :::
 
 ::: {.apresentador}
@@ -138,7 +143,8 @@ exportar(fig, "11-taxas-caixa")
 ::: {.nota}
 Taxas prefixadas da semana de `{python} a9["periodo_janela"]`. O BC não informa em que modalidade o
 Parcelar Pix é registrado. As medianas misturam todos os portes e tendem a subestimar o preço para
-o pequeno. Fonte: BC, Taxas de juros por modalidade e instituição.
+o pequeno. O preço do cartão PJ só aparece simulando nos apps. Fonte: BC, Taxas de juros por
+modalidade e instituição (CAIXA incluída).
 :::
 
 ## Como o preço das alternativas evoluiu {#s11a .oculto}

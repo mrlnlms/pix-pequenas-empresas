@@ -69,3 +69,8 @@ Slide 18 · só texto
 - Quanto custa de fato o crédito no Pix: nenhum banco publica; só simulando nos apps.
 - Quanto crédito já é contratado no Pix: o BC só passará a identificar essas operações depois de
   julho de 2027.
+
+::: {.nota}
+Identificação das operações de crédito no Pix: Resolução BCB 603, art. 15-I, em vigor em
+1º/07/2027.
+:::

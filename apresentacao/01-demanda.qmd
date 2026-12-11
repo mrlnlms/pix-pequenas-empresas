@@ -153,7 +153,8 @@ exportar(fig, "05-destino-valor")
 ::: {.nota}
 Destino do valor pago via Pix por empresas, de `{python} a7["periodo12"]`. "Outras empresas" inclui
 aluguel e serviços, não só fornecedor; "contas próprias" são transferências entre contas do mesmo
-titular. Fontes: BC, Pix por CNAE e porte do recebedor; Sebrae (preferência por porte).
+titular. Fontes: BC, Pix por CNAE e porte do recebedor; Sebrae, pesquisa sobre meios de pagamento dos
+pequenos negócios (Agência Sebrae).
 :::
 
 ::: {.apresentador}
@@ -232,7 +233,8 @@ exportar(fig, "06-valor-por-porte")
 ::: {.nota}
 Médias por porte de quem recebe, de `{python} a3["periodo12"]`, sem transferências entre contas do
 mesmo titular. O lado de quem paga não é público, e os pagamentos muito altos não aparecem na
-média. Fonte: BC, Pix por CNAE e porte do recebedor; desk research (produtos).
+média. Fontes: BC, Pix por CNAE e porte do recebedor; CAIXA, página do Parcelar Pix; Nubank, página do
+Pix na conta Nu Empresas (consultadas em dezembro de 2026).
 :::
 
 ## O valor entre pequenas empresas varia dez vezes conforme o setor {#s06a .oculto}
@@ -309,5 +311,6 @@ Slide 8 · tabela · versão curta da tabela do consolidado (página Uso); últi
 ::: {.nota}
 Imposto e folha ganham peso em microempresas e empresas de pequeno porte, que pagam imposto sobre o
 faturamento e têm folha: candidatas para a segunda onda. Fontes: BC, Pix por CNAE e porte do
-recebedor; Receita Federal (DAS-MEI 2026); desk research.
+recebedor; Receita Federal, valor do DAS-MEI 2026; Lei Complementar 123/2006, art. 18-C (um
+empregado); páginas de Itaú Empresas, BTG Pactual e InfinitePay (crédito para pagar fornecedor).
 :::
