@@ -90,6 +90,36 @@ data/processed/        # parquet prontos para os capítulos (fora do git)
 Python com pandas (ou polars), requests, pyarrow, matplotlib/plotnine. Capítulos só leem
 `data/processed/`, nunca chamam API.
 
+## Documentos além do livro (leitura para agentes)
+
+Ponto de partida para entender o estado da pesquisa: o relatório consolidado, aberto localmente em
+`consolidado/_book/index.html` (caminho absoluto
+`/Users/mosx/Desktop/Pix PJ/consolidado/_book/index.html`). Home com as conclusões e uma página
+por tema: `01-espaco`, `02-uso`, `03-concorrencia`, `04-regra`, `05-pesquisa` (hipóteses, perfis e
+o que o questionário precisa medir). Para ler o conteúdo sem HTML, use os `.qmd` da mesma pasta.
+
+Cada pasta é um projeto Quarto à parte, com `_quarto.yml` próprio. A ordem abaixo é a de criação;
+cada uma usa as anteriores.
+
+| Pasta | Arquivo | O que é |
+|---|---|---|
+| `sintese/` | `sintese.html` | Síntese dos 12 capítulos em linguagem de relatório. Seu `sintese.css` e `modo-slides.html` são reusados pelas pastas abaixo |
+| `desk/` | `desk-research.html` | Desk research de mercado e regras (ofertas, preços, Res. BCB 601/602/603) |
+| `cruzamento/` | `cruzamento.html` | Desk research × dados abertos; `_capitulos.py` executa um capítulo e devolve suas variáveis |
+| `discovery/` | `discovery.html` | Material do time em `docs/` (BEOPF, Discovery Estruturado, CSD) checado afirmação por afirmação: o que confere, o que não tem fonte, o que é novo |
+| `relatorio/` | `relatorio.html` | Relatório: desk + dados abertos |
+| `relatorio/` | `relatorio-final.html` | Relatório + material do time + hipóteses e perfis para a pesquisa com usuários |
+| `consolidado/` | `_book/index.html` | O relatório final reorganizado em 4 temas + pesquisa (livro Quarto; `_setup.py` concentra dados e constantes) |
+
+Renderizar: de dentro da pasta, `QUARTO_PYTHON=../.venv/bin/python quarto render <arquivo>.qmd`; no
+`consolidado/`, `quarto render` (saída em `_book/`). Os HTML gerados ficam fora do git.
+
+Publicação: só o livro dos dados abertos está no GitHub Pages
+(https://mrlnlms.github.io/pix-pequenas-empresas/, ramo `gh-pages`). Os documentos desta seção
+ficaram publicados de 11/12/2026 até a retirada no mesmo dia (commit `1f42648` em `gh-pages`) e
+são de uso interno: não publicar sem pedido explícito. `docs/` (PDFs do time, briefing, plano)
+nunca vai para o repositório nem para o site.
+
 ## Convenções de análise
 
 - Taxas por razão de somas (soma do numerador / soma do denominador), nunca média de taxas.
