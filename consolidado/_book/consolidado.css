@@ -1,0 +1,23 @@
+/* O livro só copia para _book/ o CSS que está dentro da pasta do projeto. Este arquivo vai para
+   _book/ e importa de lá os estilos do livro dos dados abertos e da síntese. */
+@import url("../../styles.css");
+@import url("../../sintese/sintese.css");
+
+/* Página sem figura larga (home, pesquisa): o Quarto não põe a grade de página no <main>, que
+   fica com a largura do texto. O modo slides marca cada seção como grade de página, e essa grade
+   aninhada espreme o texto e o empurra para a direita. Fora do modo slides, essas seções são blocos
+   comuns. */
+body:not(.modo-slides) #quarto-document-content:not(.page-full) > .slide {
+  display: block;
+}
+
+/* No livro o menu do topo é fixo: o botão dos slides desce para não cobrir a busca do menu. */
+body:not(.modo-slides) #slides-controles {
+  top: 4.6em;
+}
+
+/* O Quarto marca como ativo, no menu do topo, o primeiro item em todas as páginas do livro. Sem
+   destaque, para não indicar a página errada. */
+.navbar .nav-link.active {
+  color: var(--bs-navbar-color) !important;
+}
