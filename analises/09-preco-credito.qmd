@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import numpy as np
 import pandas as pd
-from _achados import cap09, ao_ano
+from _achados import PARCELAR_PIX, cap09, ao_ano
 from _comum import (tabela, ler, fmt_mes, fmt_num, fmt_pct, eixo_anos, rotular_fins,
                     AZUL, LARANJA, VERDE_AGUA, AMARELO, CINZA, TEXTO, VERMELHO)
 
@@ -192,9 +192,9 @@ tabela(t)
 - **Onde a CAIXA fica na faixa do mercado**: `{python} leitura_caixa`.
 - **Pix parcelado da CAIXA**: a página oficial do produto
   ([Parcelar Pix](https://www.caixa.gov.br/pix/parcelar/Paginas/default.aspx), consultada em
-  10/12/2026) não publica a taxa. Diz que a taxa de juros, o IOF e o CET aparecem para o cliente
+  `{python} PARCELAR_PIX["consulta"]`) não publica a taxa. Diz que a taxa de juros, o IOF e o CET aparecem para o cliente
   antes de confirmar a contratação, e descreve o produto como um empréstimo pessoal contratado
-  durante o Pix, para pessoa física, em Pix de R\$ 300 a R\$ 50 mil. A taxa de crédito pessoal não
+  durante o Pix, para pessoa física, em Pix de R\$ `{python} fmt_num(PARCELAR_PIX["min"], 0)` a R\$ `{python} fmt_num(PARCELAR_PIX["max"] / 1e3, 0)` mil. A taxa de crédito pessoal não
   consignado da CAIXA acima é a referência pública mais próxima, mas o BC não informa se o
   Parcelar Pix entra nessa modalidade.
 - **Cartão de crédito PJ** é `{python} fmt_pct(cart_sh.loc["Cartão de crédito", "Micro"], 0)` do saldo

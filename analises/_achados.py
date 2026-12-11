@@ -21,6 +21,11 @@ def _janela12(ultimo: pd.Timestamp) -> tuple[pd.Timestamp, str]:
     return ini12, f"{fmt_mes(ini12)} a {fmt_mes(ultimo)}"
 
 
+# Parcelar Pix da CAIXA: faixa de valor publicada na página oficial do produto (não é dado do BC)
+PARCELAR_PIX = {"min": 300, "max": 50_000, "consulta": "10/12/2026",
+                "url": "https://www.caixa.gov.br/pix/parcelar/Paginas/default.aspx"}
+
+
 @cache
 def cap01() -> dict:
     e = ler("empresas_municipio")
@@ -49,7 +54,7 @@ def cap02() -> dict:
     at = e.dropna(subset=["municipio_ibge"]).groupby("municipio_ibge")["empresas"].sum()
     at.index = at.index.astype(int)
     mun = pd.DataFrame({"pag": mun}).join(at.rename("ativas"), how="left")
-    return {"ultimo": ultimo, "periodo12": periodo12,
+    return {"ultimo": ultimo, "periodo12": periodo12, "serie": nac,
             "pag_ult": nac.loc[ultimo], "pag_ano_ant": nac.loc[ultimo - pd.DateOffset(years=1)],
             "freq_12": u["qt_pagadorpj"].sum() / u["qt_pes_pagadorpj"].sum(),
             "taxa_br": mun["pag"].sum() / mun["ativas"].sum()}
