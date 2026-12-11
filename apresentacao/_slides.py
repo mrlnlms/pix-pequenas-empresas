@@ -30,3 +30,31 @@ def exportar(fig, nome):
                     facecolor="white")
     plt.close(fig)
     display(fig)
+
+
+# Benchmark do time (dez/2026), transcrito do material "[BEOPF] PIX Parcelado PJ-bench" (docs/,
+# fora do git). None = "—" (não registrado). oferece: "sim", "parceiras" (só vendas ou lojas
+# parceiras) ou "nao". As contagens dos slides saem daqui, sem supor os "—".
+BENCH = [
+    dict(nome="BB", oferece="parceiras", cartao=False, habilitar="sim", menu_pix=False,
+         so_ato="parceiras", vende="Sim, com BB Pay"),
+    dict(nome="Itaú", oferece="sim", cartao=True, habilitar="nao", menu_pix=False, so_ato=True,
+         vende="Sim (Rede), depende do banco do cliente"),
+    dict(nome="Bradesco", oferece="nao", cartao=False, habilitar=None, menu_pix=None, so_ato=None,
+         vende="Sim (Cielo), depende do banco do cliente"),
+    dict(nome="Santander", oferece="nao", cartao=False, habilitar=None, menu_pix=None, so_ato=None,
+         vende="Sim (Getnet), depende do banco do cliente"),
+    dict(nome="Nubank", oferece="sim", cartao=True, habilitar="nao", menu_pix=False, so_ato=True,
+         vende="Sim, com Pix Cobrança"),
+    dict(nome="Inter", oferece="sim", cartao=True, habilitar="nao", menu_pix=False, so_ato=True,
+         vende="Sim, depende do banco do cliente"),
+    dict(nome="PagBank", oferece="sim", cartao=True, habilitar="nao", menu_pix=False, so_ato=True,
+         vende="Sim (PagBank), depende do banco do cliente"),
+    dict(nome="BTG", oferece="sim", cartao=True, habilitar=None, menu_pix=False, so_ato=True,
+         vende="Sim (BTG Pay), depende do banco do cliente"),
+    dict(nome="Mercado Pago", oferece="sim", cartao=True, habilitar=None, menu_pix=True, so_ato=True,
+         vende="Sim (Mercado Pago), depende do banco do cliente"),
+    dict(nome="InfinitePay", oferece="sim", cartao=False, habilitar=None, menu_pix=True, so_ato=True,
+         vende="Sim, depende do banco do cliente"),
+]
+BENCH_OFERTA = [b for b in BENCH if b["oferece"] != "nao"]  # inclui o BB (só lojas parceiras)

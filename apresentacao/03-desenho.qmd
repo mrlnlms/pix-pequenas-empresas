@@ -13,6 +13,9 @@ partes = {
                                               "Não devolvido: saldo insuficiente"]).sum(),
 }
 sh = pd.Series(partes) / v12.sum()
+
+hab = {k: [b["nome"] for b in BENCH_OFERTA if b["habilitar"] == k] for k in ("sim", "nao", None)}
+n_of = len(BENCH_OFERTA)
 ```
 
 ::: {.abertura}
@@ -23,16 +26,20 @@ as parcelas continuam.
 ## A partir de julho de 2027, a empresa precisa autorizar o crédito um dia antes de usar {#s12}
 
 ::: {.rotulo}
-Slide 12 · diagrama simples, sem dados: três passos e duas exceções
+Slide 12 · diagrama simples: caixa "Hoje" (contagem do benchmark do time), três passos, caixa "A
+partir de jul/2027" e duas exceções
 :::
 
 Pela Resolução BCB 603, o banco só pode oferecer crédito durante o Pix a quem autorizou a oferta, e
 a autorização só vale 24 horas depois. Vale também para empresas. Somado ao slide 7, o produto
-deixa de ser "aparecer na hora" e passa a ser "estar autorizado antes de precisar".
+deixa de ser "aparecer na hora" e passa a ser "estar autorizado antes de precisar". A regra nivela
+o mercado: quem já oferece também vai ter de pedir autorização antes.
 
 ::: {.passos}
-[Empresa autoriza a oferta]{.passo} [→]{.seta} [24 horas]{.passo .espera} [→]{.seta}
-[Crédito aparece no Pix]{.passo}
+[**Hoje:** `{python} len(hab["sim"])` das `{python} n_of` ofertas registradas no benchmark exige habilitar; em
+`{python} len(hab["nao"])`, basta trocar a forma de pagamento; `{python} len(hab[None])` sem
+registro]{.hoje} [Empresa autoriza a oferta]{.passo} [→]{.seta} [24 horas]{.passo .espera}
+[→]{.seta} [Crédito aparece no Pix]{.passo} [**A partir de jul/2027:** todos]{.hoje}
 :::
 
 ::: {.excecoes}
@@ -48,13 +55,17 @@ empresas)
 ::: {.nota}
 Resolução BCB 603, de 23/10/2026, em vigor em 1º/07/2027 (art. 15-F: "a autorização produz efeito
 vinte e quatro horas após a manifestação de vontade do usuário pagador"). O cliente pode retirar a
-autorização a qualquer momento.
+autorização a qualquer momento. "Hoje": benchmark do time (dez/2026), entre as
+`{python} n_of` instituições com oferta para empresas que ele registra. Exige habilitar:
+`{python} ", ".join(hab["sim"])` (habilitar o BB Pay, só em lojas parceiras); não exigem:
+`{python} ", ".join(hab["nao"])`; sem registro: `{python} ", ".join(hab[None])`.
 :::
 
 ::: {.apresentador}
 Retomar o slide 7: a necessidade é imprevisível, e a regra pede preparo. A pergunta de desenho vira
 em que momento pedir a autorização: abertura de conta, contratação de outro crédito, uso frequente
-do Pix.
+do Pix. A vantagem competitiva passa a ser quem consegue a autorização antes, não quem tem a oferta
+na hora.
 :::
 
 ## Para o Banco Central, o MEI é quase pessoa física {#s13}

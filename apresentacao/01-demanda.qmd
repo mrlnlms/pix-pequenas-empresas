@@ -10,6 +10,7 @@ g5 = c5["g_porte"].dropna().iloc[-1]
 s8 = c8["serie"][ORDEM_PORTE].dropna(how="all").iloc[-1]
 c1 = capitulo(1)
 qr_cobranca = forma.loc["QRDN"]
+menu_pix = [b["nome"] for b in BENCH_OFERTA if b["menu_pix"]]
 ```
 
 ::: {.abertura}
@@ -161,7 +162,10 @@ pequenos negócios (Agência Sebrae).
 O QR Code de cobrança é `{python} fmt_pct(qr_cobranca["qtlanliq"], 0)` dos Pix entre empresas em
 quantidade, mas só `{python} fmt_pct(qr_cobranca["vllanliq"], 0)` do valor. O pagamento grande é
 digitado, e é nessa jornada, inclusive no gerenciador PJ e no internet banking, que o crédito teria
-de aparecer.
+de aparecer. Segundo o benchmark do time (dez/2026), quase todos oferecem o crédito só no momento
+de pagar, trocando a forma de pagamento; só `{python} len(menu_pix)` das
+`{python} len(BENCH_OFERTA)` ofertas registradas mostram a opção no menu Pix
+(`{python} " e ".join(menu_pix)`).
 :::
 
 ## Quase metade do Pix das empresas é dinheiro movido entre contas próprias, e foi descontado {#s05a .oculto}

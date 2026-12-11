@@ -22,7 +22,7 @@ procurada na origem. As marcadas como não verificáveis não devem ser usadas c
 
 | Afirmação | Fonte citada | Situação | O que as fontes públicas mostram |
 |---|---|---|---|
-| Taxas de 3,5% a 5,5% ao mês, conforme o rating do CNPJ | Nenhuma | **Não verificável** | Nenhum banco publica a taxa do crédito no Pix, e a faixa não foi encontrada |
+| Taxas de 3,5% a 5,5% ao mês, conforme o rating do CNPJ | Nenhuma | **Não verificável** | Nenhum banco publica a taxa do crédito no Pix. A faixa cabe nas faixas do benchmark do time (1,59% a 9,99%), cuja forma de obtenção não foi informada; a relação com o rating não foi encontrada |
 | Bancos tradicionais preferem linha própria para não travar o limite do cartão | Nenhuma | **Não verificável** | Nas páginas, os bancos usam empréstimo pessoal no PF e cartão ou conta garantida no PJ |
 | Só 44% conseguem formar reserva regularmente | Sebrae/PR | **Não verificável** | O número não aparece nas publicações do Sebrae encontradas |
 | Seguro prestamista pré-selecionado é proibido | CSMV Advogados | **Não verificável** | A venda casada é vedada em geral; a regra específica não foi encontrada |
@@ -81,11 +81,20 @@ Anexo A3 · lista de fontes com links · todas públicas; consultas de 10 e 11/1
 - Itaú. [Itaú Empresas, Pix](https://www.itau.com.br/empresas/pix); [Pix no cartão de crédito para empresas](https://blog.itau.com.br/empresas/pix-no-cartao-de-credito-para-empresas); [Pix com conta garantida](https://www.itau.com.br/relacoes-com-investidores/noticias/itau-empresas-e-o-primeiro-banco-a-oferecer-pix-para-pequenas-e-medias-empresas-utilizando-conta-garantida/?lang=en).
 - InfinitePay. [Pix Parcelado](https://www.infinitepay.io/pix-parcelado).
 - Sicredi. [Pix parcelado: como funciona](https://www.sicredi.com.br/site/blog/pix/pix-parcelado-como-funciona/).
+- Inter. [Pix Crédito](https://blog.inter.co/pix-credito/) (atualizado em 25/07/2025); [Pix](https://inter.co/pix/).
+- PagBank. [O que é e como funciona o Pix no Crédito](https://faq.pagbank.com.br/duvida/o-que-e-e-como-funciona-o-pix-com-pagamento-parcelado/3441).
+- Mercado Pago. [Como faço um Pix no crédito?](https://www.mercadopago.com.br/ajuda/envio-de-Pix-com-credito_31575).
 - Santander. [Pix para empresas](https://www.santander.com.br/empresas/pagamentos-e-recebimentos/pix).
 - Mobile Time, 03/08/2026. [BB e Pagaleve: parcelamento do Pix para empresas](https://www.mobiletime.com.br/terra-externa/03/08/2026/bb-parcelamento-pix/).
 - Let's Money. [Bradesco lança Pix parcelado fora do limite do cartão](https://www.letsmoney.com.br/pix/bradesco-lanca-pix-parcelado-fora-limite-cartao/); Canaltech, [mesmo tema](https://canaltech.com.br/mercado/bradesco-lanca-pix-parcelado-sem-depender-do-limite-do-cartao-de-credito/).
 - Times Brasil, 21/05/2025. [BTG Pactual lança Pix parcelado para empresas](https://timesbrasil.com.br/brasil/btg-pactual-lanca-pix-parcelado-para-empresas-com-debito-no-limite-do-cartao/).
 - Agência Brasil via O Povo, 04/12/2025. [Banco Central desiste de regular Pix Parcelado](https://www.opovo.com.br/noticias/economia/2025/12/04/apos-adiamentos-banco-central-desiste-de-regular-pix-parcelado.html).
+
+**Benchmark**
+
+- Benchmark do time, dezembro de 2026: telas dos apps de BB, Itaú, Bradesco, Santander, Nubank,
+  Inter, PagBank, BTG, Mercado Pago e InfinitePay, com condições, habilitação e onde a opção
+  aparece. Material interno, não publicado.
 
 **Pesquisas de mercado**
 

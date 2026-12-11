@@ -101,6 +101,13 @@ section.oculto {
   background: #257de0;
   color: white;
 }
+.passos .hoje {
+  background: #f3f3f3;
+  border-radius: 6px;
+  padding: 0.6em 0.9em;
+  max-width: 16em;
+  font-size: 0.9em;
+}
 .passos .seta {
   color: #9c9c9c;
   font-size: 1.4em;
