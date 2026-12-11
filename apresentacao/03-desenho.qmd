@@ -1,0 +1,164 @@
+---
+title: "Desenho: o que a regra e o risco impõem"
+---
+
+```{python}
+from _slides import *
+
+v12 = c12["v"]
+partes = {
+    "Devolvido": v12[["Devolvido integralmente", "Devolvido (parte devolvida)"]].sum(),
+    "Não devolvido: conta sem saldo": v12["Não devolvido: saldo insuficiente"],
+    "Não devolvido: outros motivos": v12.drop(["Devolvido integralmente", "Devolvido (parte devolvida)",
+                                              "Não devolvido: saldo insuficiente"]).sum(),
+}
+sh = pd.Series(partes) / v12.sum()
+```
+
+::: {.abertura}
+A partir de julho de 2027, a empresa precisa autorizar o crédito um dia antes de usar. Num golpe,
+as parcelas continuam.
+:::
+
+## A partir de julho de 2027, a empresa precisa autorizar o crédito um dia antes de usar {#s12}
+
+::: {.rotulo}
+Slide 12 · diagrama simples, sem dados: três passos e duas exceções
+:::
+
+Pela Resolução BCB 603, o banco só pode oferecer crédito durante o Pix a quem autorizou a oferta, e
+a autorização só vale 24 horas depois. Vale também para empresas. Somado ao slide 7, o produto
+deixa de ser "aparecer na hora" e passa a ser "estar autorizado antes de precisar".
+
+::: {.passos}
+[Empresa autoriza a oferta]{.passo} [→]{.seta} [24 horas]{.passo .espera} [→]{.seta}
+[Crédito aparece no Pix]{.passo}
+:::
+
+::: {.excecoes}
+::: {}
+Não pode no Pix agendado
+:::
+::: {}
+Não pode no Pix Automático (`{python} fmt_pct(forma.loc["AUTO", "vllanliq"], 1)` do valor entre
+empresas)
+:::
+:::
+
+::: {.nota}
+Resolução BCB 603, de 23/10/2026, em vigor em 1º/07/2027 (art. 15-F: "a autorização produz efeito
+vinte e quatro horas após a manifestação de vontade do usuário pagador"). O cliente pode retirar a
+autorização a qualquer momento.
+:::
+
+::: {.apresentador}
+Retomar o slide 7: a necessidade é imprevisível, e a regra pede preparo. A pergunta de desenho vira
+em que momento pedir a autorização: abertura de conta, contratação de outro crédito, uso frequente
+do Pix.
+:::
+
+## Para o Banco Central, o MEI é quase pessoa física {#s13}
+
+::: {.rotulo}
+Slide 13 · tabela com ✓ e ✗ · do consolidado (página Concorrência)
+:::
+
+As resoluções que acompanham a 603 valem para "pessoas naturais, inclusive empresários
+individuais", e o MEI é empresário individual. Um crédito no CNPJ do MEI tende a carregar as mesmas
+exigências de um crédito no CPF.
+
+| Regra | O que exige | Vale para empresas | Vale para o MEI |
+|---|---|:-:|:-:|
+| Res. BCB 603: crédito durante o Pix | Autorização prévia, que só vale 24 horas depois; valor devolvido abate o crédito; sem Pix Automático nem agendado | ✓ | ✓ |
+| Simulador obrigatório (603, art. 15-N) | Simulação antes de contratar, "nos aplicativos utilizados por pessoas naturais" | ✗ | a confirmar |
+| Res. BCB 601: painel de dívidas | Dívidas consolidadas; alerta quando as parcelas chegam a 40% da renda | ✗ | ✓ |
+| Res. BCB 602: ofertas ativas | O cliente escolhe de quais produtos aceita ofertas; sem escolha, o banco pode ofertar. Autorização prévia só para quem está em situação de atenção qualificada | ✗ | ✓ |
+
+::: {.nota}
+Resoluções BCB 601, 602 e 603, de 23/10/2026. Vigência: 601 e 603 em 1º/07/2027; 602 em
+31/03/2027. Atenção qualificada (602, art. 6º): renda insuficiente, fragilidade (idade,
+escolaridade), rotativo em 3 ou mais faturas em 6 meses ou atraso de 90 dias ou mais. Antes de
+apresentar: confirmar com o jurídico se o simulador obrigatório alcança o app do MEI.
+:::
+
+## Num golpe, o dinheiro raramente volta, e as parcelas continuam {#s14}
+
+::: {.rotulo}
+Slide 14 · figura `figuras/14-destino-contestado` · do consolidado (página Regra), sem o título
+interno · o número em destaque ao lado
+:::
+
+De cada R\$ 100 contestados como fraude e aceitos, só R\$ `{python} fmt_num(100 * sh["Devolvido"], 0)`
+voltaram a quem pagou. Em `{python} fmt_pct(sh["Não devolvido: conta sem saldo"], 0)` do valor, a
+conta que recebeu já estava vazia. Num Pix com crédito, quem cai no golpe segue pagando as parcelas.
+
+::: {.destaques}
+::: {}
+**`{python} fmt_pct(sh["Devolvido"], 0)`**
+do valor contestado e aceito voltou a quem pagou
+:::
+:::
+
+```{python}
+fig, ax = plt.subplots(figsize=(8, 1.5))
+esq = 0
+for (nome, x), cor in zip(sh.items(), [AZUL, VERMELHO, CINZA]):
+    ax.barh([0], [x], left=esq, color=cor, height=0.5)
+    ax.text(esq + x / 2, 0, fmt_pct(x, 0), ha="center", va="center", color="white", fontsize=11,
+            fontweight="bold")
+    ax.text(esq + x / 2, 0.36, nome, ha="center", va="bottom", fontsize=9, color=TEXTO_2)
+    esq += x
+ax.set_xlim(0, 1); ax.set_ylim(-0.3, 0.6)
+ax.axis("off")
+exportar(fig, "14-destino-contestado")
+```
+
+::: {.nota}
+Contestações aceitas pelo mecanismo especial de devolução (MED), sem recorte entre pessoas e
+empresas, de `{python} a12["periodo12"]`. A regra manda abater do crédito o valor devolvido, mas o
+valor devolvido é pouco. Fonte: BC, Estatísticas de Fraudes Pix.
+:::
+
+## Quantas fraudes são contestadas e aceitas a cada 100 mil Pix {#s14a .oculto}
+
+::: {.rotulo}
+Slide 14a · quando usar: "A fraude está aumentando?" · figura `figuras/14a-fraudes-por-100mil` ·
+capítulo 12, figura 1, sem ajuste
+:::
+
+`{python} fmt_num(a12["taxa12"], 1)` contestações aceitas a cada 100 mil Pix nos últimos 12 meses.
+
+```{python}
+exportar(c12["_figuras"]["fig-taxa"], "14a-fraudes-por-100mil")
+```
+
+::: {.nota}
+Sem recorte entre pessoas e empresas. Fonte: BC, Estatísticas de Fraudes Pix; BC, Estatísticas de
+Transações Pix.
+:::
+
+## Quatro caminhos para o desenho, à luz da regra e dos dados {#s15}
+
+::: {.rotulo}
+Slide 15 · tabela, terceira coluna em destaque · da tabela do consolidado (página Regra), com a
+coluna de diretriz
+:::
+
+Nossa leitura, a partir das ideias da síntese de discovery e dos dados reunidos aqui. Não é decisão
+de produto; são diretrizes para orientar a conversa.
+
+| Caminho | O que a regra e os dados mostram | Diretriz |
+|---|---|---|
+| Oferecer o parcelamento em todo Pix, não só quando falta saldo | A oferta só aparece para quem autorizou o crédito 24 horas antes | **Desenhar o momento de pedir a autorização: abertura de conta, contratação de outro crédito, uso frequente do Pix** |
+| Mostrar, na simulação, a vantagem contra o desconto à vista | A simulação com custo total já é exigida; nenhuma fonte mostra se o desconto à vista é comum entre empresas | **Confirmar se o desconto existe antes de fazer dele argumento** |
+| Oferecer a quem tem dinheiro aplicado, para não resgatar | Veio do aprendizado do produto PF. A Res. 602 permite a oferta ativa ao MEI que não a recusou; só quem está em situação de atenção qualificada depende de autorização prévia, e quem tem dinheiro aplicado dificilmente está nesse grupo | **Usar a oferta ativa a quem tem aplicação também para pedir a autorização do crédito no Pix** |
+| Primeira parcela em 30 dias | Só a InfinitePay publica carência entre os concorrentes PJ; o valor médio varia muito por setor | **Considerar como diferencial para quem compra estoque para revender** |
+
+::: {.nota}
+Os caminhos partem da síntese de discovery do time; as diretrizes são nossa leitura a partir da
+regra e dos dados. Regras: Resoluções BCB 602 (arts. 4º a 6º) e 603 (art. 15-F).
+:::
+
+::: {.apresentador}
+Apresentar como ponto de partida para a discussão, não como recomendação fechada.
+:::

@@ -1,0 +1,56 @@
+# Base de conteúdo da apresentação do Pix Parcelado PJ: um slide por seção, com texto, figura,
+# nota e fala do apresentador, para montar os slides no Figma. Os números vêm do relatório
+# consolidado (consolidado/_setup.py); as figuras, dos capítulos do livro ou adaptadas do
+# consolidado, e são exportadas em figuras/ (PNG e SVG). Uso interno: fora do site público.
+# Renderizar de dentro desta pasta: QUARTO_PYTHON=../.venv/bin/python quarto render
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Pix Parcelado PJ"
+  subtitle: "Base da apresentação"
+  language: pt
+  # Mesma navegação do consolidado: menu no topo; o título do livro leva à abertura.
+  navbar:
+    left:
+      - text: "Demanda"
+        href: 01-demanda.qmd
+      - text: "Competição"
+        href: 02-competicao.qmd
+      - text: "Desenho"
+        href: 03-desenho.qmd
+      - text: "Fecho"
+        href: 04-fecho.qmd
+      - text: "Anexo"
+        href: 05-anexo.qmd
+  chapters:
+    - index.qmd
+    - 01-demanda.qmd
+    - 02-competicao.qmd
+    - 03-desenho.qmd
+    - 04-fecho.qmd
+    - 05-anexo.qmd
+
+lang: pt-BR
+
+crossref:
+  chapters: false
+
+format:
+  html:
+    theme: cosmo
+    css: apresentacao.css
+    toc: false
+    number-sections: false
+    include-after-body: ../sintese/modo-slides.html
+    fig-column: page
+    fig-width: 8
+    fig-height: 4.2
+    fig-dpi: 150
+
+execute:
+  echo: false
+  warning: false
+
+jupyter: python3

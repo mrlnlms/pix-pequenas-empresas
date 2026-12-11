@@ -1,0 +1,125 @@
+/* O livro só copia para _book/ o CSS que está dentro da pasta do projeto. Este arquivo vai para
+   _book/ e importa de lá os estilos do livro dos dados abertos e da síntese, como o consolidado. */
+@import url("../../styles.css");
+@import url("../../sintese/sintese.css");
+
+/* Mesmos ajustes do consolidado/consolidado.css (ver lá o porquê). */
+body:not(.modo-slides) #quarto-document-content:not(.page-full) > .slide {
+  display: block;
+}
+body:not(.modo-slides) #slides-controles {
+  top: 4.6em;
+}
+.navbar .nav-link.active {
+  color: var(--bs-navbar-color) !important;
+}
+
+/* Cada seção é um slide: separação clara entre eles na leitura corrida. */
+body:not(.modo-slides) section.level2 {
+  border-top: 1px solid #e3e3e3;
+  padding-top: 0.6em;
+  margin-top: 2.4em;
+}
+
+/* Linha de identificação: número do slide, origem do visual e arquivo exportado. */
+.rotulo {
+  font-size: 0.8em;
+  color: #6b6b6b;
+  margin-bottom: 0.8em;
+}
+.rotulo code {
+  font-size: 0.95em;
+}
+
+/* Slide oculto: fica na apresentação, escondido, para responder perguntas. */
+section.oculto > h2::before {
+  content: "Oculto · ";
+  color: #9c9c9c;
+  font-weight: 400;
+}
+section.oculto {
+  background: #fafafa;
+}
+
+/* Números em destaque (o número grande do slide). */
+.destaques {
+  display: flex;
+  gap: 1.6em;
+  flex-wrap: wrap;
+  margin: 0.8em 0 1em;
+}
+.destaques > div {
+  flex: 1 1 12em;
+}
+.destaques strong:first-child {
+  display: block;
+  font-size: 2em;
+  line-height: 1.1;
+  color: #257de0;
+}
+
+/* Fala do apresentador: vai nas notas do slide, não na tela. */
+.apresentador {
+  border-left: 3px solid #f2a600;
+  background: #fff8ec;
+  padding: 0.5em 0.9em;
+  margin: 1em 0;
+  font-size: 0.92em;
+}
+.apresentador::before {
+  content: "Para o apresentador";
+  display: block;
+  font-weight: 600;
+  font-size: 0.85em;
+  color: #9a6a1f;
+}
+
+/* Caixas de texto (colunas da abertura, condições do fecho). */
+.caixa {
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  padding: 0.7em 0.9em;
+  height: 100%;
+}
+
+/* Diagrama de passos do slide 12. */
+.passos {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  flex-wrap: wrap;
+  margin: 1em 0;
+}
+.passos .passo {
+  border: 1px solid #257de0;
+  color: #257de0;
+  border-radius: 6px;
+  padding: 0.6em 0.9em;
+  font-weight: 600;
+}
+.passos .espera {
+  background: #257de0;
+  color: white;
+}
+.passos .seta {
+  color: #9c9c9c;
+  font-size: 1.4em;
+}
+.excecoes {
+  display: flex;
+  gap: 0.8em;
+  flex-wrap: wrap;
+}
+.excecoes > div {
+  background: #efefef;
+  border-radius: 6px;
+  padding: 0.5em 0.9em;
+}
+
+/* Cores da coluna "Para o MEI" (slide 8). */
+.sustentada { color: #2e7d32; font-weight: 600; }
+.fraca { color: #7a7a7a; font-weight: 600; }
+.a-medir { color: #b7791f; font-weight: 600; }
+
+/* Linha "sem oferta" da tabela de instituições (slide 9). */
+.sem-oferta { color: #8a8a8a; }

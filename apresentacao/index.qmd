@@ -1,0 +1,91 @@
+---
+title: "Pix Parcelado PJ: base da apresentação"
+subtitle: "Conteúdo de cada slide para montar no Figma"
+---
+
+```{python}
+from _slides import *
+```
+
+::: {.abertura}
+São 18 slides em três blocos (demanda, competição e desenho), com abertura, fecho e anexo. Cada
+seção desta página e das seguintes é um slide: o título (já é a conclusão), o texto que vai na
+tela, o visual, a nota de rodapé com fonte e ressalva e, quando houver, a fala do apresentador. Os
+slides marcados como **oculto** ficam escondidos na apresentação, logo depois do slide que
+complementam, para responder perguntas da plateia.
+:::
+
+::: {.nota}
+Os números são calculados a cada renderização, com os mesmos dados do livro dos dados abertos e do
+relatório consolidado (Pix até `{python} fmt_mes(a2["ultimo"])`). Cada figura é exportada em
+`apresentacao/figuras/` como PNG e SVG (texto editável no Figma); o nome do arquivo está na linha
+cinza de cada slide. O botão "Ver como slides" mostra uma seção por tela.
+:::
+
+## Pix Parcelado PJ: mercado, regras e dados públicos {#s01}
+
+::: {.rotulo}
+Slide 1 · Capa · só texto
+:::
+
+O que a desk research, os dados públicos e o levantamento do time mostram
+
+Rodapé: PUXE · dezembro de 2026
+
+## Três perguntas que guiaram a análise {#s02}
+
+::: {.rotulo}
+Slide 2 · só texto: três colunas e uma faixa de fontes embaixo
+:::
+
+:::: {.columns}
+::: {.column width="32%"}
+::: {.caixa}
+**Demanda**
+
+As empresas têm situações em que usariam esse crédito?
+:::
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="32%"}
+::: {.caixa}
+**Competição**
+
+Com o que o produto disputaria, e a CAIXA conseguiria competir?
+:::
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="32%"}
+::: {.caixa}
+**Desenho**
+
+O que a regra e o risco impõem ao produto?
+:::
+:::
+::::
+
+**Fontes:** desk research (regras e ofertas, consultas de 10 e 11/12/2026) · dados públicos (Banco
+Central, Receita, IBGE; Pix até `{python} fmt_mes(a2["ultimo"])`) · levantamento do time
+(Discovery, Matriz CSD, apresentação).
+
+::: {.nota}
+Os dados públicos não separam o MEI como pagador; os números descrevem o conjunto das empresas.
+:::
+
+## Há espaço, mas o MEI já tem atalhos e a regra pede preparo {#s03}
+
+::: {.rotulo}
+Slide 3 · só texto: uma linha por bloco, nas cores que se repetem nos divisores de seção
+:::
+
+- **Demanda:** metade das empresas paga via Pix todo mês, sobretudo a fornecedores, em valores que
+  cabem nos produtos que já existem. A necessidade não tem mês certo.
+- **Competição:** quase nenhum banco oferece crédito à empresa no Pix, mas o MEI já resolve pelo
+  CPF, pelo cartão ou pelo boleto a prazo.
+- **Desenho:** a partir de julho de 2027, a empresa precisa autorizar o crédito um dia antes de
+  usar. Num golpe, as parcelas continuam.
+
+**A pergunta:** o que um produto no CNPJ entregaria ao MEI que ele ainda não tem, e ele autorizaria
+o crédito antes de precisar?

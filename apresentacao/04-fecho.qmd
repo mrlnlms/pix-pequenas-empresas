@@ -1,0 +1,71 @@
+---
+title: "Fecho"
+---
+
+```{python}
+from _slides import *
+```
+
+::: {.abertura}
+Um Pix Parcelado no CNPJ faz sentido se entregar algo que o CPF não entrega e se a empresa
+autorizar o crédito antes de precisar. O que as fontes públicas não respondem fica para a pesquisa
+com usuários.
+:::
+
+## Duas condições para um Pix Parcelado no CNPJ fazer sentido {#s16}
+
+::: {.rotulo}
+Slide 16 · só texto: duas caixas lado a lado e uma linha de rodapé
+:::
+
+:::: {.columns}
+::: {.column width="49%"}
+::: {.caixa}
+**Entregar algo que o CPF não entrega**
+
+O MEI já parcela Pix no CPF, num crédito que cobre os valores entre empresas e custa menos que o
+cheque especial da empresa. Candidatos: separar as contas, pagar direto da conta PJ, limite próprio
+da empresa, formalidade diante do fornecedor.
+:::
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="49%"}
+::: {.caixa}
+**Ser autorizado antes de ser preciso**
+
+A regra exige autorização 24 horas antes, numa necessidade que não tem mês certo.
+:::
+:::
+::::
+
+Rodapé do slide: se nenhum ganho do CNPJ pesar para o MEI, o produto tende a fazer mais sentido
+para microempresas e empresas de pequeno porte, que não têm o atalho do CPF.
+
+## O que ainda precisa ser respondido {#s17}
+
+::: {.rotulo}
+Slide 17 · só texto
+:::
+
+- A empresa deixaria um crédito autorizado para usar quando precisasse?
+- Quando precisa de prazo para pagar o fornecedor, como o MEI resolve: boleto a prazo, cartão PJ,
+  cartão pessoal, Pix com crédito no CPF ou cheque especial?
+- Em nome de quem contrata o crédito usado na empresa, e por quê?
+- Qual foi o valor, e em que dia do mês, do último pagamento que gostaria de ter parcelado?
+- Como inicia o pagamento ao fornecedor, e por qual canal?
+- O fornecedor dá desconto à vista? Isso faria parcelar no banco?
+- Tem dinheiro aplicado e prefere não mexer nele para pagar a empresa?
+
+## Onde as fontes públicas param {#s18}
+
+::: {.rotulo}
+Slide 18 · só texto
+:::
+
+- Se existe demanda pelo produto.
+- Se donos de MEI já usam o Parcelar Pix PF para pagar empresas: só os dados internos da CAIXA
+  mostram.
+- Quanto custa de fato o crédito no Pix: nenhum banco publica; só simulando nos apps.
+- Quanto crédito já é contratado no Pix: o BC só passará a identificar essas operações depois de
+  julho de 2027.

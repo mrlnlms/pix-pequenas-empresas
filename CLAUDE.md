@@ -110,9 +110,10 @@ cada uma usa as anteriores.
 | `relatorio/` | `relatorio.html` | Relatório: desk + dados abertos |
 | `relatorio/` | `relatorio-final.html` | Relatório + material do time + hipóteses e perfis para a pesquisa com usuários |
 | `consolidado/` | `_book/index.html` | O relatório final reorganizado em 4 temas + pesquisa (livro Quarto; `_setup.py` concentra dados e constantes) |
+| `apresentacao/` | `_book/index.html` | Base de conteúdo dos slides (montados no Figma): um slide por seção, com texto, visual, nota e fala do apresentador. Números via `consolidado/_setup.py` (`_slides.py`); figuras do livro via `capitulo(n)["_figuras"]`; toda figura exportada em `figuras/` (PNG e SVG) |
 
 Renderizar: de dentro da pasta, `QUARTO_PYTHON=../.venv/bin/python quarto render <arquivo>.qmd`; no
-`consolidado/`, `quarto render` (saída em `_book/`). Os HTML gerados ficam fora do git.
+`consolidado/` e no `apresentacao/`, `quarto render` (saída em `_book/`). Os HTML gerados ficam fora do git.
 
 Publicação: só o livro dos dados abertos está no GitHub Pages
 (https://mrlnlms.github.io/pix-pequenas-empresas/, ramo `gh-pages`). Os documentos desta seção

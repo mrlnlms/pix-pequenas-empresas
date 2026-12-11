@@ -1,0 +1,64 @@
+---
+title: "Anexo"
+---
+
+```{python}
+from _slides import *
+```
+
+::: {.abertura}
+Verificação das fontes do levantamento do time, método e fontes, e onde estão os documentos
+completos.
+:::
+
+## Verificação das fontes do levantamento do time {#a1}
+
+::: {.rotulo}
+Anexo A1 · tabela · resumo da verificação completa no documento do levantamento do time
+(discovery/)
+:::
+
+| Afirmação | Fonte original | O que se confirmou |
+|---|---|---|
+| Taxas de 3,5% a 5,5% ao mês, conforme o rating do CNPJ | Não citada | Sem fonte: nenhum banco publica a taxa, e a faixa não foi encontrada |
+| Queda de 7,4% do boleto | NuvemCommerce | É a queda das vendas por boleto em lojas da Nuvemshop, não do pagamento entre empresas |
+| 52% dos vendedores e fornecedores dão desconto para Pix à vista | NuvemCommerce | São lojistas on-line dando desconto ao consumidor |
+| 61% dos empreendedores pagam despesas da empresa com a conta pessoal | Sebrae | Confirmado (2025, 6.250 entrevistas) |
+| 59% dos MEIs preferem o Pix para pagar fornecedor | Sebrae | Confirmado; 46% nas microempresas e 38% nas de pequeno porte |
+| "60% entre MEIs" usam a conta pessoal | Sebrae | O 60% é o índice geral de 2023, não o do MEI |
+| Só 44% conseguem formar reserva regularmente | Sebrae/PR | Não encontrado nas fontes do Sebrae |
+| Pelas Res. 601 a 603, todas as instituições exibem simulação antes da senha | Não citada | O simulador da 603 é exigido nos aplicativos de pessoas naturais, a partir de julho de 2027 |
+| Sem regulação específica; o BC desistiu de regular em 2025 | Agência Brasil, IstoÉ Dinheiro | Desatualizada: a Res. 603, de 23/10/2026, regula a oferta a partir de 1º/07/2027 |
+
+::: {.nota}
+Verificação completa, afirmação por afirmação: documento do levantamento do time
+(`discovery/discovery.html`).
+:::
+
+## Método e fontes {#a2}
+
+::: {.rotulo}
+Anexo A2 · só texto
+:::
+
+- **Dados públicos.** Banco Central: Pix por município, por CNAE e porte do recebedor, estatísticas
+  de transações e de fraudes (até `{python} fmt_mes(a2["ultimo"])`); taxas de juros por modalidade e
+  instituição; SCR.data; estatísticas de meios de pagamento. Receita Federal: CNPJ. IBGE: população.
+  Valores ao longo do tempo corrigidos pelo IPCA.
+- **Desk research.** Páginas das instituições, imprensa e Resoluções BCB 601, 602 e 603, consultadas
+  em 10 e 11/12/2026.
+- **Levantamento do time.** Discovery Estruturado, Matriz CSD e apresentação, checados contra as
+  fontes originais.
+- **Limite central.** Os dados públicos não separam o MEI como pagador: os números descrevem o
+  conjunto das empresas, e o MEI aparece só do lado de quem recebe.
+
+## Onde está o material completo {#a3}
+
+::: {.rotulo}
+Anexo A3 · só texto · locais internos
+:::
+
+- Análise de dados abertos: [Pix e pequenas empresas](https://mrlnlms.github.io/pix-pequenas-empresas/).
+- Relatório consolidado: [consolidado/\_book/index.html](../../consolidado/_book/index.html).
+- Desk research: [desk/desk-research.html](../../desk/desk-research.html).
+- Levantamento do time, verificado: [discovery/discovery.html](../../discovery/discovery.html).

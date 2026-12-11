@@ -44,3 +44,8 @@ __pycache__/
 # Relatório consolidado (consolidado/): livro gerado
 /consolidado/_book/
 /consolidado/.quarto/
+
+# Base da apresentação (apresentacao/): livro e figuras exportadas para o Figma são gerados
+/apresentacao/_book/
+/apresentacao/.quarto/
+/apresentacao/figuras/

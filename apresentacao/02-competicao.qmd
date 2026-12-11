@@ -1,0 +1,160 @@
+---
+title: "Competição: com o que o produto disputa"
+---
+
+```{python}
+from _slides import *
+
+caixa = cx["taxa_mes"]
+```
+
+::: {.abertura}
+Quase nenhum banco oferece crédito à empresa no Pix, mas o MEI já resolve pelo CPF, pelo cartão ou
+pelo boleto a prazo.
+:::
+
+## Quase nenhum banco oferece crédito à empresa no momento do Pix {#s09}
+
+::: {.rotulo}
+Slide 9 · tabela · do consolidado (página Espaço), com a linha "sem oferta" · nomes em texto, sem
+logotipos
+:::
+
+Só seis instituições emprestam à empresa durante o Pix, todas com ofertas de 2024 a 2026. Entre os
+cinco maiores bancos de varejo, só o Itaú parcela um Pix avulso da empresa. A CAIXA oferece o
+Parcelar Pix só a pessoas físicas.
+
+| Instituição | Como funciona para a empresa |
+|---|---|
+| Nubank | Limite do cartão PJ; Pix no crédito até R\$ `{python} fmt_num(NUBANK_PJ_TETO / 1e3, 0)` mil por ciclo de fatura |
+| BTG Pactual | Limite do cartão PJ; parcela Pix e boleto na fatura |
+| Itaú | Parcelamento próprio para pagar fornecedor; Pix com a conta garantida |
+| InfinitePay | Limite próprio, sem cartão; 1ª parcela em até 30 dias |
+| Sicredi | Limite de crédito pré-aprovado |
+| Banco do Brasil | Só no checkout de lojas parceiras da Pagaleve, em até 60 vezes |
+| [Santander, Bradesco, CAIXA]{.sem-oferta} | [Sem oferta para o pagador PJ]{.sem-oferta} |
+
+::: {.nota}
+Páginas das instituições e imprensa, consultadas em dezembro de 2026. O levantamento do time cita
+também o Inter e uma linha do BB para empresas, não confirmadas nas páginas oficiais.
+:::
+
+::: {.apresentador}
+Este slide soa como oportunidade. O próximo complica.
+:::
+
+## Mas o MEI já tem como resolver {#s10}
+
+::: {.rotulo}
+Slide 10 · três colunas com o número em destaque · minigráfico `figuras/10-boleto-ted-cheque` na
+coluna do boleto · do consolidado (página Concorrência), reduzido
+:::
+
+::: {.destaques}
+::: {}
+**`{python} fmt_pct(SEBRAE_CONTA_PESSOAL, 0)`**
+**Pela conta pessoal.** Dos donos de pequenos negócios pagam despesas da empresa pela conta pessoal,
+e a CAIXA já oferece o Parcelar Pix no CPF.
+:::
+::: {}
+**`{python} fmt_pct(cart_micro, 0)`**
+**Pelo cartão PJ.** É o crédito imediato mais usado pelas microempresas
+(`{python} fmt_pct(cart_micro, 0)` do saldo de crédito delas) e está por trás dos produtos do
+Nubank e do BTG.
+:::
+::: {}
+**`{python} fmt_pct(QIVE_BOLETO, 0)`**
+**Pelo boleto a prazo.** É `{python} fmt_pct(QIVE_BOLETO, 0)` dos pagamentos nas notas fiscais
+entre empresas, contra `{python} fmt_pct(QIVE_PIX, 0)` do Pix.
+:::
+:::
+
+```{python}
+cores3 = {"Boleto": AZUL, "TED": LARANJA, "Cheque": VERDE_AGUA}
+fig, ax = plt.subplots(figsize=(4, 2.2))
+for i, c in cores3.items():
+    ax.plot(ind.index, ind[i], color=c, linewidth=1.6)
+    ax.annotate(f"{i} {fmt_num(ind[i].iloc[-1], 0)}", (ind.index[-1], ind[i].iloc[-1]),
+                xytext=(4, 0), textcoords="offset points", va="center", fontsize=8, color=c)
+ax.axhline(100, color="#bdbdbd", linewidth=0.8)
+ax.set_ylim(0, max(ind.max().max(), 100) * 1.15)
+ax.set_xticks([ind.index[0], ind.index[-1]],
+              [str(ind.index[0].year), str(ind.index[-1].year)])
+ax.set_yticks([])
+for lado in ("left", "top", "right"):
+    ax.spines[lado].set_visible(False)
+ax.grid(False)
+ax.set_title("Quantidade em 12 meses (2019 = 100)", fontsize=8, color=TEXTO_2, loc="left")
+exportar(fig, "10-boleto-ted-cheque")
+```
+
+::: {.nota}
+Sebrae, Hábitos Financeiros dos Pequenos Negócios 2025; BC, SCR.data; Qive, Panorama do Contas a
+Pagar 2026 (notas fiscais de janeiro a 15 de agosto); BC, Estatísticas de Meios de Pagamento, até
+`{python} fmt_mes(ult11)`. A série do BC não separa boletos pagos por empresas.
+:::
+
+::: {.apresentador}
+É aqui que entra o CPF. Vale dizer explicitamente que não era premissa do projeto e apareceu nas
+fontes.
+:::
+
+## Na CAIXA, o crédito pessoal custa um quarto do cheque especial da empresa {#s11}
+
+::: {.rotulo}
+Slide 11 · figura `figuras/11-taxas-caixa` · do consolidado (página Concorrência), só as quatro
+modalidades do roteiro
+:::
+
+O crédito pessoal da CAIXA sai a `{python} fmt_num(caixa[PESSOAL], 2)`% ao mês; o cheque especial
+PJ, a `{python} fmt_num(caixa[CHEQUE], 2)`%, entre os mais caros do mercado. O capital de giro é
+mais barato (`{python} fmt_num(caixa[GIRO], 2)`%), mas precisa ser contratado antes. O cartão PJ não
+tem taxa publicada.
+
+```{python}
+linhas = [(GIRO, "Capital de giro PJ"), (PESSOAL, "Crédito pessoal PF"),
+          (CARTAO, "Cartão parcelado PF"), (CHEQUE, "Cheque especial PJ")]
+fig, ax = plt.subplots(figsize=(8, 3.2))
+n = len(linhas)
+for i, (m, nome) in enumerate(linhas):
+    yy = n - i
+    ax.plot([rs.loc[m, "25%"], rs.loc[m, "75%"]], [yy, yy], color="#d6d6d6", linewidth=10,
+            solid_capstyle="butt", zorder=1)
+    ax.plot([med(m)] * 2, [yy - 0.22, yy + 0.22], color=TEXTO_2, linewidth=1.5, zorder=2)
+    ax.scatter([caixa[m]], [yy], color=VERMELHO, s=50, zorder=3)
+    ax.annotate(f"CAIXA {fmt_num(caixa[m], 2)}%", (caixa[m], yy), xytext=(0, 9),
+                textcoords="offset points", ha="center", fontsize=8.5, color=VERMELHO)
+ax.set_yticks(list(range(n, 0, -1)), [l[1] for l in linhas])
+ax.set_ylim(0.4, n + 0.7)
+ax.set_xlim(0, 20)
+ax.set_xticks(range(0, 21, 5))
+ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"{fmt_num(v, 0)}%"))
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+ax.set_xlabel("Taxa de juros ao mês (barra: metade central dos bancos; traço: mediana)")
+exportar(fig, "11-taxas-caixa")
+```
+
+::: {.nota}
+Taxas prefixadas da semana de `{python} a9["periodo_janela"]`. O BC não informa em que modalidade o
+Parcelar Pix é registrado. As medianas misturam todos os portes e tendem a subestimar o preço para
+o pequeno. Fonte: BC, Taxas de juros por modalidade e instituição.
+:::
+
+## Como o preço das alternativas evoluiu {#s11a .oculto}
+
+::: {.rotulo}
+Slide 11a · quando usar: "O preço do crédito está subindo?" · figura `figuras/11a-taxas-evolucao`
+· capítulo 9, figura 2, sem ajuste
+:::
+
+Mediana entre os bancos da taxa ao mês, por modalidade, desde 2020.
+
+```{python}
+exportar(c9["_figuras"]["fig-evo"], "11a-taxas-evolucao")
+```
+
+::: {.nota}
+Uma semana por mês; medianas de todos os portes. Fonte: BC, Taxas de juros por modalidade e
+instituição.
+:::
