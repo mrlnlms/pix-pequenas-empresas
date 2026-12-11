@@ -7,32 +7,40 @@ from _slides import *
 ```
 
 ::: {.abertura}
-Verificação das fontes do levantamento do time, método e a lista completa de referências, com
+Afirmações em circulação conferidas na fonte, método e a lista completa de referências, com
 links.
 :::
 
-## Verificação das fontes do levantamento do time {#a1}
+## Afirmações em circulação, conferidas na fonte {#a1}
 
 ::: {.rotulo}
-Anexo A1 · tabela
+Anexo A1 · tabela, coluna "Situação" em destaque
 :::
 
-| Afirmação | Fonte original | O que se confirmou |
-|---|---|---|
-| Taxas de 3,5% a 5,5% ao mês, conforme o rating do CNPJ | Não citada | Sem fonte: nenhum banco publica a taxa, e a faixa não foi encontrada |
-| Queda de 7,4% do boleto | NuvemCommerce | É a queda das vendas por boleto em lojas da Nuvemshop, não do pagamento entre empresas |
-| 52% dos vendedores e fornecedores dão desconto para Pix à vista | NuvemCommerce | São lojistas on-line dando desconto ao consumidor |
-| 61% dos empreendedores pagam despesas da empresa com a conta pessoal | Sebrae | Confirmado (2025, 6.250 entrevistas) |
-| 59% dos MEIs preferem o Pix para pagar fornecedor | Sebrae | Confirmado; 46% nas microempresas e 38% nas de pequeno porte |
-| "60% entre MEIs" usam a conta pessoal | Sebrae | O 60% é o índice geral de 2023, não o do MEI |
-| Só 44% conseguem formar reserva regularmente | Sebrae/PR | Não encontrado nas fontes do Sebrae |
-| Pelas Res. 601 a 603, todas as instituições exibem simulação antes da senha | Não citada | O simulador da 603 é exigido nos aplicativos de pessoas naturais, a partir de julho de 2027 |
-| Sem regulação específica; o BC desistiu de regular em 2025 | Agência Brasil, IstoÉ Dinheiro | Desatualizada: a Res. 603, de 23/10/2026, regula a oferta a partir de 1º/07/2027 |
+Afirmações que circulam no material interno do projeto. Material interno não é fonte: cada uma foi
+procurada na origem. As marcadas como não verificáveis não devem ser usadas como dado.
+
+| Afirmação | Fonte citada | Situação | O que as fontes públicas mostram |
+|---|---|---|---|
+| Taxas de 3,5% a 5,5% ao mês, conforme o rating do CNPJ | Nenhuma | **Não verificável** | Nenhum banco publica a taxa do crédito no Pix, e a faixa não foi encontrada |
+| Bancos tradicionais preferem linha própria para não travar o limite do cartão | Nenhuma | **Não verificável** | Nas páginas, os bancos usam empréstimo pessoal no PF e cartão ou conta garantida no PJ |
+| Só 44% conseguem formar reserva regularmente | Sebrae/PR | **Não verificável** | O número não aparece nas publicações do Sebrae encontradas |
+| Seguro prestamista pré-selecionado é proibido | CSMV Advogados | **Não verificável** | A venda casada é vedada em geral; a regra específica não foi encontrada |
+| O empresário parcela para não mexer no dinheiro aplicado | Produto PF da CAIXA | **Não verificável** | Experiência interna da CAIXA com o produto PF, não pública; para empresas, é hipótese |
+| Desconto de 1% a 10% para pagamento à vista entre empresas | Antecipa Fácil, Shakers | **Não verificável** | Fontes comerciais, sem pesquisa por trás; a faixa muda conforme o documento |
+| "60% entre MEIs" pagam a empresa pela conta pessoal | Sebrae | **Fora de contexto** | O 60% é o índice geral de 2023, não o do MEI; em 2025, 61% no geral |
+| Queda de 7,4% do boleto | NuvemCommerce | **Fora de contexto** | É a queda das vendas por boleto em lojas on-line, não do pagamento entre empresas |
+| 52% dos vendedores e fornecedores dão desconto para Pix à vista | NuvemCommerce | **Fora de contexto** | São lojistas on-line dando desconto ao consumidor |
+| Prazos de 12x a 18x, até 24x | Páginas dos bancos | **Fora de contexto** | São números de pessoa física; para empresas, nenhum banco publica o número de parcelas |
+| Pelas Res. 601 a 603, todas as instituições exibem simulação antes da senha | Nenhuma | **Exagerada** | O simulador da 603 é exigido nos aplicativos de pessoas naturais, a partir de julho de 2027 |
+| Sem regulação específica; o BC desistiu de regular em 2025 | Agência Brasil, IstoÉ Dinheiro | **Desatualizada** | A Res. 603, de 23/10/2026, regula a oferta a partir de 1º/07/2027 |
+| 61% dos empreendedores pagam despesas da empresa com a conta pessoal | Sebrae | **Confirmada** | Hábitos Financeiros dos Pequenos Negócios 2025, 6.250 entrevistas |
+| 59% dos MEIs preferem o Pix para pagar fornecedor | Sebrae | **Confirmada** | 46% nas microempresas e 38% nas de pequeno porte |
 
 ::: {.nota}
-Fontes da verificação: Sebrae, Hábitos Financeiros dos Pequenos Negócios 2025 e pesquisa sobre
-meios de pagamento (Agência Sebrae); E-Commerce Brasil (dados da NuvemCommerce); Resolução BCB 603;
-Agência Brasil, 04/12/2025. Links no anexo A3.
+Fontes da conferência: Sebrae, Hábitos Financeiros dos Pequenos Negócios 2025 e pesquisa sobre
+meios de pagamento (Agência Sebrae); E-Commerce Brasil (dados da NuvemCommerce); páginas das
+instituições; Resolução BCB 603; Agência Brasil, 04/12/2025. Links no anexo A3.
 :::
 
 ## Método e fontes {#a2}
@@ -45,10 +53,11 @@ Anexo A2 · só texto
   de transações e de fraudes (até `{python} fmt_mes(a2["ultimo"])`); taxas de juros por modalidade e
   instituição; SCR.data; estatísticas de meios de pagamento. Receita Federal: CNPJ. IBGE: população.
   Valores ao longo do tempo corrigidos pelo IPCA.
-- **Desk research.** Páginas das instituições, imprensa e Resoluções BCB 601, 602 e 603, consultadas
-  em 10 e 11/12/2026.
-- **Levantamento do time.** Discovery Estruturado, Matriz CSD e apresentação, checados contra as
-  fontes originais.
+- **Mercado e regras.** Páginas das instituições, imprensa e Resoluções BCB 601, 602 e 603,
+  consultadas em 10 e 11/12/2026.
+- **Material interno do projeto** (Discovery, Matriz CSD, apresentação e briefing). Não é fonte:
+  serviu como lista de hipóteses e de afirmações a conferir. O que se confirmou aparece citado pela
+  fonte original; o que não se confirmou está no anexo A1.
 - **Limite central.** Os dados públicos não separam o MEI como pagador: os números descrevem o
   conjunto das empresas, e o MEI aparece só do lado de quem recebe.
 

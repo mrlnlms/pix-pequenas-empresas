@@ -30,7 +30,7 @@ o deck não tem acesso aos documentos internos. O botão "Ver como slides" mostr
 Slide 1 · Capa · só texto
 :::
 
-O que a desk research, os dados públicos e o levantamento do time mostram
+O que as regras, as ofertas do mercado e os dados públicos mostram
 
 Rodapé: PUXE · dezembro de 2026
 
@@ -70,8 +70,8 @@ O que a regra e o risco impõem ao produto?
 
 **Fontes:** regras e ofertas (resoluções do Banco Central, páginas das instituições e imprensa,
 consultadas em 10 e 11/12/2026) · dados públicos (Banco Central, Receita Federal, IBGE; Pix até
-`{python} fmt_mes(a2["ultimo"])`) · pesquisas de mercado (Sebrae, Qive) · levantamento do time
-(Discovery, Matriz CSD e apresentação), checado contra as fontes originais.
+`{python} fmt_mes(a2["ultimo"])`) · pesquisas de mercado (Sebrae, Qive). O material interno do projeto serviu só como ponto de
+partida: cada afirmação dele foi conferida na origem (anexo A1).
 
 ::: {.nota}
 Os dados públicos não separam o MEI como pagador; os números descrevem o conjunto das empresas.

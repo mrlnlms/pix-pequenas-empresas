@@ -144,19 +144,19 @@ Slide 15 · tabela, terceira coluna em destaque · da tabela do consolidado (pá
 coluna de diretriz
 :::
 
-Nossa leitura, a partir das ideias da síntese de discovery e dos dados reunidos aqui. Não é decisão
-de produto; são diretrizes para orientar a conversa.
+Quatro ideias de produto em discussão no projeto, sem fonte externa, confrontadas com a regra e os
+dados. Não é decisão de produto; são diretrizes para orientar a conversa.
 
-| Caminho | O que a regra e os dados mostram | Diretriz |
+| Ideia | O que a regra e os dados mostram | Diretriz |
 |---|---|---|
 | Oferecer o parcelamento em todo Pix, não só quando falta saldo | A oferta só aparece para quem autorizou o crédito 24 horas antes | **Desenhar o momento de pedir a autorização: abertura de conta, contratação de outro crédito, uso frequente do Pix** |
 | Mostrar, na simulação, a vantagem contra o desconto à vista | A simulação com custo total já é exigida; nenhuma fonte mostra se o desconto à vista é comum entre empresas | **Confirmar se o desconto existe antes de fazer dele argumento** |
-| Oferecer a quem tem dinheiro aplicado, para não resgatar | Veio do aprendizado do produto PF. A Res. 602 permite a oferta ativa ao MEI que não a recusou; só quem está em situação de atenção qualificada depende de autorização prévia, e quem tem dinheiro aplicado dificilmente está nesse grupo | **Usar a oferta ativa a quem tem aplicação também para pedir a autorização do crédito no Pix** |
+| Oferecer a quem tem dinheiro aplicado, para não resgatar | Vem da experiência da CAIXA com o produto PF (informação interna, não pública). A Res. 602 permite a oferta ativa ao MEI que não a recusou; só quem está em situação de atenção qualificada depende de autorização prévia, e quem tem dinheiro aplicado dificilmente está nesse grupo | **Usar a oferta ativa a quem tem aplicação também para pedir a autorização do crédito no Pix** |
 | Primeira parcela em 30 dias | Só a InfinitePay publica carência entre os concorrentes PJ; o valor médio varia muito por setor | **Considerar como diferencial para quem compra estoque para revender** |
 
 ::: {.nota}
-Os caminhos partem da síntese de discovery do time; as diretrizes são nossa leitura a partir da
-regra e dos dados. Fontes: Resoluções BCB 602 (arts. 4º a 6º) e 603 (art. 15-F); InfinitePay,
+As ideias vêm do material interno do projeto e não têm fonte externa; as diretrizes são nossa
+leitura a partir da regra e dos dados. Fontes: Resoluções BCB 602 (arts. 4º a 6º) e 603 (art. 15-F); InfinitePay,
 página do Pix Parcelado (carência); BC, Pix por CNAE e porte do recebedor (valor por setor).
 :::
 
