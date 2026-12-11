@@ -118,7 +118,9 @@ Renderizar: de dentro da pasta, `QUARTO_PYTHON=../.venv/bin/python quarto render
 Publicação: só o livro dos dados abertos está no GitHub Pages
 (https://mrlnlms.github.io/pix-pequenas-empresas/, ramo `gh-pages`). Os documentos desta seção
 ficaram publicados de 11/12/2026 até a retirada no mesmo dia (commit `1f42648` em `gh-pages`) e
-são de uso interno: não publicar sem pedido explícito. `docs/` (PDFs do time, briefing, plano)
+são de uso interno: não publicar sem pedido explícito. Exceção em vigor: `apresentacao/_book/` (e `sintese/sintese.css`, que o estilo dele importa)
+está publicado temporariamente desde 11/12/2026, a pedido (commit `6941f49` em `gh-pages`); para tirar do ar,
+remover as duas pastas do `gh-pages`, como no `1f42648`. `docs/` (PDFs do time, briefing, plano)
 nunca vai para o repositório nem para o site.
 
 ## Convenções de análise
