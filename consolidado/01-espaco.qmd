@@ -1,0 +1,82 @@
+---
+title: "Há espaço: muitas empresas pagam via Pix, quase ninguém empresta nesse momento"
+---
+
+```{python}
+from _setup import *
+```
+
+::: {.abertura}
+Cerca de `{python} fmt_num(a2["pag_ult"] / 1e6, 1)` milhões de empresas pagam via Pix todo mês, e os
+valores que elas trocam entre si cabem nos produtos de crédito no Pix que já existem. Do lado da
+oferta, só seis instituições emprestam à empresa no momento do Pix, e a CAIXA não está entre elas.
+:::
+
+## Muitas empresas pagam via Pix; quase nenhum banco oferece crédito nesse momento
+
+Em `{python} fmt_mes(a2["ultimo"])`, `{python} fmt_num(a2["pag_ult"] / 1e6, 1)` milhões de empresas
+pagaram ao menos um Pix, `{python} fmt_pct(a2["pag_ult"] / a2["pag_ano_ant"] - 1, 0)` a mais que um
+ano antes. Do outro lado, só seis instituições oferecem crédito à empresa no momento do Pix, e entre
+os cinco maiores bancos de varejo, só o Itaú parcela um Pix avulso do pagador PJ.
+
+| Instituição | Como funciona para a empresa |
+|---|---|
+| Nubank | Limite do cartão PJ; Pix no crédito até R\$ 15 mil por ciclo de fatura |
+| BTG Pactual | Limite do cartão PJ; parcela Pix e boleto na fatura |
+| Itaú | Parcelamento próprio para pagar fornecedor; Pix com a conta garantida |
+| InfinitePay | Limite próprio, sem cartão; 1ª parcela em até 30 dias |
+| Sicredi | Limite de crédito pré-aprovado |
+| Banco do Brasil | Só no checkout de lojas parceiras da Pagaleve, em até 60 vezes |
+
+Nenhuma oferta para o pagador PJ foi encontrada no Santander, no Bradesco e na própria CAIXA, que
+oferece o Parcelar Pix só a pessoas físicas. As ofertas são recentes, de 2024 a 2026. O
+levantamento do time lista também o Inter e um BB com linha própria para empresas; nas páginas
+oficiais, o BB só parcela para empresas no checkout da Pagaleve, e a oferta do Inter para empresas
+não foi confirmada.
+
+::: {.nota}
+Os dados não mostram quem gostaria de parcelar, só quem paga via Pix. Ofertas: páginas das
+instituições e imprensa, consultadas em dezembro de 2026. Detalhes no
+[capítulo 2](https://mrlnlms.github.io/pix-pequenas-empresas/analises/02-empresas-pagando.html).
+:::
+
+## Os valores entre empresas cabem nos produtos que já existem
+
+```{python}
+fig, ax = plt.subplots(figsize=(8, 3.6))
+y = list(range(len(tk)))[::-1]
+ax.axvspan(PARCELAR_PIX["min"], PARCELAR_PIX["max"], color="#e8f1fc", zorder=0)
+ax.text(PARCELAR_PIX["min"] * 1.08, len(tk) - 0.42,
+        f"Parcelar Pix CAIXA (PF): R\\$ {fmt_num(PARCELAR_PIX['min'], 0)} a "
+        f"R\\$ {fmt_num(PARCELAR_PIX['max'] / 1e3, 0)} mil", ha="left", va="center", fontsize=8.5,
+        color=AZUL)
+ax.axvline(NUBANK_PJ_TETO, color=LARANJA, linewidth=1.2, linestyle="--", zorder=1)
+ax.text(NUBANK_PJ_TETO * 1.06, -0.45, "teto do Pix no crédito\nNubank PJ: R\\$ 15 mil",
+        fontsize=8, color=LARANJA, va="bottom")
+ax.barh(y, tk.values, color=AZUL, height=0.55, zorder=2)
+for yy, v in zip(y, tk.values):
+    ax.text(v * 1.08, yy, f"R\\$ {fmt_num(v, 0)}", va="center", fontsize=9, color=TEXTO)
+ax.set_xscale("log")
+ax.set_xlim(100, 150_000)
+ax.set_ylim(-0.6, len(tk) - 0.1)
+ax.set_yticks(y, ["MEI", "Microempresa", "Pequeno porte", "Médias e grandes"])
+ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"R\\$ {fmt_num(v, 0)}"))
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+ax.set_xlabel("Valor médio de um Pix recebido de outra empresa (escala logarítmica)")
+titulo_fig(fig, "O Pix médio entre empresas cabe no Parcelar Pix e no teto do Nubank PJ")
+mostrar(fig)
+```
+
+O Pix médio de uma empresa para outra vai de R\$ `{python} fmt_num(tk.min(), 0)`, quando quem recebe
+é um MEI, a R\$ `{python} fmt_num(tk.max(), 0)`, quando é uma empresa média ou grande. Por setor,
+chega a R\$ `{python} fmt_num(tk_setor.max(), 0)` (`{python} tk_setor.idxmax().lower()`). Todos
+cabem na faixa do Parcelar Pix e abaixo do teto do Nubank PJ. O MEI recebe
+`{python} fmt_pct(porte_b2b.loc["MEI", "qtlanliq"], 0)` dos Pix entre empresas, mas só
+`{python} fmt_pct(porte_b2b.loc["MEI", "vllanliq"], 0)` do valor: o grosso vai para empresas médias
+e grandes, provavelmente onde o MEI compra.
+
+::: {.nota}
+São médias do lado de quem recebe; o lado de quem paga não é público, e a cauda de valores altos não
+aparece. Detalhes no [capítulo 3](https://mrlnlms.github.io/pix-pequenas-empresas/analises/03-valor-tipico.html).
+:::

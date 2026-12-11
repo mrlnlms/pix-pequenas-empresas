@@ -1,0 +1,22 @@
+# Cruzamento entre a desk research (desk/) e a análise de dados abertos (livro): projeto Quarto
+# próprio, fora do livro e do site público, no mesmo padrão de sintese/ e desk/.
+# Renderizar de dentro desta pasta: QUARTO_PYTHON=../.venv/bin/python quarto render cruzamento.qmd
+project:
+  type: default
+
+format:
+  html:
+    theme: cosmo
+    css: [../styles.css, ../sintese/sintese.css]
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+    toc-title: "Seções"
+    number-sections: true
+    fig-column: page
+
+execute:
+  echo: false
+  warning: false
+
+jupyter: python3

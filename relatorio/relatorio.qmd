@@ -1,0 +1,408 @@
+---
+title: "Pix Parcelado PJ: o mercado, as regras e os dados públicos"
+lang: pt-BR
+---
+
+```{python}
+import sys
+import textwrap
+sys.path.insert(0, "../analises")
+sys.path.insert(0, "../cruzamento")
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
+import pandas as pd
+from _achados import PARCELAR_PIX, cap01, cap02, cap03, cap06, cap07, cap09, cap11, cap12
+from _comum import (fmt_mes, fmt_num, fmt_pct, eixo_anos, rotular_fins, AZUL, LARANJA, CINZA,
+                    VERDE_AGUA, VERMELHO, TEXTO, TEXTO_2, MESES_PT, ORDEM_PORTE)
+from _capitulos import capitulo  # roda o código do próprio capítulo (cruzamento/_capitulos.py)
+
+a1, a2, a3, a6, a7 = cap01(), cap02(), cap03(), cap06(), cap07()
+a9, a11, a12 = cap09(), cap11(), cap12()
+c3, c7, c8, c9, c12 = capitulo(3), capitulo(7), capitulo(8), capitulo(9), capitulo(12)
+
+# Fatos da desk research (desk/desk-research.qmd), consultas de 10 e 11/12/2026
+NUBANK_PJ_TETO = 15_000      # teto do Pix no crédito na conta Nu Empresas, por ciclo de fatura
+PAGALEVE_TAXA = 2.5          # BB + Pagaleve para PJ: "a partir de 2,5% ao mês"
+DAS_MEI = (82.05, 87.05)     # DAS-MEI 2026
+
+
+def titulo_fig(fig, texto):
+    fig.suptitle(textwrap.fill(texto, 72), x=0.01, ha="left", fontsize=12, fontweight="bold",
+                 color=TEXTO)
+
+
+def mostrar(fig):
+    fig.tight_layout()
+    plt.show()
+
+
+d7 = a7["dest12_sh"]["vllanliq"]
+tk = a3["tk_porte"]["De empresas"].reindex(ORDEM_PORTE)
+tk_setor = c3["tk_setor"]["De empresas"]
+pa = a6["pa"]
+desvio_max = (pa - 1).abs().max()
+topo, topo2 = a6["topo"], a6["topo2"]
+rs, cx = a9["resumo"], a9["caixa"]
+med = lambda m: rs.loc[m, "50%"]
+GIRO, CONTA_G, CHEQUE = "Capital de giro até 1 ano (PJ)", "Conta garantida (PJ)", "Cheque especial (PJ)"
+PESSOAL, CARTAO = "Crédito pessoal não consignado (PF)", "Cartão de crédito parcelado (PF)"
+forma = c7["forma_sh"]
+digitado = forma.loc["MANU", "vllanliq"] + forma.loc["DICT", "vllanliq"]
+porte_b2b = c7["por_porte_sh"]
+cart_micro = c9["cart_sh"].loc["Cartão de crédito", "Micro"]
+lim_micro = c9["cart_sh"].loc["Cheque especial e conta garantida", "Micro"]
+inad = c9["inad"]
+q12, b19, ult11 = a11["q12"], a11["base19"], a11["ult"]
+ind = q12.loc[b19:, ["Boleto", "TED", "Cheque"]] / q12.loc[b19, ["Boleto", "TED", "Cheque"]] * 100
+b2p_dez = capitulo(6)["p_mes"].loc[12, "Pessoas (B2P)"]
+```
+
+::: {.abertura}
+Muitas empresas pagam via Pix, os valores cabem nos produtos que já existem e quase nenhum banco
+oferece crédito à empresa nesse momento. Mas a regra do Banco Central que entra em vigor em julho de
+2027 exige que o cliente habilite a oferta 24 horas antes de usá-la, e a necessidade das empresas
+não tem mês certo. Um Pix Parcelado PJ teria de ser contratado antes de ser preciso, competiria com
+um cartão PJ cujo preço ninguém publica e, no MEI, com o crédito que o dono já tem no CPF.
+:::
+
+::: {.nota}
+Junta a desk research de mercado e regras (consultas de 10 e 11/12/2026) e a análise de dados
+públicos [Pix e pequenas empresas](https://mrlnlms.github.io/pix-pequenas-empresas/) (Pix até
+`{python} fmt_mes(a2["ultimo"])`). Os dados públicos não separam o MEI como pagador: os números
+descrevem o conjunto das empresas.
+:::
+
+## Muitas empresas pagam via Pix; quase nenhum banco oferece crédito nesse momento
+
+Em `{python} fmt_mes(a2["ultimo"])`, `{python} fmt_num(a2["pag_ult"] / 1e6, 1)` milhões de empresas
+pagaram ao menos um Pix, `{python} fmt_pct(a2["pag_ult"] / a2["pag_ano_ant"] - 1, 0)` a mais que um
+ano antes. Do outro lado, só seis instituições oferecem crédito à empresa no momento do Pix, e entre
+os cinco maiores bancos de varejo, só o Itaú parcela um Pix avulso do pagador PJ.
+
+| Instituição | Como funciona para a empresa |
+|---|---|
+| Nubank | Limite do cartão PJ; Pix no crédito até R\$ 15 mil por ciclo de fatura |
+| BTG Pactual | Limite do cartão PJ; parcela Pix e boleto na fatura |
+| Itaú | Parcelamento próprio para pagar fornecedor; Pix com a conta garantida |
+| InfinitePay | Limite próprio, sem cartão; 1ª parcela em até 30 dias |
+| Sicredi | Limite de crédito pré-aprovado |
+| Banco do Brasil | Só no checkout de lojas parceiras da Pagaleve, em até 60 vezes |
+
+Nenhuma oferta para o pagador PJ foi encontrada no Santander, no Bradesco e na própria CAIXA, que
+oferece o Parcelar Pix só a pessoas físicas. As ofertas são recentes, de 2024 a 2026.
+
+::: {.nota}
+Os dados não mostram quem gostaria de parcelar, só quem paga via Pix. Ofertas: páginas das
+instituições e imprensa, consultadas em dezembro de 2026. Detalhes no
+[capítulo 2](https://mrlnlms.github.io/pix-pequenas-empresas/analises/02-empresas-pagando.html).
+:::
+
+## Os valores entre empresas cabem nos produtos que já existem
+
+```{python}
+fig, ax = plt.subplots(figsize=(8, 3.6))
+y = list(range(len(tk)))[::-1]
+ax.axvspan(PARCELAR_PIX["min"], PARCELAR_PIX["max"], color="#e8f1fc", zorder=0)
+ax.text(PARCELAR_PIX["min"] * 1.08, len(tk) - 0.42,
+        f"Parcelar Pix CAIXA (PF): R\\$ {fmt_num(PARCELAR_PIX['min'], 0)} a "
+        f"R\\$ {fmt_num(PARCELAR_PIX['max'] / 1e3, 0)} mil", ha="left", va="center", fontsize=8.5,
+        color=AZUL)
+ax.axvline(NUBANK_PJ_TETO, color=LARANJA, linewidth=1.2, linestyle="--", zorder=1)
+ax.text(NUBANK_PJ_TETO * 1.06, -0.45, "teto do Pix no crédito\nNubank PJ: R\\$ 15 mil",
+        fontsize=8, color=LARANJA, va="bottom")
+ax.barh(y, tk.values, color=AZUL, height=0.55, zorder=2)
+for yy, v in zip(y, tk.values):
+    ax.text(v * 1.08, yy, f"R\\$ {fmt_num(v, 0)}", va="center", fontsize=9, color=TEXTO)
+ax.set_xscale("log")
+ax.set_xlim(100, 150_000)
+ax.set_ylim(-0.6, len(tk) - 0.1)
+ax.set_yticks(y, ["MEI", "Microempresa", "Pequeno porte", "Médias e grandes"])
+ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"R\\$ {fmt_num(v, 0)}"))
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+ax.set_xlabel("Valor médio de um Pix recebido de outra empresa (escala logarítmica)")
+titulo_fig(fig, "O Pix médio entre empresas cabe no Parcelar Pix e no teto do Nubank PJ")
+mostrar(fig)
+```
+
+O Pix médio de uma empresa para outra vai de R\$ `{python} fmt_num(tk.min(), 0)`, quando quem recebe
+é um MEI, a R\$ `{python} fmt_num(tk.max(), 0)`, quando é uma empresa média ou grande. Por setor,
+chega a R\$ `{python} fmt_num(tk_setor.max(), 0)` (`{python} tk_setor.idxmax().lower()`). Todos
+cabem na faixa do Parcelar Pix e abaixo do teto do Nubank PJ. O MEI recebe
+`{python} fmt_pct(porte_b2b.loc["MEI", "qtlanliq"], 0)` dos Pix entre empresas, mas só
+`{python} fmt_pct(porte_b2b.loc["MEI", "vllanliq"], 0)` do valor: o grosso vai para empresas médias
+e grandes, provavelmente onde o MEI compra.
+
+::: {.nota}
+São médias do lado de quem recebe; o lado de quem paga não é público, e a cauda de valores altos não
+aparece. Detalhes no [capítulo 3](https://mrlnlms.github.io/pix-pequenas-empresas/analises/03-valor-tipico.html).
+:::
+
+## A necessidade não tem mês certo, e a regra exige habilitar antes
+
+```{python}
+fig, ax = plt.subplots()
+x = range(1, 13)
+cores = [AZUL if m in (topo, topo2) else CINZA for m in x]
+ax.axhspan(0.95, 1.05, color="#f0f0f0", zorder=0)
+ax.text(0.6, 1.045, "variação de ±5%", fontsize=8, color=TEXTO_2, va="top")
+ax.bar(x, pa - 1, bottom=1, color=cores, width=0.6, zorder=2)
+ax.axhline(1, color="#bdbdbd", linewidth=0.8, zorder=1)
+ax.set_xticks(list(x), MESES_PT)
+ax.set_ylim(0.85, 1.12)
+ax.yaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: fmt_num(v, 2)))
+ax.set_ylabel("Valor por dia útil (1 = mês típico)")
+titulo_fig(fig, f"Nenhum mês se afasta mais de {fmt_num(100 * desvio_max + 1, 0)}% do normal")
+mostrar(fig)
+```
+
+O pico de `{python} MESES_PT[topo - 1]` e `{python} MESES_PT[topo2 - 1]` é modesto: não há um mês em
+que concentrar a oferta. O aprendizado do produto PF diz que ter o crédito disponível na hora pesa
+mais que a taxa. A Resolução BCB 603, que vale a partir de 1º de julho de 2027 também para
+empresas, só permite oferecer crédito durante o Pix a quem habilitou a oferta, e a habilitação só
+vale 24 horas depois. Somadas, as três coisas mudam o centro do produto: a empresa precisa
+habilitar o crédito **antes** de precisar, e o momento de pedir essa habilitação (abertura de conta,
+outro crédito, uso frequente do Pix) passa a ser parte do desenho.
+
+::: {.nota}
+O dado é mensal e não mostra o dia do vencimento (o DAS do MEI vence no dia 20), onde o aperto pode
+se concentrar. Regra: [Resolução BCB 603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603).
+Detalhes no [capítulo 6](https://mrlnlms.github.io/pix-pequenas-empresas/analises/06-sazonalidade.html).
+:::
+
+## O pagamento a fornecedor é digitado, não cobrado por QR Code
+
+```{python}
+nomes_forma = {"MANU": "Dados da conta digitados", "DICT": "Chave Pix",
+               "QRDN": "QR Code dinâmico (cobrança)", "QRES": "QR Code estático"}
+f = forma.loc[list(nomes_forma)][::-1]
+fig, ax = plt.subplots(figsize=(8, 3.4))
+yy = range(len(f))
+ax.barh([i + 0.18 for i in yy], f["vllanliq"], height=0.34, color=AZUL, label="Valor")
+ax.barh([i - 0.18 for i in yy], f["qtlanliq"], height=0.34, color=CINZA, label="Quantidade")
+for i, (v, q) in enumerate(zip(f["vllanliq"], f["qtlanliq"])):
+    ax.text(v + 0.01, i + 0.18, fmt_pct(v, 0), va="center", fontsize=9, color=AZUL)
+    ax.text(q + 0.01, i - 0.18, fmt_pct(q, 0), va="center", fontsize=9, color=TEXTO_2)
+ax.set_yticks(list(yy), [nomes_forma[k] for k in f.index])
+ax.xaxis.set_major_formatter(mtick.PercentFormatter(1.0, decimals=0))
+ax.set_xlim(0, 0.6)
+ax.legend(frameon=False, loc="lower right", fontsize=9)
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+titulo_fig(fig, f"{fmt_pct(digitado, 0)} do valor pago a outras empresas sai por dados digitados "
+                "ou chave Pix")
+mostrar(fig)
+```
+
+O QR Code de cobrança é quase metade dos Pix entre empresas, mas pouco do valor. O pagamento grande
+a outra empresa é um Pix que o pagador inicia digitando o destino, e é nessa jornada, inclusive no
+gerenciador PJ e no internet banking, que o crédito precisa aparecer. A regra veda a oferta no Pix
+agendado, o que tira do produto o fornecedor pago com data marcada; a vedação no Pix Automático
+quase não pesa (`{python} fmt_pct(forma.loc["AUTO", "vllanliq"], 1)` do valor).
+
+::: {.nota}
+Pagamentos de empresas a outras empresas, sem transferências entre contas próprias, de
+`{python} a7["periodo12"]`. O BC não publica dicionário das formas de iniciação. Detalhes no
+[capítulo 7](https://mrlnlms.github.io/pix-pequenas-empresas/analises/07-destino-finalidade.html).
+:::
+
+## Fornecedor sustenta a demanda; imposto e folha pesam pouco no MEI
+
+Do valor que as empresas pagam via Pix, `{python} fmt_pct(d7["Outras empresas"], 0)` vai para outras
+empresas, e é assim que o mercado vende o produto: Itaú, BTG e InfinitePay falam em pagar o
+fornecedor. As outras duas situações de uso sugeridas pela rede de agências perdem força no MEI.
+
+| Situação de uso | O que os dados mostram | O que o mercado e as regras mostram | Para o MEI |
+|---|---|---|---|
+| Pagar fornecedor | `{python} fmt_pct(d7["Outras empresas"], 0)` do valor pago por empresas vai a outras empresas | Itaú, BTG e InfinitePay vendem o produto para isso | **Sustentada** |
+| Pagar impostos | `{python} fmt_pct(d7["Governo"], 1)` do valor vai ao governo | DAS fixo de R\$ `{python} fmt_num(DAS_MEI[0], 2)` a R\$ `{python} fmt_num(DAS_MEI[1], 2)` por mês; o parcelamento oficial só alcança dívida vencida e declarada, com multa | Fraca |
+| Pagar folha e 13º | Pagamentos a pessoas ficam `{python} fmt_pct(b2p_dez - 1, 0)` acima do normal em dezembro | O MEI pode ter no máximo um empregado | Fraca |
+
+As duas hipóteses ganham peso em microempresas e empresas de pequeno porte, que pagam imposto sobre
+o faturamento e têm folha: candidatas para a segunda onda.
+
+::: {.nota}
+"Outras empresas" inclui aluguel e serviços, não só fornecedor. Detalhes nos capítulos
+[6](https://mrlnlms.github.io/pix-pequenas-empresas/analises/06-sazonalidade.html) e
+[7](https://mrlnlms.github.io/pix-pequenas-empresas/analises/07-destino-finalidade.html);
+parcelamento do MEI: [manual da Receita Federal](http://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Manual_Parcelamento_MEI.pdf).
+:::
+
+## O crédito no Pix mais usado pelas empresas é o único sem preço público
+
+```{python}
+linhas = [
+    (CHEQUE, "Cheque especial PJ", "Santander PJ"),
+    (CARTAO, "Cartão parcelado (PF)", "Nubank, Inter, PicPay, Itaú, Santander"),
+    (PESSOAL, "Crédito pessoal (PF)", "CAIXA, BB, Bradesco"),
+    (CONTA_G, "Conta garantida PJ", "Itaú Empresas"),
+    (GIRO, "Capital de giro até 1 ano PJ", "contratado antes, não na hora"),
+]
+fig, ax = plt.subplots(figsize=(8, 4.1))
+n = len(linhas)
+for i, (m, nome, quem) in enumerate(linhas):
+    yy = n - i
+    ax.plot([rs.loc[m, "25%"], rs.loc[m, "75%"]], [yy, yy], color="#d6d6d6", linewidth=9,
+            solid_capstyle="butt", zorder=1)
+    ax.plot([med(m)] * 2, [yy - 0.22, yy + 0.22], color=TEXTO_2, linewidth=1.5, zorder=2)
+    if m in cx.index:
+        ax.scatter([cx.loc[m, "taxa_mes"]], [yy], color=VERMELHO, s=45, zorder=3)
+    x_txt = max(rs.loc[m, "75%"], cx.loc[m, "taxa_mes"] if m in cx.index else 0)
+    ax.text(x_txt + 0.6, yy, quem, va="center", fontsize=8, color=TEXTO_2)
+ax.scatter([PAGALEVE_TAXA], [0], color=LARANJA, marker="D", s=45, zorder=3)
+ax.text(PAGALEVE_TAXA + 0.4, 0, "BB + Pagaleve (PJ): a partir de 2,5%", va="center", fontsize=8,
+        color=LARANJA)
+ax.text(0.3, -1, "Nubank e BTG: o BC não publica a taxa do cartão PJ", va="center", fontsize=8.5,
+        color=VERMELHO, style="italic")
+ax.set_yticks(list(range(n, 0, -1)) + [0, -1],
+              [l[1] for l in linhas] + ["Crédito de parceiro", "Cartão PJ"])
+ax.set_ylim(-1.6, n + 0.6)
+ax.set_xlim(0, 26)
+ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"{fmt_num(v, 0)}%"))
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+ax.set_xlabel("Taxa de juros ao mês (faixa central dos bancos; traço: mediana; ponto vermelho: CAIXA)")
+titulo_fig(fig, "Cada modelo tem preço de referência, menos o cartão PJ")
+mostrar(fig)
+```
+
+Nenhum banco publica a taxa do crédito no Pix, mas cada um usa uma modalidade cujo preço o BC
+publica, menos o cartão PJ, que está por trás dos dois produtos PJ mais diretos (Nubank e BTG). O
+cartão é também o crédito imediato que as microempresas mais usam:
+`{python} fmt_pct(cart_micro, 0)` do saldo de crédito delas, contra `{python} fmt_pct(lim_micro, 0)`
+do cheque especial e da conta garantida somados. Um produto PJ com preço perto do capital de giro
+(`{python} fmt_num(med(GIRO), 2)`% ao mês) ficaria abaixo de quase todas as alternativas imediatas,
+mas essa faixa é otimista para o pequeno: a inadimplência das micro é de
+`{python} fmt_pct(inad["Micro"], 1)`, contra `{python} fmt_pct(inad["Grande"], 1)` nas grandes, e as
+medianas misturam todos os portes.
+
+::: {.nota}
+Taxas prefixadas da semana de `{python} a9["periodo_janela"]`; a modalidade de cada banco vem da
+desk research. O preço real do cartão PJ só aparece simulando nos apps. Detalhes no
+[capítulo 9](https://mrlnlms.github.io/pix-pequenas-empresas/analises/09-preco-credito.html).
+:::
+
+## Para o Banco Central, o MEI já é quase pessoa física
+
+As Resoluções BCB 601 e 602, aprovadas com a 603, criam o painel de dívidas consolidadas (com alerta
+quando as parcelas chegam a 40% da renda) e a autorização para receber ofertas de crédito. As duas
+valem para "pessoas naturais, inclusive empresários individuais", e o MEI é um empresário
+individual. Um crédito no CNPJ do MEI tende a carregar as mesmas exigências de um crédito no CPF.
+
+| Regra | O que exige | Vale para empresas? | Vale para o MEI? |
+|---|---|---|---|
+| Res. BCB 603: crédito durante o Pix | Habilitação prévia com espera de 24 horas; valor devolvido abate o crédito; sem Pix Automático nem agendado | Sim | Sim |
+| Simulador obrigatório (603, art. 15-N) | Simulação antes de contratar | Só "aplicativos utilizados por pessoas naturais" | A confirmar com o jurídico |
+| Res. BCB 601: painel de dívidas | Dívidas consolidadas; alerta quando as parcelas chegam a 40% da renda | Não | Sim, como empresário individual |
+| Res. BCB 602: ofertas ativas | Autorização do cliente para receber ofertas de crédito | Não | Sim, como empresário individual |
+
+Os dados públicos não mostram quanto o dono mistura as contas da pessoa e da empresa: a marca de
+mesma titularidade do BC não liga o CPF do dono ao CNPJ do MEI. O teto visível é largo: pessoas
+ligadas a MEI receberam R\$ `{python} fmt_num(c8["b2p_para_dono"] / 1e9, 0)` bilhões de empresas em
+12 meses, valor que inclui a retirada do dono, mas também salário e pagamentos de outras empresas.
+
+::: {.nota}
+Resoluções [601](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601)
+e [602](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602).
+Vigência principal: 1º de julho de 2027. Detalhes no
+[capítulo 8](https://mrlnlms.github.io/pix-pequenas-empresas/analises/08-mesma-titularidade.html).
+:::
+
+## Pix e boleto são o mesmo problema para quem paga o fornecedor
+
+```{python}
+cores5 = {"Boleto": AZUL, "TED": LARANJA, "Cheque": VERDE_AGUA}
+fig, ax = plt.subplots()
+for i, c in cores5.items():
+    ax.plot(ind.index, ind[i], color=c)
+ax.axhline(100, color="#bdbdbd", linewidth=0.8)
+pix = pd.Timestamp("2020-11-01")
+ax.axvline(pix, color=TEXTO_2, linewidth=0.8, linestyle=":")
+ax.text(pix, 8, " chegada do Pix", fontsize=8.5, color=TEXTO_2, va="bottom")
+ax.set_ylim(0, max(ind.max().max(), 100) * 1.1)
+eixo_anos(ax, ind.index[0], ult11, 14)
+rotular_fins(ax, ult11, {f"{i} {fmt_num(ind[i].iloc[-1], 0)}": ind[i].iloc[-1] for i in cores5})
+ax.set_ylabel("Quantidade em 12 meses (2019 = 100)")
+titulo_fig(fig, "Desde a chegada do Pix, TED e cheque encolheram; o boleto, não")
+mostrar(fig)
+```
+
+Nos 12 meses até `{python} fmt_mes(a11["ult"])`, foram pagos
+`{python} fmt_pct(a11["var_boleto_q19"], 0)` mais boletos que em 2019, com valor médio de R\$
+`{python} fmt_num(a11["tk_boleto"], 0)`, na mesma ordem do Pix entre pequenas empresas. O Pix não
+tirou espaço do boleto, a cobrança com vencimento que pode ser o "compre agora, pague depois" entre
+empresas. O mercado trata os dois juntos: o BTG parcela Pix e boleto no mesmo produto, e as fintechs
+de crédito entre empresas parcelam no checkout do fornecedor. Um produto PJ da CAIXA teria de
+decidir se parcela só o Pix.
+
+::: {.nota}
+A série não separa o boleto pago por empresas nem mostra o prazo negociado. Detalhes no
+[capítulo 11](https://mrlnlms.github.io/pix-pequenas-empresas/analises/11-substituicao-meios.html).
+:::
+
+## Num golpe, o crédito continua sendo cobrado
+
+```{python}
+v12 = c12["v"]
+partes = {
+    "Devolvido": v12[["Devolvido integralmente", "Devolvido (parte devolvida)"]].sum(),
+    "Não devolvido: conta sem saldo": v12["Não devolvido: saldo insuficiente"],
+    "Não devolvido: outros motivos": v12.drop(["Devolvido integralmente", "Devolvido (parte devolvida)",
+                                              "Não devolvido: saldo insuficiente"]).sum(),
+}
+sh = pd.Series(partes) / v12.sum()
+fig, ax = plt.subplots(figsize=(8, 1.7))
+esq = 0
+for (nome, x), cor in zip(sh.items(), [AZUL, VERMELHO, CINZA]):
+    ax.barh([0], [x], left=esq, color=cor, height=0.5)
+    ax.text(esq + x / 2, 0, fmt_pct(x, 0), ha="center", va="center", color="white", fontsize=11,
+            fontweight="bold")
+    ax.text(esq + x / 2, 0.38, nome, ha="center", va="bottom", fontsize=8.5, color=TEXTO_2)
+    esq += x
+ax.set_xlim(0, 1); ax.set_ylim(-0.27, 0.55)
+ax.axis("off")
+titulo_fig(fig, f"Só {fmt_pct(sh['Devolvido'], 0)} do valor fraudado volta a quem pagou")
+mostrar(fig)
+```
+
+Houve `{python} fmt_num(a12["taxa12"], 1)` contestações por fraude aceitas a cada 100 mil Pix, e só
+`{python} fmt_pct(a12["dev12"], 0)` do valor voltou ao pagador; em
+`{python} fmt_pct(c12["maior_nd_sh"], 0)` do valor, a conta que recebeu já estava sem saldo. A
+Resolução 603 manda usar o valor devolvido para abater o crédito, mas os dados mostram que o
+dinheiro raramente volta: num Pix com crédito, quem cai no golpe segue pagando as parcelas. A janela
+de 24 horas protege a habilitação, não o pagamento.
+
+::: {.nota}
+Fraudes contestadas pelo MED, sem recorte entre pessoas e empresas, de `{python} a12["periodo12"]`.
+Detalhes no [capítulo 12](https://mrlnlms.github.io/pix-pequenas-empresas/analises/12-fraudes.html).
+:::
+
+## A pergunta que decide
+
+O MEI já tem no CPF um crédito no Pix que cobre os valores entre empresas, custa menos que o
+cheque especial da empresa e, pela regra, recebe as mesmas proteções que teria no CNPJ. Um produto
+no CNPJ só se justifica se entregar algo que o CPF não entrega, e se a empresa aceitar habilitá-lo
+antes de precisar. O que o questionário precisa medir:
+
+- Se a empresa deixaria um crédito habilitado para usar quando precisasse.
+- Como o MEI paga o fornecedor quando precisa de prazo: boleto a prazo, cartão PJ, cartão PF, Pix
+  com crédito no CPF ou cheque especial.
+- Em nome de quem contrata o crédito usado na empresa, e por quê.
+- Valor e dia do mês do último pagamento que gostaria de ter parcelado.
+- Como inicia o pagamento ao fornecedor (chave, dados, QR Code, agendamento) e por qual canal.
+
+Se nenhum ganho do CNPJ pesar para o MEI, o produto tende a fazer mais sentido para microempresas e
+empresas de pequeno porte, que não têm o atalho do CPF.
+
+## O que nem o mercado nem os dados dizem
+
+::: {.nota}
+- Se existe demanda: só a pesquisa com usuários responde.
+- Se o MEI já usa o Parcelar Pix para pagar empresas: só os dados internos da CAIXA respondem.
+- Quanto custa de fato o crédito no Pix: nenhum banco publica; só simulando nos apps.
+- Quanto crédito já é contratado no Pix: não há estatística pública; o BC passará a identificar
+  essas operações depois de julho de 2027.
+
+Desk research completa e o cruzamento detalhado, tema a tema e capítulo a capítulo, estão nos
+documentos de apoio do projeto (`desk/` e `cruzamento/`).
+:::

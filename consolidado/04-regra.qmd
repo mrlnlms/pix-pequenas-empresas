@@ -1,0 +1,97 @@
+---
+title: "A regra decide o desenho: habilitar antes, e o risco fica com quem paga"
+---
+
+```{python}
+from _setup import *
+```
+
+::: {.abertura}
+A Resolução BCB 603, em vigor a partir de julho de 2027, muda o centro do produto: a oferta só
+aparece para quem habilitou o crédito 24 horas antes, numa necessidade que não tem mês certo. As
+propostas do time passam por esse passo. E num golpe a regra protege pouco: o dinheiro raramente
+volta, e as parcelas continuam.
+:::
+
+## A necessidade não tem mês certo, e a regra exige habilitar antes
+
+```{python}
+fig, ax = plt.subplots()
+x = range(1, 13)
+cores = [AZUL if m in (topo, topo2) else CINZA for m in x]
+ax.axhspan(0.95, 1.05, color="#f0f0f0", zorder=0)
+ax.text(0.6, 1.045, "variação de ±5%", fontsize=8, color=TEXTO_2, va="top")
+ax.bar(x, pa - 1, bottom=1, color=cores, width=0.6, zorder=2)
+ax.axhline(1, color="#bdbdbd", linewidth=0.8, zorder=1)
+ax.set_xticks(list(x), MESES_PT)
+ax.set_ylim(0.85, 1.12)
+ax.yaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: fmt_num(v, 2)))
+ax.set_ylabel("Valor por dia útil (1 = mês típico)")
+titulo_fig(fig, f"Nenhum mês se afasta mais de {fmt_num(100 * desvio_max + 1, 0)}% do normal")
+mostrar(fig)
+```
+
+O pico de `{python} MESES_PT[topo - 1]` e `{python} MESES_PT[topo2 - 1]` é modesto: não há um mês em
+que concentrar a oferta. O aprendizado do produto PF diz que ter o crédito disponível na hora pesa
+mais que a taxa. A Resolução BCB 603, que vale a partir de 1º de julho de 2027 também para
+empresas, só permite oferecer crédito durante o Pix a quem habilitou a oferta, e a habilitação só
+vale 24 horas depois. Somadas, as três coisas mudam o centro do produto: a empresa precisa
+habilitar o crédito **antes** de precisar, e o momento de pedir essa habilitação (abertura de conta,
+outro crédito, uso frequente do Pix) passa a ser parte do desenho.
+
+::: {.nota}
+O dado é mensal e não mostra o dia do vencimento (o DAS do MEI vence no dia 20), onde o aperto pode
+se concentrar. Regra: [Resolução BCB 603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603).
+Detalhes no [capítulo 6](https://mrlnlms.github.io/pix-pequenas-empresas/analises/06-sazonalidade.html).
+:::
+
+## As propostas do time passam pela habilitação
+
+| Proposta do levantamento do time | O que a regra e os dados acrescentam |
+|---|---|
+| Mostrar o parcelamento em todos os pagamentos Pix, não só quando falta saldo | Pela Res. 603, a oferta só aparece para quem habilitou o crédito 24 horas antes. Vale para o cliente habilitado; o passo que decide é a habilitação |
+| Calculadora de vantagem à vista: parcela e custo total contra o desconto do fornecedor | A simulação com custo total já é prática exigida; a novidade é a comparação com o desconto, que nenhuma fonte mostra ser comum entre empresas |
+| Oferta a clientes com dinheiro aplicado, para não resgatar antes | No MEI, a Res. 602 exige autorização prévia para ofertas ativas de crédito |
+| Primeira parcela em 30 dias, alinhada ao ciclo de venda | A InfinitePay já faz; é o único concorrente PJ com carência publicada |
+
+::: {.nota}
+Comparação completa das afirmações do time com as fontes, incluindo a Matriz CSD atualizada, no
+[documento do levantamento](../../discovery/discovery.html).
+:::
+
+## Num golpe, o crédito continua sendo cobrado
+
+```{python}
+v12 = c12["v"]
+partes = {
+    "Devolvido": v12[["Devolvido integralmente", "Devolvido (parte devolvida)"]].sum(),
+    "Não devolvido: conta sem saldo": v12["Não devolvido: saldo insuficiente"],
+    "Não devolvido: outros motivos": v12.drop(["Devolvido integralmente", "Devolvido (parte devolvida)",
+                                              "Não devolvido: saldo insuficiente"]).sum(),
+}
+sh = pd.Series(partes) / v12.sum()
+fig, ax = plt.subplots(figsize=(8, 1.7))
+esq = 0
+for (nome, x), cor in zip(sh.items(), [AZUL, VERMELHO, CINZA]):
+    ax.barh([0], [x], left=esq, color=cor, height=0.5)
+    ax.text(esq + x / 2, 0, fmt_pct(x, 0), ha="center", va="center", color="white", fontsize=11,
+            fontweight="bold")
+    ax.text(esq + x / 2, 0.38, nome, ha="center", va="bottom", fontsize=8.5, color=TEXTO_2)
+    esq += x
+ax.set_xlim(0, 1); ax.set_ylim(-0.27, 0.55)
+ax.axis("off")
+titulo_fig(fig, f"Só {fmt_pct(sh['Devolvido'], 0)} do valor fraudado volta a quem pagou")
+mostrar(fig)
+```
+
+Houve `{python} fmt_num(a12["taxa12"], 1)` contestações por fraude aceitas a cada 100 mil Pix, e só
+`{python} fmt_pct(a12["dev12"], 0)` do valor voltou ao pagador; em
+`{python} fmt_pct(c12["maior_nd_sh"], 0)` do valor, a conta que recebeu já estava sem saldo. A
+Resolução 603 manda usar o valor devolvido para abater o crédito, mas os dados mostram que o
+dinheiro raramente volta: num Pix com crédito, quem cai no golpe segue pagando as parcelas. A janela
+de 24 horas protege a habilitação, não o pagamento.
+
+::: {.nota}
+Fraudes contestadas pelo MED, sem recorte entre pessoas e empresas, de `{python} a12["periodo12"]`.
+Detalhes no [capítulo 12](https://mrlnlms.github.io/pix-pequenas-empresas/analises/12-fraudes.html).
+:::

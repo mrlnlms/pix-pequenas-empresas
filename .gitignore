@@ -14,3 +14,33 @@ __pycache__/
 
 # relatórios de terceiros baixados para consulta (citados por link)
 /GeografiaDoPix_setembro2026.pdf
+
+# síntese interna: HTML não vai para o repositório nem para o site
+/sintese/*.html
+!/sintese/modo-slides.html
+/sintese/*_files/
+/sintese/.quarto/
+
+# desk research interna: HTML não vai para o repositório nem para o site
+/desk/*.html
+/desk/*_files/
+/desk/.quarto/
+
+# cruzamento desk research x dados abertos: HTML não vai para o repositório nem para o site
+/cruzamento/*.html
+/cruzamento/*_files/
+/cruzamento/.quarto/
+
+# Relatório (relatorio/): HTML gerado
+/relatorio/*.html
+/relatorio/*_files/
+/relatorio/.quarto/
+
+# Levantamento do time (discovery/): HTML gerado
+/discovery/*.html
+/discovery/*_files/
+/discovery/.quarto/
+
+# Relatório consolidado (consolidado/): livro gerado
+/consolidado/_book/
+/consolidado/.quarto/

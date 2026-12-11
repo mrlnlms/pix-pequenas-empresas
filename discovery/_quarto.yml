@@ -1,0 +1,22 @@
+# Material do time (Discovery, Matriz CSD e apresentação BEOPF, exportados do Figma) organizado
+# como terceira fonte do trabalho. Projeto Quarto próprio, no mesmo padrão de desk/.
+# Renderizar de dentro desta pasta: QUARTO_PYTHON=../.venv/bin/python quarto render discovery.qmd
+project:
+  type: default
+
+format:
+  html:
+    theme: cosmo
+    css: [../styles.css, ../sintese/sintese.css]
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+    toc-title: "Seções"
+    number-sections: true
+    fig-column: page
+
+execute:
+  echo: false
+  warning: false
+
+jupyter: python3

@@ -1,0 +1,315 @@
+---
+title: "Desk research: crédito no momento do Pix, para pessoas e empresas"
+subtitle: "Pix Parcelado PJ: insumo para o Relatório de mercado (objetivos 1 e 2 do plano de pesquisa)"
+date: "2026-12-11"
+lang: pt-BR
+---
+
+```{python}
+import sys
+sys.path.insert(0, "../analises")
+import pandas as pd
+from _achados import cap09
+from _comum import tabela, fmt_num
+
+A = cap09()
+rs, cx, janela = A["resumo"], A["caixa"], A["periodo_janela"]
+med = lambda m: fmt_num(rs.loc[m, "50%"], 2)
+tx_cx = lambda m: fmt_num(cx.loc[m, "taxa_mes"], 2) if m in cx.index else "não informa"
+GIRO, GIRO_LONGO = "Capital de giro até 1 ano (PJ)", "Capital de giro acima de 1 ano (PJ)"
+CONTA_G, CHEQUE = "Conta garantida (PJ)", "Cheque especial (PJ)"
+PESSOAL, CARTAO = "Crédito pessoal não consignado (PF)", "Cartão de crédito parcelado (PF)"
+```
+
+::: {.abertura}
+O crédito no momento do Pix já é oferecido por vários bancos à pessoa física e por poucos à
+empresa. Nenhuma instituição publica a taxa de juros. A partir de 1º de julho de 2027, as regras do Banco
+Central (Resolução BCB 603) valem para qualquer pagador, inclusive empresas, mas deixam a
+modalidade de crédito, o prazo e o preço a critério de cada banco. Para o MEI, a referência de
+preço que existe em fonte pública é a do BC por modalidade: o capital de giro custa em torno de
+`{python} med(GIRO)`% ao mês e o cheque especial PJ, `{python} med(CHEQUE)`% (medianas entre os
+bancos).
+:::
+
+## O que esta pesquisa cobre
+
+O plano de pesquisa atribui à desk research a pergunta 1.1 (condições de mercado) e a 2.1
+(modalidades de crédito por trás do produto), além das regras de Pix e de crédito. Este documento
+também traz o que dá para ver da jornada sem abrir os apps (pergunta 1.2, que é do benchmark de
+jornadas) e dados públicos que ajudam a montar as hipóteses do questionário (perguntas 3.1 e 3.2).
+
+| Pergunta do plano | Situação nesta desk research |
+|---|---|
+| 1.1 Condições de mercado (instituições, taxas, prazos, parcelas, limites, seguros) | Respondida em parte: instituições, prazos, parcelas e limites mapeados; **nenhuma taxa de juros publicada pelos bancos** (só a tarifa de 3,99% do Mercado Pago no Pix com cartão); seguro não aparece em nenhuma fonte lida |
+| 1.2 Como a oferta aparece na jornada | Só o que as páginas públicas descrevem; depende do benchmark nos apps |
+| 2.1 Modalidades de crédito por trás | Respondida: mapa por instituição (seção 4) |
+| Regras de Pix e de crédito | Respondida com fonte primária (voto e minuta da Resolução BCB 603) |
+| 3.1 e 3.2 (situações de uso e alternativas) | Insumos de contexto: impostos do MEI, parcelamento oficial, preço das alternativas |
+
+::: {.callout-note collapse="true"}
+## Como as fontes foram lidas
+
+Consultas feitas entre 10 e 11/12/2026. Cada fato traz o tipo de fonte: **oficial** (página,
+regulamento ou documento da própria instituição), **imprensa** ou **agregador** (sites que comparam
+bancos). As páginas de CAIXA, BB, Santander, Itaú, BTG, Mercado Pago e as normas no site do BC foram
+lidas no navegador, porque bloqueiam leitura automática. Taxas que só aparecem em blogs sem fonte
+identificada não foram usadas.
+:::
+
+## Regras: o que o Banco Central permite
+
+### Linha do tempo
+
+| Data | Fato | Fonte |
+|---|---|---|
+| 2025 (set. a nov.) | O BC anuncia um "Pix Parcelado" padronizado para setembro e adia três vezes | Imprensa ([Agência Brasil via O Povo](https://www.opovo.com.br/noticias/economia/2025/12/04/apos-adiamentos-banco-central-desiste-de-regular-pix-parcelado.html)) |
+| 04/12/2025 | No Fórum Pix, o BC desiste de criar um produto padronizado e veda o nome "Pix Parcelado"; termos como "Pix no crédito" seguem usados pelo mercado. O Idec chama a decisão de "inaceitável" | Imprensa (mesma) |
+| 03/09/2026 | A CAIXA lança o Parcelar Pix (pessoa física) | Imprensa ([IstoÉ Dinheiro](https://istoedinheiro.com.br/caixa-lanca-pix-parcelado-para-clientes)) |
+| 23/10/2026 | Diretoria do BC aprova a Resolução BCB 603, que disciplina a "oferta de crédito durante a iniciação de uma transação Pix"; publicada no DOU em 26/10/2026 | Oficial ([Resolução BCB 603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603); [Voto 131/2026–BCB](https://normativos.bcb.gov.br/Votos/BCB/2026131/Voto_do_BC_131_2026.pdf)) |
+| 01/07/2027 | Entrada em vigor: a partir daí, toda oferta de crédito durante o Pix segue a Resolução 603 | Oficial (art. 2º) |
+
+O lançamento de um Pix Parcelado PJ pela CAIXA, se houver, cai perto ou depois de julho de 2027. Ou
+seja, o produto já nasceria sob as regras novas.
+
+### O que a Resolução 603 exige
+
+Lido no texto publicado no site do BC e no voto que o fundamenta (Voto 131/2026–BCB).
+
+| Tema | Regra | Artigo |
+|---|---|---|
+| Para quem recebe | O Pix é creditado "de forma imediata e integral" ao recebedor, seja qual for o número de parcelas. Para ele, é um Pix comum | 15-D §1º |
+| Vínculo com o Pix | O crédito é contratado junto com o Pix e só existe se o Pix for liquidado | 15-D §2º |
+| Valor | O crédito pode cobrir parte ou todo o Pix, nunca mais que o valor do Pix | 15-D §3º, 15-J |
+| Quem oferta | Só o banco ou instituição de pagamento que mantém a conta do pagador (diretamente, em parceria ou com terceiros); quem concede o crédito precisa ser instituição autorizada | 15-E |
+| Autorização prévia | O pagador precisa habilitar a oferta num espaço específico do app; a habilitação só vale **24 horas depois** e pode ser retirada a qualquer momento | 15-F |
+| Oferta facultativa | Cada banco decide se oferece e pode restringir a clientes que atendam a seus critérios | 15-G |
+| Limite | Segue a política de crédito do banco; pode ser um limite próprio ou parte de outro (inclusive do cartão) | 15-H |
+| Modalidade e preço | **Livres**: o voto diz que a padronização é da experiência do usuário, "e não sobre as características comerciais do crédito". Não há teto de juros nem de parcelas | voto, item 8 |
+| Cobrança na fatura do cartão | Se as parcelas vierem na fatura, o saldo **não pode ir para o rotativo**; vale a mora do contrato | 15-D §6º |
+| Vedações | Pix agendado, Pix Saque e Pix Troco; o voto também exclui o Pix Automático | 15-J; voto, item 10 |
+| Devolução e MED | Valor devolvido abate o crédito (antecipa a liquidação) | 41-A |
+| Simulador e área de consulta | Obrigatórios "nos aplicativos utilizados por pessoas naturais" | 15-N |
+| Exceção | Pagar um Pix com o cheque especial da conta não é "oferta de crédito durante o Pix" e segue suas próprias regras | 7º-A, parágrafo único |
+
+**A regra vale para empresas.** O texto fala sempre em "usuário pagador", sem restringir a pessoa
+física, e o voto descreve o Pix como serviço a "cidadãos, empresas, estabelecimentos comerciais".
+A única diferença expressa é o art. 15-N: simulador e área de consulta são obrigatórios "nos
+aplicativos utilizados por pessoas naturais". Para um produto PJ no gerenciador ou no app PJ, a
+exigência não está escrita, mas o manual de Requisitos Mínimos para a Experiência do Usuário
+(ainda não publicado) pode detalhar. A definição de "usuário pagador" no Regulamento do Pix
+(anexo da Resolução BCB 1/2020) não foi lida.
+
+**O MEI fica num meio-termo.** As duas resoluções aprovadas no mesmo dia dizem expressamente que
+valem para "clientes pessoas naturais, inclusive empresários individuais" — e o MEI é, juridicamente,
+um empresário individual:
+
+- **Resolução BCB 601**: Painel de Dívidas Consolidadas no app, com dívidas, adequação do crédito ao
+  perfil e alerta quando o comprometimento da capacidade mensal de pagamento chega a 40%. Vigência
+  principal em 01/07/2027 ([texto](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601)).
+- **Resolução BCB 602**: autorização seletiva do cliente para receber propaganda e ofertas ativas
+  de produtos ([texto](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602)).
+
+Ou seja, um crédito no Pix oferecido ao MEI provavelmente entra no painel de dívidas e nas regras de
+oferta ativa, como no PF. Se o simulador obrigatório da 603 também vale para o app do MEI ("pessoas
+naturais" sem a menção a empresários individuais) é ponto para o jurídico.
+
+**O que isso muda para o desenho de um produto PJ:**
+
+- A janela de 24 horas entre habilitar e usar contraria o aprendizado do PF de que "ter a oferta
+  disponível na hora pesou mais que a taxa". O produto precisará que a empresa habilite antes de
+  precisar, o que transfere peso para a comunicação e o onboarding.
+- A modalidade fica com a CAIXA: pode ser um limite próprio, parte de uma linha de capital de giro
+  ou do cartão PJ. Se a cobrança for na fatura, sem rotativo.
+- **Nome.** O voto lembra que o Manual de Uso da Marca veda "empregar o nome Pix como prefixo ou
+  sufixo na elaboração de nomes derivados" e que "permanecem vedadas denominações próprias que se
+  valham da marca Pix" para essas operações. Vale levar ao jurídico se "Parcelar Pix" e um eventual
+  nome do produto PJ estão dentro da regra.
+
+## Condições de mercado (pergunta 1.1)
+
+### Para pessoa física: a referência
+
+A oferta para pessoa física é ampla. Serve como referência do que o cliente já conhece e do que o
+MEI pode estar usando no CPF (hipótese 1.3 do plano).
+
+| Instituição | Produto | Modalidade | Parcelas | Valor | Taxa | Fonte |
+|---|---|---|---|---|---|---|
+| CAIXA | Parcelar Pix (desde 03/09/2026) | Empréstimo pessoal contratado durante o Pix (exige limite de Empréstimo Pessoal) | até 12 (imprensa); cliente escolhe parcelas e vencimento | R\$ 300 a R\$ 50 mil | Não publica; mostra parcelas, juros, IOF, CET e total antes de confirmar | Oficial ([caixa.gov.br](https://www.caixa.gov.br/pix/parcelar/Paginas/default.aspx)) e imprensa |
+| Banco do Brasil | Parcele seu Pix | Empréstimo pessoal; parcelas debitadas na conta corrente | não publica ("condições vigentes à época") | depende do limite pré-aprovado; a partir de R\$ 100 (buscador) | Não publica; IOF financiado junto | Oficial ([bb.com.br](https://www.bb.com.br/site/pra-voce/emprestimo/emprestimo-pessoal/parcele-seu-pix/)) |
+| Bradesco | Pix com Crédito (desde 20/01/2026) | Linha pré-aprovada fora do cartão, débito em conta; também Pix no cartão | 24 (citado, não confirmado) | não encontrado | Não publica | Imprensa ([Let's Money](https://www.letsmoney.com.br/pix/bradesco-lanca-pix-parcelado-fora-limite-cartao/), [Canaltech](https://canaltech.com.br/mercado/bradesco-lanca-pix-parcelado-sem-depender-do-limite-do-cartao-de-credito/)) |
+| Itaú | Pix com Cartão de Crédito; parcelamento via crédito pessoal (2023) | Cartão (juros + IOF); crédito pessoal | "em geral, os cartões oferecem até 24 meses"; até 72 (crédito pessoal, 2023) | a partir de R\$ 80 (2023) | Não publica | Oficial ([feito.itau](https://feito.itau.com.br/saiba-como-fazer-pix-parcelado/)); imprensa ([Monitor Mercantil, 2023](https://monitormercantil.com.br/itau-unibanco-lanca-o-parcelamento-via-pix/)) |
+| Santander | Pix parcelado no cartão; Divide o Pix | Limite do cartão; crédito com análise (Divide o Pix) | até 12 (cartão, oficial); Divide o Pix: 12 ou 24, parcela mín. R\$ 5 (agregador) | Divide o Pix: a partir de R\$ 100 (agregador) | Não publica; até 59 dias para a 1ª parcela (agregador) | Oficial ([santander.com.br/pagamentos/pix](https://www.santander.com.br/pagamentos/pix/)) e agregador; o post do blog sobre o produto saiu do ar |
+| Nubank | Pix no crédito | Limite do cartão | até 12 (ou 1 parcela nas 2 faturas seguintes) | limite do cartão | Não publica; cobra juros e IOF | Oficial ([blog Nubank](https://blog.nubank.com.br/pix-no-credito/), atualizado 19/10/2026) |
+| Inter | Pix Crédito | Limite do cartão | até 18 | parcela mín. R\$ 5 (agregador) | Não publica | Oficial ([inter.co/pix](https://inter.co/pix/)) |
+| PicPay | Parcele Pix e boletos; PicPay Parcela | Cartão (qualquer bandeira); outra linha | até 12 (cartão); até 36 (PicPay Parcela) | não encontrado | Não publica | Oficial ([picpay.com](https://picpay.com/pt-br/pf/conta-digital)) |
+| Mercado Pago | Pix com cartão; Pix no crédito (Linha de Crédito) | Cartão, com tarifa de serviço; linha de crédito própria | até 12 (acima de R\$ 10) | acima de R\$ 10 para parcelar | Cartão: tarifa de 3,99% sobre o total + IOF + juros; Linha: varia por perfil | Oficial ([blog Mercado Pago](https://www.mercadopago.com.br/blog/pix-com-cartao-de-credito-mercado-pago), [Linha de Crédito](https://www.mercadopago.com.br/blog/pix-no-credito-linha-de-credito-mercado-pago)) |
+
+**Taxa.** Nenhum banco publica a taxa de juros: todos dizem que ela aparece na simulação, antes de contratar,
+e varia com o perfil. O único número de mercado em circulação, "em torno de 5% ao mês, CET de cerca
+de 8%", aparece na reportagem da Agência Brasil de dezembro de 2025 sem fonte atribuída e foi
+repetido por agregadores. Não serve como dado. A exceção parcial é o Mercado Pago, que publica a tarifa de serviço do Pix com cartão (3,99%
+sobre o total), cobrada além dos juros e do IOF.
+
+**Seguro prestamista.** Não aparece em nenhuma fonte lida, nem para a CAIXA. Só dá para verificar
+no app (benchmark).
+
+### Para empresas: poucas ofertas, quase todas no cartão
+
+| Instituição | Produto | Público | Modalidade | Parcelas e valor | Taxa | Fonte |
+|---|---|---|---|---|---|---|
+| Nubank (Nu Empresas) | Pix no crédito | PF e PJ (conta PJ aceita MEI, EI, LTDA) | Limite do cartão PJ | Parcelas não publicadas; teto do Pix no crédito R\$ 15 mil por ciclo de fatura | Não publica | Oficial ([Nu Empresas Pix](https://nubank.com.br/empresas/conta/pix), [perguntas](https://nubank.com.br/empresas/perguntas)) |
+| BTG Pactual Empresas | Pagamentos Parcelados de Pix e boleto (desde 21/05/2025) | PJ com cartão de crédito aprovado | Limite do cartão de crédito PJ; parcelas na fatura | Não publica | Não publica; "há cobrança de juros" | Oficial ([empresas.btgpactual.com](https://empresas.btgpactual.com/pix-parcelado)) e imprensa |
+| Itaú Empresas | "Pague parcelado com Pix"; "Pix utilizando Conta Garantida" | PJ | Parcelado: modalidade não informada (o blog do banco diz "sem intermediação por cartões"); Conta Garantida: limite rotativo da empresa, paga "quando puder" | Imprensa: até 48 vezes, desde o 1º semestre de 2024, no app e no bankline | Não publica | Oficial ([Itaú Empresas Pix](https://www.itau.com.br/empresas/pix), [Conta Garantida](https://www.itau.com.br/empresas/pix/conta-garantida)) e imprensa ([Portal do Fomento](https://www.portaldofomento.com.br/noticia.php?id=9312&id_ncat=4)) |
+| Sicredi | Pix no Crédito | PF e empresas | Limite de crédito pré-aprovado | Não publica | Não publica | Oficial ([blog Sicredi](https://www.sicredi.com.br/site/blog/pix/pix-parcelado-como-funciona/)) |
+| InfinitePay | Crédito para o Pix | Pessoas e empresas clientes da conta | Limite próprio, sem cartão; parcelas debitadas do saldo | Parcelas e vencimento escolhidos no app; 1ª parcela em até 30 dias; mensal ou semanal; a partir de R\$ 1 | Não publica; "varia de acordo com o seu perfil" | Oficial ([infinitepay.io](https://www.infinitepay.io/pix-parcelado), [blog](https://www.infinitepay.io/blog/pix-no-credito), 02/12/2026) |
+| Banco do Brasil + Pagaleve | Parcelamento via Pix no BB Pay | PJ comprando em lojas online parceiras | BNPL do parceiro | até 60 vezes | "a partir de 2,5% ao mês" | Imprensa ([Mobile Time](https://www.mobiletime.com.br/terra-externa/03/08/2026/bb-parcelamento-pix/), 03/08/2026) |
+
+Não encontrado: oferta para pagador PJ no Santander (a página oficial do Pix PJ só anuncia "5 dias
+sem juros no limite da conta", que é cheque especial), no Bradesco PJ e no Mercado Pago (o conteúdo
+para empresas é todo do lado de quem vende).
+
+**Leitura.** O briefing estava certo: a oferta PJ é rara. Das seis encontradas, duas usam o cartão
+PJ (Nubank e BTG), uma usa conta garantida e um parcelamento sem cartão (Itaú), uma é de fintech com
+limite próprio (InfinitePay), uma é de cooperativa (Sicredi) e uma é checkout de lojas parceiras
+(BB com Pagaleve), cenário que o plano deixa fora do escopo. BTG e Itaú vendem o produto para
+**pagar fornecedor**, e o BTG parcela também boleto. Nenhuma publica a taxa de juros. O caso do BB é o único com taxa divulgada (a partir de
+2,5% ao mês, em até 60 vezes), e ele é crédito de parceiro, não do banco.
+
+## Modalidades por trás do crédito no Pix (pergunta 2.1)
+
+| Modalidade | Quem usa | Como o cliente paga | Observação |
+|---|---|---|---|
+| Limite do cartão de crédito | Nubank (PF e PJ), Inter, PicPay, Itaú (cartão), Bradesco (cartão), Santander (cartão), Mercado Pago (cartão), BTG Empresas (Pix e boleto) | Parcelas na fatura | A partir de jul/2027 o saldo não pode ir para o rotativo. Consome o limite do cartão |
+| Empréstimo pessoal / CDC / linha pré-aprovada | CAIXA, BB, Bradesco (Pix com Crédito), Itaú (2023), Santander (Divide o Pix), Sicredi | Débito em conta nas datas combinadas | É o modelo do Parcelar Pix. Não usa o limite do cartão |
+| Limite próprio de fintech | InfinitePay, Mercado Pago (linha de crédito) | Débito do saldo da conta, mensal ou semanal (InfinitePay) | Limite liberado conforme histórico e Open Finance |
+| Conta garantida / cheque especial PJ | Itaú Empresas ("Pix utilizando Conta Garantida"), Santander PJ ("5 dias sem juros") | Juros sobre o saldo usado | A Resolução 603 trata o cheque especial como coisa à parte (art. 7º-A) |
+| BNPL de parceiro | BB + Pagaleve; no B2B, fintechs como Tino, Conta Simples e Compror (imprensa) | Parcelas com o parceiro | No momento da compra, não no Pix avulso |
+
+Para a área de Crédito, as três opções de base para um produto PJ aparecem no mercado: **limite
+do cartão PJ** (o caminho mais comum entre quem já oferece), **linha pré-aprovada própria** (o
+modelo do Parcelar Pix PF) e **limite de conta / capital de giro**. A Resolução 603 permite as três.
+
+## Como a oferta aparece na jornada (pergunta 1.2, parcial)
+
+O que as páginas públicas descrevem, a confirmar no benchmark:
+
+- **Momento.** Dentro do fluxo do Pix, depois de informar chave ou QR Code, numa etapa de "forma de
+  pagamento" (saldo, cartão ou crédito). É assim em Nubank, Inter, InfinitePay e CAIXA.
+- **Simulação.** Todos dizem mostrar parcelas, juros, IOF e CET antes da confirmação. Com a
+  Resolução 603, o simulador passa a ser obrigatório nos apps de pessoa física.
+- **Gestão do contrato.** Quando o crédito é do cartão, as parcelas vão para a fatura. Quando é
+  linha própria, o débito é automático em conta (Bradesco, BB, InfinitePay). A CAIXA concentra a
+  gestão no app (Área Pix > Transações Parceladas): consultar contrato, pagar parcelas, amortizar
+  ou liquidar, 2ª via e cancelamento no prazo regulamentar. O BB permite cancelar no app no mesmo
+  dia ou em até 7 dias por agência ou telefone, mas a antecipação é só pela central telefônica.
+  Nubank e InfinitePay permitem antecipar com desconto de juros; a InfinitePay não permite cancelar
+  depois de confirmar.
+- **Canal.** Quase tudo no app. O Itaú é o único que cita o internet banking empresarial (bankline)
+  para o produto PJ.
+
+Para o benchmark nos apps, os pontos que nenhuma página pública responde: a taxa efetiva numa
+simulação real, o seguro prestamista, o número de parcelas para PJ, onde fica a área de consulta do
+contrato e como cada banco vai implantar a habilitação com 24 horas de antecedência.
+
+## Insumos para as hipóteses de uso (perguntas 3.1 e 3.2)
+
+### Impostos: o MEI paga pouco e o parcelamento oficial só vale para dívida vencida
+
+- O DAS do MEI em 2026 é de R\$ 82,05 (comércio ou indústria), R\$ 86,05 (serviços) ou R\$ 87,05
+  (comércio e serviços): 5% do salário mínimo de R\$ 1.621 mais R\$ 1 de ICMS e/ou R\$ 5 de ISS
+  (oficial: [Receita Federal, Simples Nacional](https://www8.receita.fazenda.gov.br/simplesnacional/Noticias/NoticiaCompleta.aspx%3Fid%3Dc3b2044c-ff97-432a-b33c-ecf2a3df6dc3)).
+- O parcelamento oficial do MEI alcança só débitos **vencidos**, apurados no Simei e já
+  declarados na DASN-Simei. Na prática, o débito de um ano só pode ser parcelado no ano seguinte,
+  depois da declaração. Vai até 60 parcelas, com parcela mínima de R\$ 50, multa de mora de até 20%
+  e juros pela Selic (oficial: [Manual do Parcelamento de Débitos do MEI, RFB, 02/09/2025](http://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Manual_Parcelamento_MEI.pdf)).
+
+**Para a hipótese "pagar impostos":** o imposto mensal do MEI é baixo e fixo. Com ele, a hipótese
+tende a pesar pouco no MEI. A condição de refutação do plano ("o cliente já usa o parcelamento
+oficial, que é mais barato") precisa de ajuste: o parcelamento oficial não cobre o imposto do mês,
+só o atrasado, e cobra multa. A hipótese ganha peso para ME e EPP, que pagam Simples sobre o
+faturamento, o que reforça deixá-la para a segunda onda.
+
+### Folha e 13º
+
+O MEI pode ter no máximo um empregado, o que o plano já registra. Não há dado público sobre quantos
+MEIs têm empregado registrado; a Receita não publica esse campo nos dados abertos do CNPJ.
+
+### Fornecedores
+
+Há fintechs de crédito entre empresas (Tino, Conta Simples, Compror, segundo a imprensa
+especializada: [Finsiders](https://finsidersbrasil.com.br/reportagem-exclusiva-fintechs/pagamentos-e-credito-b2b-atraem-novas-fintechs)),
+mas elas agem no checkout do fornecedor, não no Pix avulso. O dado de quanto o MEI compra a prazo
+de fornecedores não existe em fonte pública.
+
+### Preço das alternativas (contra-hipótese: cartão PJ e capital de giro já resolvem)
+
+Taxas médias por banco, publicadas pelo BC, na semana de `{python} janela` (mesma base do capítulo
+9 do estudo). O BC não publica a taxa do cartão de crédito PJ por banco.
+
+```{python}
+ordem = [GIRO, GIRO_LONGO, CONTA_G, CHEQUE, PESSOAL, CARTAO]
+t = pd.DataFrame({
+    "Bancos": [int(rs.loc[m, "count"]) for m in ordem],
+    "25% mais baratos até": [fmt_num(rs.loc[m, "25%"], 2) for m in ordem],
+    "Mediana": [med(m) for m in ordem],
+    "75% até": [fmt_num(rs.loc[m, "75%"], 2) for m in ordem],
+    "CAIXA": [tx_cx(m) for m in ordem],
+}, index=ordem)
+tabela(t)
+```
+
+<p class="nota">Taxa de juros prefixada, em % ao mês. Fonte: Banco Central, taxas de juros por
+modalidade e instituição.</p>
+
+O que a tabela diz para a viabilidade competitiva:
+
+- **Para a empresa, o crédito imediato hoje é o cheque especial**, com mediana de
+  `{python} med(CHEQUE)`% ao mês (CAIXA: `{python} tx_cx(CHEQUE)`%). Um Pix parcelado PJ com preço
+  perto do capital de giro (`{python} med(GIRO)`%) seria muito mais barato do que a alternativa que
+  está disponível na hora.
+- **Para o MEI, a comparação que conta é com o CPF.** O crédito pessoal tem mediana de
+  `{python} med(PESSOAL)`% e a CAIXA cobra `{python} tx_cx(PESSOAL)`%. Se o Parcelar Pix seguir a
+  taxa do crédito pessoal (a CAIXA não informa se ele entra nessa modalidade), o MEI já tem no CPF
+  um crédito no Pix mais barato que o cheque especial da empresa.
+- Os poucos números de crédito no Pix que circulam (a partir de 2,5% ao mês no BB com Pagaleve;
+  "cerca de 5%" sem fonte) ficam entre o capital de giro e o crédito pessoal.
+
+### Pronampe
+
+As fontes encontradas sobre o Pronampe em 2026 divergem: o teto de juros (Selic + 6% ao ano), o
+prazo (72 meses ou 96 meses com a MP 1.355/2026, que segundo um site perdeu a eficácia) e se o MEI
+pode contratar. Nenhuma fonte oficial foi lida. Fica como lacuna.
+
+## Lacunas e próximos passos
+
+| Lacuna | Como fechar |
+|---|---|
+| Taxas reais de crédito no Pix, PF e PJ | Simulações nos apps durante o benchmark de jornadas (mesmo valor e prazo em todos) |
+| Itaú Empresas: modalidade do "Pague parcelado com Pix" | Benchmark no app Itaú Empresas |
+| Bradesco: página oficial do Pix com Crédito | Leitura no site ou benchmark no app |
+| Seguro prestamista no mercado | Benchmark nos apps |
+| Definição de "usuário pagador" no Regulamento do Pix; se o simulador da 603 vale para o app do MEI | Anexo da Resolução BCB 1/2020 e consulta ao jurídico |
+| Nome do produto e vedação de uso da marca Pix | Consulta ao jurídico |
+| Pronampe 2026 e elegibilidade do MEI | Página oficial do programa ou área de Crédito |
+| Volume de crédito contratado no Pix | Não há dado público. O BC prevê identificar essas operações (art. 15-I), o que pode gerar estatística depois de jul/2027 |
+
+## Fontes
+
+Oficiais
+
+- Banco Central. Resoluções BCB [601](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601), [602](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602) e [603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603), de 23/10/2026 (DOU de 26/10/2026); [Voto 131/2026–BCB](https://normativos.bcb.gov.br/Votos/BCB/2026131/Voto_do_BC_131_2026.pdf).
+- Banco Central. Taxas de juros por modalidade e instituição (base do capítulo 9 do estudo).
+- Receita Federal. [Manual do Parcelamento de Débitos do MEI](http://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Manual_Parcelamento_MEI.pdf) (02/09/2025); [valor do DAS-MEI 2026](https://www8.receita.fazenda.gov.br/simplesnacional/Noticias/NoticiaCompleta.aspx%3Fid%3Dc3b2044c-ff97-432a-b33c-ecf2a3df6dc3).
+- Páginas das instituições: [CAIXA Parcelar Pix](https://www.caixa.gov.br/pix/parcelar/Paginas/default.aspx), [BB Parcele seu Pix](https://www.bb.com.br/site/pra-voce/emprestimo/emprestimo-pessoal/parcele-seu-pix/), [Nubank Pix no crédito](https://blog.nubank.com.br/pix-no-credito/), [Nu Empresas Pix](https://nubank.com.br/empresas/conta/pix), [Inter Pix](https://inter.co/pix/), [PicPay](https://picpay.com/pt-br/pf/conta-digital), [Itaú Pix com cartão](https://feito.itau.com.br/saiba-como-fazer-pix-parcelado/), [Itaú Empresas Pix](https://www.itau.com.br/empresas/pix), [Itaú Empresas, blog](https://blog.itau.com.br/empresas/pix-para-empresas-melhores-opcoes), [Santander Pix](https://www.santander.com.br/pagamentos/pix/), [Santander Pix PJ](https://www.santander.com.br/empresas/pagamentos-e-recebimentos/pix), [BTG Pagamentos Parcelados](https://empresas.btgpactual.com/pix-parcelado), [Mercado Pago Pix com cartão](https://www.mercadopago.com.br/blog/pix-com-cartao-de-credito-mercado-pago), [Sicredi](https://www.sicredi.com.br/site/blog/pix/pix-parcelado-como-funciona/), [InfinitePay](https://www.infinitepay.io/pix-parcelado).
+
+Imprensa e agregadores
+
+- [Agência Brasil via O Povo, 04/12/2025](https://www.opovo.com.br/noticias/economia/2025/12/04/apos-adiamentos-banco-central-desiste-de-regular-pix-parcelado.html): BC desiste de regular o Pix Parcelado.
+- [IstoÉ Dinheiro, 04/09/2026](https://istoedinheiro.com.br/caixa-lanca-pix-parcelado-para-clientes) e [Let's Money, 04/09/2026](https://www.letsmoney.com.br/credito/caixa-parcelar-pix-credito-app/): lançamento do Parcelar Pix.
+- [Let's Money](https://www.letsmoney.com.br/pix/bradesco-lanca-pix-parcelado-fora-limite-cartao/) e [Canaltech](https://canaltech.com.br/mercado/bradesco-lanca-pix-parcelado-sem-depender-do-limite-do-cartao-de-credito/): Bradesco Pix com Crédito.
+- [Times Brasil, 21/05/2025](https://timesbrasil.com.br/brasil/btg-pactual-lanca-pix-parcelado-para-empresas-com-debito-no-limite-do-cartao/): BTG Pix parcelado PJ.
+- [Portal do Fomento, 26/05/2025](https://www.portaldofomento.com.br/noticia.php?id=9312&id_ncat=4): Itaú, InfinitePay, Mercado Pago e Barte.
+- [Mobile Time, 03/08/2026](https://www.mobiletime.com.br/terra-externa/03/08/2026/bb-parcelamento-pix/): BB e Pagaleve para PJ.
+- [Monitor Mercantil, 23/02/2023](https://monitormercantil.com.br/itau-unibanco-lanca-o-parcelamento-via-pix/): Itaú, parcelamento via crédito pessoal.
+- [Serasa, 28/04/2026](https://www.serasa.com.br/limpa-nome-online/blog/bancos-pix-parcelado/): comparativo de bancos (agregador).
+- [Finsiders Brasil](https://finsidersbrasil.com.br/reportagem-exclusiva-fintechs/pagamentos-e-credito-b2b-atraem-novas-fintechs): fintechs de crédito B2B.

@@ -1,0 +1,78 @@
+---
+title: "O uso é pagar fornecedor, digitando o destino"
+---
+
+```{python}
+from _setup import *
+```
+
+::: {.abertura}
+Dados abertos, mercado e Sebrae apontam para o mesmo uso: pagar outra empresa. É assim que os bancos
+vendem o produto, e é o pagamento grande que o empresário inicia digitando a chave ou os dados da
+conta, não lendo um QR Code de cobrança. Impostos e folha, as outras situações sugeridas pela rede
+de agências, pesam pouco no MEI.
+:::
+
+## Fornecedor sustenta a demanda; imposto e folha pesam pouco no MEI
+
+Do valor que as empresas pagam via Pix, `{python} fmt_pct(d7["Outras empresas"], 0)` vai para outras
+empresas, e é assim que o mercado vende o produto: Itaú, BTG e InfinitePay falam em pagar o
+fornecedor. O Sebrae confirma a preferência do lado do pagador: o Pix é o meio preferido para pagar
+fornecedores por `{python} fmt_pct(SEBRAE_PIX_FORN["MEI"], 0)` dos MEIs,
+`{python} fmt_pct(SEBRAE_PIX_FORN["ME"], 0)` das microempresas e
+`{python} fmt_pct(SEBRAE_PIX_FORN["EPP"], 0)` das de pequeno porte. As outras duas situações de uso
+sugeridas pela rede de agências perdem força no MEI, e o levantamento do time acrescenta uma quarta.
+
+| Situação de uso | O que os dados mostram | O que o mercado e as regras mostram | Para o MEI |
+|---|---|---|---|
+| Pagar fornecedor | `{python} fmt_pct(d7["Outras empresas"], 0)` do valor pago por empresas vai a outras empresas | Itaú, BTG e InfinitePay vendem o produto para isso | **Sustentada** |
+| Pagar impostos | `{python} fmt_pct(d7["Governo"], 1)` do valor vai ao governo | DAS fixo de R\$ `{python} fmt_num(DAS_MEI[0], 2)` a R\$ `{python} fmt_num(DAS_MEI[1], 2)` por mês; o parcelamento oficial só alcança dívida vencida e declarada, com multa | Fraca |
+| Pagar folha e 13º | Pagamentos a pessoas ficam `{python} fmt_pct(b2p_dez - 1, 0)` acima do normal em dezembro | O MEI pode ter no máximo um empregado | Fraca |
+| Pagar à vista com desconto e parcelar no banco | Não mostram descontos | Hipótese do levantamento do time; os números de desconto que circulam são do varejo on-line (lojistas que dão desconto ao consumidor) | Hipótese a medir |
+
+As duas hipóteses ganham peso em microempresas e empresas de pequeno porte, que pagam imposto sobre
+o faturamento e têm folha: candidatas para a segunda onda.
+
+::: {.nota}
+"Outras empresas" inclui aluguel e serviços, não só fornecedor. Detalhes nos capítulos
+[6](https://mrlnlms.github.io/pix-pequenas-empresas/analises/06-sazonalidade.html) e
+[7](https://mrlnlms.github.io/pix-pequenas-empresas/analises/07-destino-finalidade.html);
+parcelamento do MEI: [manual da Receita Federal](http://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Manual_Parcelamento_MEI.pdf);
+preferência por porte: [Sebrae](https://agenciasebrae.com.br/economia-e-politica/pix-e-a-forma-de-pagamento-preferida-por-quase-seis-em-cada-10-donos-de-pequenos-negocios/).
+:::
+
+## O pagamento a fornecedor é digitado, não cobrado por QR Code
+
+```{python}
+nomes_forma = {"MANU": "Dados da conta digitados", "DICT": "Chave Pix",
+               "QRDN": "QR Code dinâmico (cobrança)", "QRES": "QR Code estático"}
+f = forma.loc[list(nomes_forma)][::-1]
+fig, ax = plt.subplots(figsize=(8, 3.4))
+yy = range(len(f))
+ax.barh([i + 0.18 for i in yy], f["vllanliq"], height=0.34, color=AZUL, label="Valor")
+ax.barh([i - 0.18 for i in yy], f["qtlanliq"], height=0.34, color=CINZA, label="Quantidade")
+for i, (v, q) in enumerate(zip(f["vllanliq"], f["qtlanliq"])):
+    ax.text(v + 0.01, i + 0.18, fmt_pct(v, 0), va="center", fontsize=9, color=AZUL)
+    ax.text(q + 0.01, i - 0.18, fmt_pct(q, 0), va="center", fontsize=9, color=TEXTO_2)
+ax.set_yticks(list(yy), [nomes_forma[k] for k in f.index])
+ax.xaxis.set_major_formatter(mtick.PercentFormatter(1.0, decimals=0))
+ax.set_xlim(0, 0.6)
+ax.legend(frameon=False, loc="lower right", fontsize=9)
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+titulo_fig(fig, f"{fmt_pct(digitado, 0)} do valor pago a outras empresas sai por dados digitados "
+                "ou chave Pix")
+mostrar(fig)
+```
+
+O QR Code de cobrança é quase metade dos Pix entre empresas, mas pouco do valor. O pagamento grande
+a outra empresa é um Pix que o pagador inicia digitando o destino, e é nessa jornada, inclusive no
+gerenciador PJ e no internet banking, que o crédito precisa aparecer. A regra veda a oferta no Pix
+agendado, o que tira do produto o fornecedor pago com data marcada; a vedação no Pix Automático
+quase não pesa (`{python} fmt_pct(forma.loc["AUTO", "vllanliq"], 1)` do valor).
+
+::: {.nota}
+Pagamentos de empresas a outras empresas, sem transferências entre contas próprias, de
+`{python} a7["periodo12"]`. O BC não publica dicionário das formas de iniciação. Detalhes no
+[capítulo 7](https://mrlnlms.github.io/pix-pequenas-empresas/analises/07-destino-finalidade.html).
+:::

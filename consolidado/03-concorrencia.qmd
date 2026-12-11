@@ -1,0 +1,135 @@
+---
+title: "O concorrente está fora do CNPJ: CPF, cartão e boleto"
+---
+
+```{python}
+from _setup import *
+```
+
+::: {.abertura}
+Um Pix parcelado no CNPJ do MEI não disputa com outro produto no CNPJ. Disputa com o crédito que o
+dono já tem no CPF, que a regra trata do mesmo jeito; com o cartão PJ, o crédito imediato mais usado
+pelas microempresas e o único sem preço público; e com o boleto a prazo, que segue sendo a forma
+dominante de pagar fornecedor.
+:::
+
+## Para o Banco Central e para o próprio dono, o MEI já é quase pessoa física
+
+As Resoluções BCB 601 e 602, aprovadas com a 603, criam o painel de dívidas consolidadas (com alerta
+quando as parcelas chegam a 40% da renda) e a autorização para receber ofertas de crédito. As duas
+valem para "pessoas naturais, inclusive empresários individuais", e o MEI é um empresário
+individual. Um crédito no CNPJ do MEI tende a carregar as mesmas exigências de um crédito no CPF.
+
+| Regra | O que exige | Vale para empresas? | Vale para o MEI? |
+|---|---|---|---|
+| Res. BCB 603: crédito durante o Pix | Habilitação prévia com espera de 24 horas; valor devolvido abate o crédito; sem Pix Automático nem agendado | Sim | Sim |
+| Simulador obrigatório (603, art. 15-N) | Simulação antes de contratar | Só "aplicativos utilizados por pessoas naturais" | A confirmar com o jurídico |
+| Res. BCB 601: painel de dívidas | Dívidas consolidadas; alerta quando as parcelas chegam a 40% da renda | Não | Sim, como empresário individual |
+| Res. BCB 602: ofertas ativas | Autorização do cliente para receber ofertas de crédito | Não | Sim, como empresário individual |
+
+Na prática, o dono também trata as duas contas como uma. Os dados do BC não ligam o CPF do dono ao
+CNPJ do MEI, mas o Sebrae mede: `{python} fmt_pct(SEBRAE_CONTA_PESSOAL, 0)` dos donos de pequenos
+negócios pagam despesas da empresa com a conta pessoal, e a prática é mais comum quanto menor a
+empresa. Quem já paga a empresa pelo CPF tende a usar o crédito do CPF quando falta dinheiro, e é
+com ele que um produto no CNPJ compete.
+
+::: {.nota}
+Resoluções [601](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601)
+e [602](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602).
+Vigência principal: 1º de julho de 2027. Mistura de contas: [Sebrae, Hábitos Financeiros dos
+Pequenos Negócios 2025](https://agenciasebrae.com.br/cultura-empreendedora/61-dos-empreendedores-brasileiros-fazem-pagamentos-da-empresa-com-a-conta-pessoal/),
+6.250 entrevistas. Detalhes no
+[capítulo 8](https://mrlnlms.github.io/pix-pequenas-empresas/analises/08-mesma-titularidade.html).
+:::
+
+## O crédito no Pix mais usado pelas empresas é o único sem preço público
+
+```{python}
+linhas = [
+    (CHEQUE, "Cheque especial PJ", "Santander PJ"),
+    (CARTAO, "Cartão parcelado (PF)", "Nubank, Inter, PicPay, Itaú, Santander"),
+    (PESSOAL, "Crédito pessoal (PF)", "CAIXA, BB, Bradesco"),
+    (CONTA_G, "Conta garantida PJ", "Itaú Empresas"),
+    (GIRO, "Capital de giro até 1 ano PJ", "contratado antes, não na hora"),
+]
+fig, ax = plt.subplots(figsize=(8, 4.1))
+n = len(linhas)
+for i, (m, nome, quem) in enumerate(linhas):
+    yy = n - i
+    ax.plot([rs.loc[m, "25%"], rs.loc[m, "75%"]], [yy, yy], color="#d6d6d6", linewidth=9,
+            solid_capstyle="butt", zorder=1)
+    ax.plot([med(m)] * 2, [yy - 0.22, yy + 0.22], color=TEXTO_2, linewidth=1.5, zorder=2)
+    if m in cx.index:
+        ax.scatter([cx.loc[m, "taxa_mes"]], [yy], color=VERMELHO, s=45, zorder=3)
+    x_txt = max(rs.loc[m, "75%"], cx.loc[m, "taxa_mes"] if m in cx.index else 0)
+    ax.text(x_txt + 0.6, yy, quem, va="center", fontsize=8, color=TEXTO_2)
+ax.scatter([PAGALEVE_TAXA], [0], color=LARANJA, marker="D", s=45, zorder=3)
+ax.text(PAGALEVE_TAXA + 0.4, 0, "BB + Pagaleve (PJ): a partir de 2,5%", va="center", fontsize=8,
+        color=LARANJA)
+ax.text(0.3, -1, "Nubank e BTG: o BC não publica a taxa do cartão PJ", va="center", fontsize=8.5,
+        color=VERMELHO, style="italic")
+ax.set_yticks(list(range(n, 0, -1)) + [0, -1],
+              [l[1] for l in linhas] + ["Crédito de parceiro", "Cartão PJ"])
+ax.set_ylim(-1.6, n + 0.6)
+ax.set_xlim(0, 26)
+ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"{fmt_num(v, 0)}%"))
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+ax.set_xlabel("Taxa de juros ao mês (faixa central dos bancos; traço: mediana; ponto vermelho: CAIXA)")
+titulo_fig(fig, "Cada modelo tem preço de referência, menos o cartão PJ")
+mostrar(fig)
+```
+
+Nenhum banco publica a taxa do crédito no Pix, mas cada um usa uma modalidade cujo preço o BC
+publica, menos o cartão PJ, que está por trás dos dois produtos PJ mais diretos (Nubank e BTG). O
+cartão é também o crédito imediato que as microempresas mais usam:
+`{python} fmt_pct(cart_micro, 0)` do saldo de crédito delas, contra `{python} fmt_pct(lim_micro, 0)`
+do cheque especial e da conta garantida somados. Um produto PJ com preço perto do capital de giro
+(`{python} fmt_num(med(GIRO), 2)`% ao mês) ficaria abaixo de quase todas as alternativas imediatas,
+mas essa faixa é otimista para o pequeno: a inadimplência das micro é de
+`{python} fmt_pct(inad["Micro"], 1)`, contra `{python} fmt_pct(inad["Grande"], 1)` nas grandes, e as
+medianas misturam todos os portes. A faixa de 3,5% a 5,5% ao mês "conforme o rating do CNPJ", que
+circula no levantamento do time, não tem fonte e não foi encontrada em nenhum banco.
+
+::: {.nota}
+Taxas prefixadas da semana de `{python} a9["periodo_janela"]`; a modalidade de cada banco vem da
+desk research. O preço real do cartão PJ só aparece simulando nos apps. Detalhes no
+[capítulo 9](https://mrlnlms.github.io/pix-pequenas-empresas/analises/09-preco-credito.html).
+:::
+
+## Pix e boleto são o mesmo problema para quem paga o fornecedor
+
+```{python}
+cores5 = {"Boleto": AZUL, "TED": LARANJA, "Cheque": VERDE_AGUA}
+fig, ax = plt.subplots()
+for i, c in cores5.items():
+    ax.plot(ind.index, ind[i], color=c)
+ax.axhline(100, color="#bdbdbd", linewidth=0.8)
+pix = pd.Timestamp("2020-11-01")
+ax.axvline(pix, color=TEXTO_2, linewidth=0.8, linestyle=":")
+ax.text(pix, 8, " chegada do Pix", fontsize=8.5, color=TEXTO_2, va="bottom")
+ax.set_ylim(0, max(ind.max().max(), 100) * 1.1)
+eixo_anos(ax, ind.index[0], ult11, 14)
+rotular_fins(ax, ult11, {f"{i} {fmt_num(ind[i].iloc[-1], 0)}": ind[i].iloc[-1] for i in cores5})
+ax.set_ylabel("Quantidade em 12 meses (2019 = 100)")
+titulo_fig(fig, "Desde a chegada do Pix, TED e cheque encolheram; o boleto, não")
+mostrar(fig)
+```
+
+Nos 12 meses até `{python} fmt_mes(a11["ult"])`, foram pagos
+`{python} fmt_pct(a11["var_boleto_q19"], 0)` mais boletos que em 2019, com valor médio de R\$
+`{python} fmt_num(a11["tk_boleto"], 0)`, na mesma ordem do Pix entre pequenas empresas. O Pix não
+tirou espaço do boleto, a cobrança com vencimento que pode ser o "compre agora, pague depois" entre
+empresas. Nas notas fiscais entre empresas, o boleto ainda é
+`{python} fmt_pct(QIVE_BOLETO, 0)` dos pagamentos em 2026, e o Pix, `{python} fmt_pct(QIVE_PIX, 0)`
+(Qive). A "queda de 7,4% do boleto" citada no levantamento do time é das vendas on-line em lojas da
+Nuvemshop, não do pagamento entre empresas. O mercado trata os dois juntos: o BTG parcela Pix e boleto no mesmo produto, e as fintechs
+de crédito entre empresas parcelam no checkout do fornecedor. Um produto PJ da CAIXA teria de
+decidir se parcela só o Pix.
+
+::: {.nota}
+A série não separa o boleto pago por empresas nem mostra o prazo negociado. Notas fiscais:
+[Qive, Panorama do Contas a Pagar 2026](https://qive.com.br/sala-de-imprensa/boleto-perde-espaco-no-b2b-mas-pix-nao-e-o-substituto-depositos-bancarios-lideram-avanco),
+operações de janeiro a 15 de agosto. Detalhes no
+[capítulo 11](https://mrlnlms.github.io/pix-pequenas-empresas/analises/11-substituicao-meios.html).
+:::

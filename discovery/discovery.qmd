@@ -1,0 +1,171 @@
+---
+title: "Material do time: Discovery, Matriz CSD e apresentação"
+subtitle: "Pix Parcelado PJ: o que os três documentos do Figma afirmam, de onde vem e o que se sobrepõe à nossa pesquisa"
+date: "2026-12-11"
+lang: pt-BR
+---
+
+::: {.abertura}
+Os três documentos do time (o board de Discovery, a Matriz CSD e a apresentação BEOPF) vêm da mesma
+origem: o board de Discovery no Figma. Eles **não derivam da síntese**: nenhum número dos dados
+abertos aparece neles, e um ponto a contradiz (a "queda do boleto"). O que trazem de novo é
+sobretudo comportamento do pequeno empresário, com dados do Sebrae, e propostas de produto. Parte
+das afirmações se confirma, parte não tem fonte, e algumas estão desatualizadas diante das regras
+de outubro de 2026 ou foram tiradas do varejo on-line e aplicadas ao pagamento entre empresas.
+:::
+
+::: {.nota}
+Documentos em `docs/`: `[BEOPF] PIX Parcelado PJ.pdf` (5 páginas), `Pix Parcelado - Discovery
+Estruturado.pdf` e `Pix Parcelado - CSD.pdf` (boards de 1 página), todos exportados do Figma em
+11/12/2026. As verificações foram feitas em 11/12/2026, por busca na web. Comparações com a
+[desk research](../desk/desk-research.html) e com os dados abertos
+([relatório](../relatorio/relatorio.html)).
+:::
+
+## Os três documentos
+
+| Documento | O que é | Conteúdo |
+|---|---|---|
+| Discovery Estruturado | Board de trabalho | Quatro focos de investigação tirados do briefing; três blocos consolidados (Condições de mercado, Comportamento do PJ pagador, Dados macro e canais) com fontes; bloco de Insights; notas sobre regulação e o benchmark PF |
+| Matriz CSD | Certezas, suposições e dúvidas | 3 certezas, 5 suposições, 15 dúvidas; parte das dúvidas tem resposta, marcada como respondida ou parcialmente respondida |
+| BEOPF | Apresentação | Versão em texto corrido dos três blocos consolidados e dos Insights do Discovery, com quatro frentes de atuação para a CAIXA |
+
+## De onde vem o conteúdo
+
+**Não vem da síntese.** A síntese e o relatório falam de 13,5 milhões de empresas pagadoras, valor
+médio por porte, sazonalidade, taxas do BC por modalidade e boleto em alta. Nada disso aparece no
+material do time. Um ponto vai contra: o material fala em "queda do boleto (-7,4%)", e os dados do
+BC mostram 32% mais boletos pagos que em 2019.
+
+**A origem é o board de Discovery.** A apresentação BEOPF reescreve, quase frase a frase, os três
+blocos consolidados e os Insights do board: mesmos números (61%, 59% e 46%, 44%, 52%, -7,4%,
+3,5% a 5,5%, 30 a 59 dias), mesma ordem. A Matriz CSD responde às dúvidas com as mesmas fontes.
+
+**As fontes são outras.** O board cita Sebrae (duas pesquisas), Febraban (tecnologia bancária),
+Antecipa Fácil, Shakers (com NuvemCommerce e Global Payments Report), páginas do Itaú Empresas, Nu
+Empresas e InfinitePay, um escritório de advocacia (CSMV) e o briefing da CAIXA. Dessas, só as
+páginas dos bancos coincidem com a nossa desk research.
+
+## Afirmação a afirmação
+
+Cada afirmação relevante, onde aparece (**D** Discovery, **C** CSD, **B** BEOPF), a fonte que o
+material cita e como ela fica diante da verificação e da nossa pesquisa.
+
+### Oferta e modalidades
+
+| Afirmação | Onde | Fonte citada | Situação |
+|---|---|---|---|
+| A oferta PJ se divide entre limite do cartão corporativo (Nubank, Inter, Itaú) e linha dedicada de giro ou conta garantida (BB, InfinitePay, Itaú) | D, B | Páginas dos bancos | **Confirma em parte.** Nubank e Itaú no cartão, Itaú na conta garantida e InfinitePay com limite próprio batem com a desk. O BB só parcela para PJ no checkout de lojas parceiras da Pagaleve, não com linha própria. A oferta do Inter para empresas não foi verificada (o Inter parcela no cartão para pessoa física). O BTG, com o produto PJ mais explícito, não aparece |
+| Players PJ: Nu Empresas, Itaú Empresas, BB, Inter e InfinitePay; a Cora só recebe | C | Não citada | **Confirma em parte**, pelas mesmas razões; faltam BTG e Sicredi |
+| Bancos tradicionais preferem linha própria para não travar o limite do cartão | D, B | Não citada | **Sem fonte.** Na desk, os grandes bancos usam empréstimo pessoal no PF e, no PJ, cartão (Itaú, BTG) ou conta garantida (Itaú) |
+| "O mercado faz no cartão, a CAIXA no CDC" | D | Benchmark PF (out/2025) | **Confirma**: é o que a desk encontrou no PF |
+| Oferta PJ "existe, segundo fontes secundárias", sem dizer quais | D | Estudo citado no briefing | **Respondida pela desk**: seis instituições, com nome e modalidade |
+
+### Parâmetros: parcelas, carência e taxa
+
+| Afirmação | Onde | Fonte citada | Situação |
+|---|---|---|---|
+| Prazos de 12x a 18x, até 24x em linhas de giro | D, B | Páginas dos bancos | **Confirma no PF**, não no PJ: Nubank e Santander até 12, Inter até 18 e Itaú (cartão) até 24 são números de pessoa física. Para PJ, nenhum banco publica número de parcelas |
+| Máximo de 12x (Nubank, Itaú) e 18x (BB, Inter); parcela mínima de R\$ 1 (InfinitePay) e R\$ 5 (Inter) | C | Não citada | **Mistura PF e PJ.** R\$ 1 da InfinitePay confere; R\$ 5 do Inter vem de agregador e é PF |
+| Carência de 30 a 59 dias para a 1ª parcela, "praticada por Itaú e InfinitePay" | D, B, C | Páginas dos bancos | **Confirma em parte.** InfinitePay: até 30 dias (oficial). 59 dias aparece em agregadores para Santander e BB, no PF. Não há carência publicada pelo Itaú |
+| Taxas de 3,5% a 5,5% ao mês, conforme o rating do CNPJ | D, B | Não citada | **Sem fonte e contrária à desk**: nenhum banco publica a taxa. A faixa não foi achada em nenhuma busca. Não deve ser usada como dado |
+
+### Regras
+
+| Afirmação | Onde | Fonte citada | Situação |
+|---|---|---|---|
+| "Sem regulação específica (atualizado)": em 04/12/2025 o BC desistiu de regular e vetou o nome "Pix Parcelado" | D | Agência Brasil, IstoÉ Dinheiro | **Desatualizada.** O fato de 2025 confere, mas em 23/10/2026 o BC aprovou a Resolução 603, que regula a oferta de crédito durante o Pix a partir de 01/07/2027. O veto ao nome continua valendo |
+| Pix parcelado é produto proprietário, não arranjo padronizado; cada instituição define parcelas e regras | C | Não citada | **Confirma**, com ressalva: as condições são de cada banco, mas a forma de oferecer (habilitação com 24 horas, simulação, devolução que abate o crédito) passa a seguir a Res. 603 |
+| Pelas Res. 601 a 603, "todas as instituições" exibem simulação antes da senha, com parcela, juros, IOF, CET e total | C | Não citada | **Exagera.** O simulador da 603 é exigido "nos aplicativos utilizados por pessoas naturais", e as regras só valem a partir de jul/2027. Hoje, mostrar CET antes de contratar já é prática e regra geral de crédito; o que os bancos mostram de fato só o benchmark nos apps confirma |
+| É proibido seguro prestamista pré-selecionado | D, B, C | CSMV Advogados | **Não verificada.** A venda casada é vedada pelo Código de Defesa do Consumidor, mas a regra específica sobre seguro pré-marcado não foi encontrada. Fica para o jurídico |
+
+### Comportamento do pequeno empresário
+
+| Afirmação | Onde | Fonte citada | Situação |
+|---|---|---|---|
+| 61% dos empreendedores pagam despesas da empresa com a conta pessoal | D, B, C | Sebrae, Hábitos Financeiros dos Pequenos Negócios | **Nova e confirmada.** Pesquisa de 2025 com 6.250 entrevistas; o índice cai com o porte da empresa |
+| "60% entre MEIs" | D, B | Sebrae | **Provável erro de leitura.** O 60% que circula é o índice geral de 2023, não o do MEI. Uma edição anterior do Sebrae cita 63% para MEI |
+| Pix é o meio preferido para pagar fornecedores por 59% dos MEIs e 46% das MEs | D, B, C | Sebrae, meios de pagamento | **Nova e confirmada.** A mesma pesquisa dá 38% nas empresas de pequeno porte e 53% no total, contra 23% do boleto |
+| Só 44% conseguem formar reserva regularmente | D, B | Sebrae/PR | **Não confirmada.** O número não apareceu nas fontes do Sebrae encontradas |
+| O empresário parcela para não zerar o caixa, mesmo com dinheiro aplicado | D, B, C | Briefing (produto PF da CAIXA) | **Hipótese.** É um aprendizado do PF; para o PJ, o material só estende por analogia |
+| MEI e EI usam os limites de PF quando o de PJ é insuficiente | C (certeza) | Não citada | **Plausível, não medida.** Os dados abertos não veem a mistura CPF/CNPJ (capítulo 8). Os 61% do Sebrae apoiam, sem medir o uso de crédito |
+| Maior aderência entre MEI, EI e ME com um representante legal | C | Sebrae, briefing | **Hipótese.** O recorte de um representante vem do briefing; uso não é medido em nenhuma fonte |
+
+### Meios de pagamento e desconto à vista
+
+| Afirmação | Onde | Fonte citada | Situação |
+|---|---|---|---|
+| Queda do boleto de 7,4% | D, B | NuvemCommerce e Global Payments Report | **Fora de escopo.** O número é a queda das vendas por boleto em lojas da Nuvemshop, de junho a agosto, contra o ano anterior: comércio eletrônico, não pagamento entre empresas. Nos dados do BC, os boletos pagos são 32% mais que em 2019. Nas notas fiscais entre empresas (Qive), o boleto ainda é cerca de 73% das operações em 2026, e o Pix, 2% |
+| 52% dos vendedores e fornecedores dão desconto para Pix à vista | D, B, C | NuvemCommerce | **Fora de escopo.** São lojistas on-line oferecendo desconto ao consumidor, não fornecedores a empresas |
+| Desconto de 1% a 3% em antecipações e de 5% a 10% no atacado e varejo | D, C | Antecipa Fácil, Shakers | **Fonte comercial**, sem pesquisa por trás. O próprio material varia a faixa: 1% a 10% (BEOPF), 5% a 10% (CSD) e 5% a 15% (Insights) |
+| O Pix superou TED/DOC e boleto em transações urgentes e de menor valor | D, B | Banco Central | **Confirma para a TED**, que perdeu as transferências pequenas (capítulo 11). **Não para o boleto**, que cresceu |
+
+### Canais e acompanhamento
+
+| Afirmação | Onde | Fonte citada | Situação |
+|---|---|---|---|
+| O celular concentra a operação do MEI; a ME depende do internet banking e do gerenciador para aprovar pagamentos e gerir contratos | D, B | Febraban, Pesquisa de Tecnologia Bancária | **Sem número.** É coerente com o briefing e com o capítulo 7 (o valor pago a empresas sai sobretudo por dados digitados, como em pagamentos pelo internet banking), mas a pesquisa da Febraban não separa porte de empresa no trecho citado |
+| No cartão, as parcelas aparecem na fatura; em linha própria, num painel de contratos, com antecipação | C | Não citada | **Confirma** com a jornada da desk (Nubank, InfinitePay, CAIXA) |
+| O recebedor vê um Pix comum; o pagador consulta o contrato na área de empréstimos | C | Briefing | **Confirma** com o briefing e com a página do Parcelar Pix |
+
+## O que é novo em relação à nossa pesquisa
+
+Entram no relatório final, com a fonte original:
+
+- **Mistura de contas** (Sebrae, 2025): 61% dos empreendedores pagam despesas da empresa com a
+  conta pessoal, e o índice cai com o porte. É a primeira medida da fronteira CPF/CNPJ que os dados
+  abertos não alcançam.
+- **Pix para pagar fornecedor, por porte** (Sebrae): 59% dos MEIs, 46% das microempresas e 38% das
+  de pequeno porte. Os dados do BC mostram o Pix entre empresas no agregado; o Sebrae mostra que a
+  preferência cai com o porte.
+- **Hipótese da arbitragem**: pagar à vista com desconto e parcelar no banco. É a principal hipótese
+  nova do material; os números de desconto que a sustentam são do varejo on-line ou de fontes
+  comerciais, então ela vai para o questionário, não para os achados.
+
+Achado ao verificar o material, de outra fonte:
+
+- **O boleto domina as notas fiscais entre empresas** (Qive, 2026): cerca de 73% das operações de
+  pagamento, contra 2% do Pix. Reforça o achado do capítulo 11 de que o boleto segue vivo para pagar
+  fornecedor, e contradiz a "queda do boleto" do material.
+
+Não entram como dado: a faixa de taxa de 3,5% a 5,5%, os 44% com reserva, os 60% de MEI e o
+desconto de 52% dos fornecedores.
+
+## As propostas do material diante das regras e dos dados
+
+| Proposta (Insights) | O que as outras duas fontes acrescentam |
+|---|---|
+| Mostrar o parcelamento em todos os pagamentos Pix elegíveis, não só quando falta saldo | Pela Res. 603, a oferta só aparece para quem habilitou o crédito com 24 horas de antecedência. "Todos os pagamentos" vale para o cliente habilitado; a habilitação é o passo que decide |
+| Calculadora de vantagem à vista (parcela e custo total contra o desconto do fornecedor) | A simulação com CET já é exigida; a novidade seria a comparação com o desconto, que depende de o cliente informar o desconto. Os dados abertos não dizem se desconto à vista é comum entre empresas |
+| Oferta contextual a clientes com dinheiro aplicado | No MEI, a Res. 602 exige autorização prévia do cliente para ofertas ativas de crédito. A ideia depende dessa autorização |
+| Carência de 30 dias alinhada ao ciclo de venda | A InfinitePay já faz; é o único concorrente PJ com carência publicada |
+
+## A Matriz CSD depois das três fontes
+
+| Dúvida da matriz | Situação | Onde está a resposta |
+|---|---|---|
+| Quais bancos e fintechs já oferecem Pix parcelado PJ? | Respondida | Desk: seis instituições |
+| Existe mínimo e máximo de parcelas? Quem define? | Respondida em parte | Cada instituição; para PJ, os números não são publicados |
+| Como juros e valor final aparecem antes do pagamento? | Em parte | Res. 603 (a partir de jul/2027) e páginas dos bancos; o real, só no benchmark |
+| Como o PJ acompanha as parcelas? | Respondida | Fatura do cartão ou painel de contratos |
+| O banco gera comprovante específico e área de consulta? | Respondida | Briefing e páginas dos bancos |
+| Em quais situações o PJ usaria? | Em parte | Fornecedor é a mais sustentada (dados abertos e mercado); impostos e folha fracas no MEI; arbitragem é hipótese |
+| Que tipo de PJ usa mais? | Aberta | Nenhuma fonte mede uso; os dados abertos só mostram quem paga via Pix |
+| Qual a variação de uso ao longo dos meses? | Respondida para o Pix, aberta para o crédito | Capítulo 6: sem pico relevante nos pagamentos entre empresas |
+| Quanto o Pix parcelado representa no financiamento de compras? | Aberta | Não há estatística pública; o BC passa a identificar as operações depois de jul/2027 |
+| O cliente PJ quer o Pix parcelado? | Aberta | Pesquisa com usuários |
+| Em que momento da jornada o PJ decide parcelar? | Aberta | Pesquisa com usuários; a regra impõe que a habilitação venha antes |
+| O PJ sabe que tipo de limite o produto usa? | Aberta | Pesquisa com usuários |
+| Com que produto o PJ compara? | Aberta | Pesquisa com usuários; candidatos mapeados: cartão PJ, cartão PF, cheque especial, boleto a prazo |
+| O lançamento contábil pode confundir? | Aberta | Pesquisa com usuários |
+| Como filtrar os participantes? | Decidida pelo briefing | MEI, EI e ME com um representante legal, no papel de pagador |
+
+## Fontes da verificação
+
+- Sebrae. [61% dos empreendedores brasileiros fazem pagamentos da empresa com a conta pessoal](https://agenciasebrae.com.br/cultura-empreendedora/61-dos-empreendedores-brasileiros-fazem-pagamentos-da-empresa-com-a-conta-pessoal/); [Pix é a forma de pagamento preferida por quase seis em cada 10 donos de pequenos negócios](https://agenciasebrae.com.br/economia-e-politica/pix-e-a-forma-de-pagamento-preferida-por-quase-seis-em-cada-10-donos-de-pequenos-negocios/); [relatório Hábitos Financeiros](https://datasebrae.com.br/wp-content/uploads/2025/12/Habitos%E2%80%93financeiros.v3-compactado.pdf).
+- E-Commerce Brasil. [Pix ou cartão? Dados mostram como o brasileiro paga no comércio eletrônico](https://www.ecommercebrasil.com.br/noticias/pix-ou-cartao-dados-mostram-como-o-brasileiro-paga-no-comercio-eletronico) (origem dos -7,4%, dados da Nuvemshop).
+- Qive. [Boleto perde espaço no B2B, mas Pix não é o substituto](https://qive.com.br/sala-de-imprensa/boleto-perde-espaco-no-b2b-mas-pix-nao-e-o-substituto-depositos-bancarios-lideram-avanco); [Panorama do Contas a Pagar 2026](https://qive.com.br/panorama-do-contas-a-pagar-2026/capitulo-1).
+- InfinitePay. [Crédito para o Pix](https://www.infinitepay.io/pix-parcelado) (1ª parcela em até 30 dias).
+- Itaú Empresas. [Pix no cartão de crédito para empresas](https://blog.itau.com.br/empresas/pix-no-cartao-de-credito-para-empresas); [Pix com conta garantida](https://www.itau.com.br/relacoes-com-investidores/noticias/itau-empresas-e-o-primeiro-banco-a-oferecer-pix-para-pequenas-e-medias-empresas-utilizando-conta-garantida/?lang=en).
+- Serasa. [Bancos com Pix parcelado](https://serasa.com.br/limpa-nome-online/blog/bancos-pix-parcelado) (agregador: 59 dias no BB).
+- Regras e demais bancos: ver a [desk research](../desk/desk-research.html).

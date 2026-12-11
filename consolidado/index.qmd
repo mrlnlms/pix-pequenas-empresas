@@ -1,0 +1,91 @@
+---
+title: "Pix Parcelado PJ: relatório consolidado"
+subtitle: "Mercado, regras, dados públicos e o levantamento do time"
+---
+
+```{python}
+from _setup import *
+```
+
+::: {.abertura}
+Muitas empresas pagam via Pix, os valores cabem nos produtos que já existem e quase nenhum banco
+oferece crédito à empresa nesse momento. Mas a regra do Banco Central que entra em vigor em julho de
+2027 exige que o cliente habilite a oferta 24 horas antes de usá-la, e a necessidade das empresas
+não tem mês certo. Um Pix Parcelado PJ teria de ser contratado antes de ser preciso, competiria com
+um cartão PJ cujo preço ninguém publica e, no MEI, com o crédito que o dono já tem no CPF, num
+público em que `{python} fmt_pct(SEBRAE_CONTA_PESSOAL, 0)` dos empresários já pagam despesas da
+empresa pela conta pessoal.
+:::
+
+::: {.nota}
+Junta a desk research de mercado e regras (consultas de 10 e 11/12/2026) e a análise de dados
+públicos [Pix e pequenas empresas](https://mrlnlms.github.io/pix-pequenas-empresas/) (Pix até
+`{python} fmt_mes(a2["ultimo"])`). Os dados públicos não separam o MEI como pagador: os números
+descrevem o conjunto das empresas. Inclui o [levantamento do time](../../discovery/discovery.html)
+(Discovery, Matriz CSD e apresentação), com o que se confirmou nas fontes originais.
+:::
+
+## A pergunta que decide
+
+O MEI já tem no CPF um crédito no Pix que cobre os valores entre empresas, custa menos que o
+cheque especial da empresa e, pela regra, recebe as mesmas proteções que teria no CNPJ. Um produto
+no CNPJ só se justifica se entregar algo que o CPF não entrega, e se a empresa aceitar habilitá-lo
+antes de precisar. O que medir está em [O que levar para a pesquisa](05-pesquisa.qmd).
+
+Se nenhum ganho do CNPJ pesar para o MEI, o produto tende a fazer mais sentido para microempresas e
+empresas de pequeno porte, que não têm o atalho do CPF.
+
+## Os quatro temas
+
+**[Há espaço: muitas empresas pagam via Pix, quase ninguém empresta nesse momento](01-espaco.qmd)**
+
+- `{python} fmt_num(a2["pag_ult"] / 1e6, 1)` milhões de empresas pagaram via Pix em
+  `{python} fmt_mes(a2["ultimo"])`, `{python} fmt_pct(a2["pag_ult"] / a2["pag_ano_ant"] - 1, 0)` a
+  mais que um ano antes.
+- Só seis instituições oferecem crédito à empresa no momento do Pix; a CAIXA não está entre elas.
+- O Pix médio entre empresas, de R\$ `{python} fmt_num(tk.min(), 0)` a R\$
+  `{python} fmt_num(tk.max(), 0)`, cabe no Parcelar Pix e no teto do Nubank PJ.
+
+**[O uso é pagar fornecedor, digitando o destino](02-uso.qmd)**
+
+- `{python} fmt_pct(d7["Outras empresas"], 0)` do valor que as empresas pagam via Pix vai a outras
+  empresas, e o Pix é o meio preferido para pagar fornecedor por
+  `{python} fmt_pct(SEBRAE_PIX_FORN["MEI"], 0)` dos MEIs.
+- `{python} fmt_pct(digitado, 0)` do valor pago a outras empresas sai por dados digitados ou chave,
+  não por QR Code.
+- Impostos (`{python} fmt_pct(d7["Governo"], 1)` do valor) e folha pesam pouco no MEI.
+
+**[O concorrente está fora do CNPJ: CPF, cartão e boleto](03-concorrencia.qmd)**
+
+- `{python} fmt_pct(SEBRAE_CONTA_PESSOAL, 0)` dos donos de pequenos negócios pagam a empresa pela
+  conta pessoal, e as regras do BC tratam o MEI como pessoa física.
+- O cartão PJ é `{python} fmt_pct(cart_micro, 0)` do saldo de crédito das microempresas e o único
+  crédito no Pix sem preço público.
+- Foram pagos `{python} fmt_pct(a11["var_boleto_q19"], 0)` mais boletos que em 2019; nas notas
+  fiscais entre empresas, o boleto é `{python} fmt_pct(QIVE_BOLETO, 0)` dos pagamentos.
+
+**[A regra decide o desenho: habilitar antes, e o risco fica com quem paga](04-regra.qmd)**
+
+- A oferta só aparece 24 horas depois de habilitada, e nenhum mês concentra a necessidade.
+- As propostas do time (oferta em todo Pix, oferta a quem tem dinheiro aplicado) dependem da
+  habilitação e, no MEI, da autorização de ofertas.
+- Num golpe, só `{python} fmt_pct(a12["dev12"], 0)` do valor volta; as parcelas continuam.
+
+## O que ninguém responde
+
+::: {.nota}
+- Se existe demanda: só a pesquisa com usuários responde.
+- Se o MEI já usa o Parcelar Pix para pagar empresas: só os dados internos da CAIXA respondem.
+- Quanto custa de fato o crédito no Pix: nenhum banco publica; só simulando nos apps. A faixa de
+  3,5% a 5,5% ao mês que circula não tem fonte.
+- Se o desconto à vista é comum entre empresas: os números que circulam são do varejo on-line.
+- Quanto crédito já é contratado no Pix: não há estatística pública; o BC passará a identificar
+  essas operações depois de julho de 2027.
+
+:::
+
+::: {.nota}
+Material de apoio: [desk research](../../desk/desk-research.html),
+[levantamento do time](../../discovery/discovery.html), [cruzamento detalhado](../../cruzamento/cruzamento.html)
+e o livro [Pix e pequenas empresas](https://mrlnlms.github.io/pix-pequenas-empresas/).
+:::

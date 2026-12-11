@@ -1,0 +1,56 @@
+# Relatório consolidado do Pix Parcelado PJ: dados abertos (livro), desk research (desk/) e
+# levantamento do time (discovery/), organizado por tema. Livro Quarto próprio, fora do livro e do
+# site público. Renderizar de dentro desta pasta: QUARTO_PYTHON=../.venv/bin/python quarto render
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Pix Parcelado PJ"
+  subtitle: "Relatório consolidado"
+  language: pt
+  # Mesma navegação do livro dos dados abertos: menu no topo, menu lateral escondido em styles.css.
+  # O título do livro leva à home (Conclusões); um item de menu para ela ficaria marcado como ativo
+  # em todas as páginas.
+  navbar:
+    left:
+      - text: "Espaço"
+        href: 01-espaco.qmd
+      - text: "Uso"
+        href: 02-uso.qmd
+      - text: "Concorrência"
+        href: 03-concorrencia.qmd
+      - text: "Regra"
+        href: 04-regra.qmd
+      - text: "Pesquisa"
+        href: 05-pesquisa.qmd
+  chapters:
+    - index.qmd
+    - 01-espaco.qmd
+    - 02-uso.qmd
+    - 03-concorrencia.qmd
+    - 04-regra.qmd
+    - 05-pesquisa.qmd
+
+lang: pt-BR
+
+crossref:
+  chapters: false
+
+format:
+  html:
+    theme: cosmo
+    css: consolidado.css
+    toc: false
+    number-sections: false
+    include-after-body: ../sintese/modo-slides.html
+    fig-column: page
+    fig-width: 8
+    fig-height: 4.2
+    fig-dpi: 150
+
+execute:
+  echo: false
+  warning: false
+
+jupyter: python3

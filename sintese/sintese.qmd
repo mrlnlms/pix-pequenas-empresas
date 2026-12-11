@@ -1,0 +1,282 @@
+---
+title: "Pix Parcelado PJ: o que os dados públicos dizem"
+lang: pt-BR
+---
+
+```{python}
+import os
+import sys
+import textwrap
+sys.path.insert(0, "../analises")
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
+import pandas as pd
+from _achados import PARCELAR_PIX, cap02, cap03, cap06, cap09, cap11
+from _comum import (fmt_mes, fmt_num, fmt_pct, eixo_anos, rotular_fins, AZUL, LARANJA, VERDE_AGUA,
+                    CINZA, VERMELHO, TEXTO, TEXTO_2, MESES_PT, ORDEM_PORTE)
+
+a2, a3, a6, a9, a11 = cap02(), cap03(), cap06(), cap09(), cap11()
+PNG = os.environ.get("SINTESE_PNG")  # pasta para salvar cópias dos gráficos (revisão visual)
+
+
+def titulo_fig(fig, texto):
+    fig.suptitle(textwrap.fill(texto, 72), x=0.01, ha="left", fontsize=12, fontweight="bold", color=TEXTO)
+
+
+def mostrar(fig, nome):
+    fig.tight_layout()
+    if PNG:
+        fig.savefig(f"{PNG}/{nome}.png", dpi=150)
+    plt.show()
+
+
+def fracao(r):
+    """Razão em palavras quando for próxima de uma fração simples."""
+    nomes = {2: "metade", 3: "um terço", 4: "um quarto", 5: "um quinto"}
+    n = round(1 / r)
+    return f"cerca de {nomes[n]}" if n in nomes and abs(1 / r - n) < 0.25 else fmt_pct(r, 0)
+
+
+# Bloco 1
+serie = a2["serie"]
+serie = serie[serie.index >= "2021-01-01"]
+var12 = a2["pag_ult"] / a2["pag_ano_ant"] - 1
+n100 = round(100 * a2["taxa_br"])
+quantas = ("Cerca de metade das empresas ativas paga" if 45 <= n100 <= 55
+           else f"Cerca de {n100} em cada 100 empresas ativas pagam")
+
+# Bloco 2
+pa = a6["pa"]
+desvio_max = (pa - 1).abs().max()
+fev_carn = a6["p_carn"].loc[2, "Outras empresas"]
+topo, topo2 = a6["topo"], a6["topo2"]
+MES_EXT = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro",
+           "outubro", "novembro", "dezembro"]
+
+# Bloco 3
+tk = a3["tk_porte"]["De empresas"].reindex(ORDEM_PORTE)
+cabe = tk.between(PARCELAR_PIX["min"], PARCELAR_PIX["max"]).all()
+
+# Bloco 4
+GIRO, PESSOAL = "Capital de giro até 1 ano (PJ)", "Crédito pessoal não consignado (PF)"
+CARTAO, CHEQUE = "Cartão de crédito parcelado (PF)", "Cheque especial (PJ)"
+cx, rs = a9["caixa"], a9["resumo"]
+tx = lambda m: cx.loc[m, "taxa_mes"]
+r_pessoal_cheque = tx(PESSOAL) / tx(CHEQUE)
+cheque_caro = tx(CHEQUE) > rs.loc[CHEQUE, "75%"]
+mais_caros_cheque = int(rs.loc[CHEQUE, "count"] - cx.loc[CHEQUE, "posicao"])
+
+# Bloco 5
+q12, b19, ult11 = a11["q12"], a11["base19"], a11["ult"]
+ind = q12.loc[b19:, ["Boleto", "TED", "Cheque"]] / q12.loc[b19, ["Boleto", "TED", "Cheque"]] * 100
+```
+
+::: {.abertura}
+O público é grande e a necessidade, se existir, não tem calendário, o que favorece um crédito no
+momento do pagamento. Mas, para o MEI, esse crédito já existe na CAIXA, no CPF: o Parcelar Pix
+cobre os valores típicos entre empresas, e o crédito pessoal custa bem menos que o crédito
+imediato da empresa (cheque especial PJ). A pergunta que decide o investimento é: o que um
+produto no CNPJ entregaria ao MEI que o Parcelar Pix no CPF não entrega?
+:::
+
+::: {.nota}
+Dados públicos do Banco Central, Receita Federal e IBGE; Pix até `{python} fmt_mes(a2["ultimo"])`.
+Análise completa: [Pix e pequenas empresas](https://mrlnlms.github.io/pix-pequenas-empresas/).
+:::
+
+## O público é grande e ainda cresce
+
+```{python}
+fig, ax = plt.subplots()
+ax.plot(serie.index, serie / 1e6, color=AZUL)
+ult = serie.index[-1]
+ax.scatter([ult], [serie.iloc[-1] / 1e6], color=AZUL, zorder=3)
+ax.annotate(f"{fmt_num(serie.iloc[-1] / 1e6, 1)} milhões em {fmt_mes(ult)}\n"
+            f"+{fmt_pct(var12, 0)} em 12 meses",
+            (ult, serie.iloc[-1] / 1e6), xytext=(-8, 8), textcoords="offset points",
+            ha="right", va="bottom", fontsize=9, color=TEXTO)
+ax.set_ylim(0, serie.max() / 1e6 * 1.22)
+eixo_anos(ax, serie.index[0], ult, 2)
+ax.set_ylabel("Milhões de empresas")
+titulo_fig(fig, f"{quantas} via Pix num mês típico, e o número ainda cresce")
+mostrar(fig, "1-empresas")
+```
+
+Em `{python} fmt_mes(a2["ultimo"])`, `{python} fmt_num(a2["pag_ult"] / 1e6, 1)` milhões de empresas
+pagaram ao menos um Pix, `{python} fmt_pct(var12, 0)` a mais que um ano antes. Um crédito no
+momento do Pix pegaria carona num hábito que as empresas já têm, em vez de criar um novo.
+
+::: {.nota}
+Os dados não separam o MEI das demais empresas, e a proporção de pagadoras sobre ativas é
+aproximada. Detalhes no [capítulo 2](https://mrlnlms.github.io/pix-pequenas-empresas/analises/02-empresas-pagando.html).
+:::
+
+## A necessidade não tem calendário
+
+```{python}
+fig, ax = plt.subplots()
+x = range(1, 13)
+cores = [AZUL if m in (topo, topo2) else CINZA for m in x]
+ax.axhspan(0.95, 1.05, color="#f0f0f0", zorder=0)
+ax.text(0.6, 1.045, "variação de ±5%", fontsize=8, color=TEXTO_2, va="top")
+ax.bar(x, pa - 1, bottom=1, color=cores, width=0.6, zorder=2)
+ax.axhline(1, color="#bdbdbd", linewidth=0.8, zorder=1)
+ax.annotate(f"{MESES_PT[topo - 1]} e {MESES_PT[topo2 - 1]}: "
+            f"+{fmt_pct(max(pa[topo], pa[topo2]) - 1, 0)}",
+            (11.5, max(pa[topo], pa[topo2])), xytext=(0, 6), textcoords="offset points",
+            ha="center", fontsize=9, color=AZUL)
+ax.set_xticks(list(x), MESES_PT)
+ax.set_ylim(0.85, 1.12)
+ax.yaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: fmt_num(v, 2)))
+ax.set_ylabel("Valor por dia útil (1 = mês típico)")
+titulo_fig(fig, f"Os pagamentos entre empresas ficam a menos de {fmt_num(100 * desvio_max + 1, 0)}% "
+                "do normal em todos os meses")
+mostrar(fig, "2-sazonalidade")
+```
+
+Nos pagamentos de uma empresa a outra, sem contar transferências entre contas próprias e
+corrigindo pelos dias úteis, o pico de fim de ano é modesto: `{python} MES_EXT[topo - 1]` e
+`{python} MES_EXT[topo2 - 1]` ficam `{python} fmt_pct(max(pa[topo], pa[topo2]) - 1, 0)` acima do
+normal. Se a necessidade de parcelar existir, ela tende a não seguir um calendário, o que combina
+com o aprendizado do produto PF: ter a oferta na hora pesa mais que a taxa. Por outro lado,
+enfraquece a ideia de campanhas em meses de pico.
+
+::: {.nota}
+Fevereiro fica `{python} fmt_pct(1 - pa[2], 0)` abaixo do normal, mas só
+`{python} fmt_pct(1 - fev_carn, 0)` quando o Carnaval conta como dia não útil. Detalhes no
+[capítulo 6](https://mrlnlms.github.io/pix-pequenas-empresas/analises/06-sazonalidade.html).
+:::
+
+## Os valores cabem no produto PF
+
+```{python}
+fig, ax = plt.subplots(figsize=(8, 3.4))
+y = range(len(tk))[::-1]
+ax.axvspan(PARCELAR_PIX["min"], PARCELAR_PIX["max"], color="#e8f1fc", zorder=0)
+ax.text(PARCELAR_PIX["max"] * 0.9, len(tk) - 0.45,
+        f"Faixa do Parcelar Pix (PF): R\\$ {fmt_num(PARCELAR_PIX['min'], 0)} a "
+        f"R\\$ {fmt_num(PARCELAR_PIX['max'] / 1e3, 0)} mil",
+        ha="right", va="center", fontsize=8.5, color=AZUL)
+ax.barh(list(y), tk.values, color=AZUL, height=0.55, zorder=2)
+for yy, v in zip(y, tk.values):
+    ax.text(v * 1.08, yy, f"R\\$ {fmt_num(v, 0)}", va="center", fontsize=9, color=TEXTO)
+ax.set_xscale("log")
+ax.set_xlim(100, 150_000)
+ax.set_ylim(-0.6, len(tk) - 0.1)
+ax.set_yticks(list(y), ["MEI", "Microempresa", "Pequeno porte", "Médias e grandes"])
+ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"R\\$ {fmt_num(v, 0)}"))
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+ax.set_xlabel("Valor médio de um Pix recebido de outra empresa (escala logarítmica)")
+titulo_fig(fig, "Os valores médios entre empresas cabem na faixa do Parcelar Pix PF"
+           if cabe else "Nem todos os valores médios cabem na faixa do Parcelar Pix PF")
+mostrar(fig, "3-valores")
+```
+
+O valor médio de um Pix de uma empresa para outra vai de R\$ `{python} fmt_num(tk.min(), 0)`, quando
+quem recebe é um MEI, a R\$ `{python} fmt_num(tk.max(), 0)`, quando é uma empresa média ou grande.
+Seja qual for o porte do fornecedor, o pagamento médio cabe no Parcelar Pix, que a CAIXA já
+oferece no CPF para Pix de R\$ `{python} fmt_num(PARCELAR_PIX["min"], 0)` a R\$
+`{python} fmt_num(PARCELAR_PIX["max"] / 1e3, 0)` mil.
+
+::: {.nota}
+São médias do lado de quem recebe; o lado de quem paga não é público. Faixa do Parcelar Pix:
+[página oficial](https://www.caixa.gov.br/pix/parcelar/Paginas/default.aspx), consultada em `{python} PARCELAR_PIX["consulta"]`.
+Detalhes nos capítulos [3](https://mrlnlms.github.io/pix-pequenas-empresas/analises/03-valor-tipico.html) e [9](https://mrlnlms.github.io/pix-pequenas-empresas/analises/09-preco-credito.html).
+:::
+
+## Na CAIXA, o crédito imediato da empresa é o mais caro
+
+```{python}
+mods = [GIRO, PESSOAL, CARTAO, CHEQUE]
+nomes = ["Capital de giro (PJ)", "Crédito pessoal (PF)", "Cartão parcelado (PF)", "Cheque especial (PJ)"]
+fig, ax = plt.subplots(figsize=(8, 3.6))
+y = list(range(len(mods)))[::-1]
+for yy, m in zip(y, mods):
+    ax.plot([rs.loc[m, "25%"], rs.loc[m, "75%"]], [yy, yy], color="#d6d6d6", linewidth=9,
+            solid_capstyle="butt", zorder=1)
+    ax.plot([rs.loc[m, "50%"]] * 2, [yy - 0.22, yy + 0.22], color=TEXTO_2, linewidth=1.5, zorder=2)
+    ax.scatter([tx(m)], [yy], color=VERMELHO, s=55, zorder=3)
+    ax.text(tx(m), yy + 0.3, f"{fmt_num(tx(m), 2)}%", ha="center", fontsize=9, color=VERMELHO)
+ax.text(rs.loc[CHEQUE, "25%"], y[-1] - 0.42, "faixa central dos bancos  |  traço: mediana",
+        fontsize=8, color=TEXTO_2, va="top")
+ax.set_yticks(y, nomes)
+ax.set_ylim(-0.75, len(mods) - 0.4)
+ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"{fmt_num(v, 0)}%"))
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+ax.set_xlabel("Taxa de juros ao mês (ponto vermelho: CAIXA)")
+titulo_fig(fig, f"Para o dono do MEI, o crédito pessoal da CAIXA custa {fracao(r_pessoal_cheque)} "
+                "do cheque especial PJ")
+mostrar(fig, "4-juros")
+```
+
+O crédito pessoal da CAIXA (`{python} fmt_num(tx(PESSOAL), 2)`% ao mês) custa
+`{python} fracao(r_pessoal_cheque)` do cheque especial PJ (`{python} fmt_num(tx(CHEQUE), 2)`%), que
+`{python} f"está entre os mais caros do mercado: só {mais_caros_cheque} de {int(rs.loc[CHEQUE, 'count'])} bancos cobram mais" if cheque_caro else "fica dentro da faixa do mercado"`.
+O capital de giro PJ é ainda mais barato (`{python} fmt_num(tx(GIRO), 2)`%), mas costuma exigir
+contratação e análise prévias; não é um crédito disponível na hora do pagamento. Por isso a
+régua de um produto PJ para o MEI não é o cheque especial, e sim o crédito pessoal que ele já tem
+na CAIXA.
+
+::: {.nota}
+O Banco Central não informa em que modalidade o Parcelar Pix é registrado; o crédito pessoal é a
+referência pública mais próxima. Taxas da semana de `{python} a9["periodo_janela"]`. Detalhes no
+[capítulo 9](https://mrlnlms.github.io/pix-pequenas-empresas/analises/09-preco-credito.html).
+:::
+
+## Para pagar fornecedor, o boleto segue vivo
+
+```{python}
+cores5 = {"Boleto": AZUL, "TED": LARANJA, "Cheque": VERDE_AGUA}
+fig, ax = plt.subplots()
+for i, c in cores5.items():
+    ax.plot(ind.index, ind[i], color=c)
+ax.axhline(100, color="#bdbdbd", linewidth=0.8)
+pix = pd.Timestamp("2020-11-01")
+ax.axvline(pix, color=TEXTO_2, linewidth=0.8, linestyle=":")
+ax.text(pix, 8, " chegada do Pix", fontsize=8.5, color=TEXTO_2, va="bottom")
+ax.set_ylim(0, max(ind.max().max(), 100) * 1.1)
+eixo_anos(ax, ind.index[0], ult11, 14)
+rotular_fins(ax, ult11, {f"{i} {fmt_num(ind[i].iloc[-1], 0)}": ind[i].iloc[-1] for i in cores5})
+ax.set_ylabel("Quantidade em 12 meses (2019 = 100)")
+encolheram = (ind["TED"].iloc[-1] < 100) and (ind["Cheque"].iloc[-1] < 100)
+titulo_fig(fig, "Desde a chegada do Pix, TED e cheque encolheram; o boleto, não"
+           if encolheram and ind["Boleto"].iloc[-1] >= 100 else "Boleto, TED e cheque desde 2019")
+mostrar(fig, "5-boleto")
+```
+
+Nos 12 meses até `{python} fmt_mes(ult11)`, foram pagos `{python} fmt_pct(a11["var_boleto_q19"], 0)`
+mais boletos que em 2019, com valor real `{python} fmt_pct(a11["var_boleto_v19"], 0)` maior; a TED
+caiu `{python} fmt_pct(-a11["var_ted_q19"], 0)` em quantidade. O boleto, cobrança com vencimento
+emitida por quem vende, pode ser a forma de "comprar agora e pagar depois" entre empresas, e
+concorreria com um Pix parcelado.
+
+::: {.nota}
+É hipótese: a série não separa o boleto pago por empresas nem mostra se houve prazo. Detalhes no
+[capítulo 11](https://mrlnlms.github.io/pix-pequenas-empresas/analises/11-substituicao-meios.html).
+:::
+
+## A pergunta que decide
+
+Se o MEI já tem um Pix parcelado no CPF, que cobre os valores e custa menos que o crédito imediato
+da empresa, um produto no CNPJ só se justifica se entregar algo que o CPF não entrega. Candidatos,
+todos a testar na pesquisa com usuários:
+
+- Separar as contas da empresa e da pessoa.
+- Pagar direto da conta PJ, sem transferir antes para o CPF.
+- Limite próprio da empresa, sem consumir o limite pessoal.
+- Formalidade diante do fornecedor.
+
+Se nenhum desses pesar para o MEI, um produto PJ tende a fazer mais sentido para microempresas e
+empresários individuais, que não têm o atalho do CPF.
+
+## O que os dados não dizem
+
+::: {.nota}
+- Se existe demanda: só a pesquisa com usuários responde.
+- O MEI como pagador: os dados públicos tratam as empresas como um bloco só.
+- Se o MEI já usa o Parcelar Pix para pagar empresas: só os dados internos da CAIXA respondem.
+
+Análise completa, com método e limites: [Pix e pequenas empresas](https://mrlnlms.github.io/pix-pequenas-empresas/).
+:::

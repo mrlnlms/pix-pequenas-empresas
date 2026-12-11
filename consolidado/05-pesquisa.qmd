@@ -1,0 +1,57 @@
+---
+title: "O que levar para a pesquisa com usuários"
+---
+
+```{python}
+from _setup import *
+```
+
+::: {.abertura}
+Nenhuma das fontes diz se existe demanda. O que elas deixam são hipóteses para testar, diferenças
+entre empresas que importam para escolher quem ouvir e as perguntas que o questionário precisa
+fazer.
+:::
+
+## Hipóteses para testar
+
+| Hipótese | De onde vem | Como testar |
+|---|---|---|
+| O público é grande e ainda cresce | Dados abertos: cerca de `{python} fmt_num(100 * a2["taxa_br"], 0)` em cada 100 empresas ativas pagam via Pix num mês típico, e as pagadoras cresceram `{python} fmt_pct(a2["pag_ult"] / a2["pag_ano_ant"] - 1, 0)` em um ano | Questionário: com que frequência paga fornecedor via Pix |
+| A necessidade de parcelar é irregular, não sazonal | Dados abertos (capítulo 6) | Questionário: valor e dia do mês do último pagamento que gostaria de ter parcelado |
+| A empresa aceita habilitar o crédito antes de precisar | Regra (Res. 603) | Questionário: deixaria um crédito habilitado; entrevistas: o que faria habilitar |
+| O MEI resolve no CPF | Regra (Res. 601 e 602), Sebrae (`{python} fmt_pct(SEBRAE_CONTA_PESSOAL, 0)` pagam a empresa pela conta pessoal), Parcelar Pix só PF | Questionário: em nome de quem contrata crédito para a empresa; dados internos: donos de MEI que usam o Parcelar Pix para pagar empresas |
+| O boleto com vencimento já é o prazo do fornecedor | Dados abertos (capítulo 11), Qive, BTG parcelando os dois | Questionário: como paga quando precisa de prazo |
+| Parcela para não mexer no dinheiro aplicado | Produto PF da CAIXA (briefing), levantamento do time | Questionário e entrevistas |
+| Parcela para pagar à vista com desconto | Levantamento do time | Questionário: se o fornecedor dá desconto à vista e de quanto |
+| O pagamento a fornecedor é digitado, também no internet banking | Dados abertos (capítulo 7), briefing | Questionário: como inicia o pagamento e por qual canal |
+
+## Perfis para discutir com a área
+
+O plano de pesquisa prevê um questionário com 400 MEIs, sem comparação entre perfis, e 12
+entrevistas. As diferenças abaixo servem para descrever a amostra, definir as cotas das entrevistas
+e decidir com a área o que fica para a segunda onda:
+
+| Diferença entre empresas | O que as fontes mostram | Para a pesquisa |
+|---|---|---|
+| Porte: MEI ou ME e EPP | A preferência pelo Pix para pagar fornecedor e a mistura de contas caem com o porte (Sebrae); impostos e folha só pesam fora do MEI | MEI na primeira onda; ME e EPP na segunda, onde impostos, folha e a falta do atalho do CPF aparecem |
+| Já usa crédito no CPF para a empresa | É o principal concorrente de um produto no CNPJ | Entrevistas com quem usa e quem não usa, incluindo clientes do Parcelar Pix PF |
+| Como paga o fornecedor | Pix, boleto a prazo e cartão disputam o mesmo pagamento | Cota nas entrevistas para quem compra com boleto a prazo |
+| Canal | O valor pago a empresas sai sobretudo por dados digitados; o briefing e o levantamento do time apontam a ME no gerenciador, sem número que meça | Mistura de canais nas entrevistas, como prevê o plano |
+| Setor | O Pix médio entre empresas vai de R\$ `{python} fmt_num(tk_setor.min(), 0)` (`{python} tk_setor.idxmin().lower()`) a R\$ `{python} fmt_num(tk_setor.max(), 0)` (`{python} tk_setor.idxmax().lower()`) | Registrar no questionário; quem revende estoque é onde a carência de 30 dias faz sentido |
+| Lugar | O interior paga um pouco mais do que recebe via Pix (capítulo 4) | Só para variar o recrutamento das entrevistas |
+
+::: {.nota}
+O plano de pesquisa ainda não foi aprovado; as cotas e a segunda onda são pontos para discutir com
+a área. Hipóteses dos dados abertos: [página inicial do livro](https://mrlnlms.github.io/pix-pequenas-empresas/).
+:::
+
+## O que o questionário precisa medir
+
+- Se a empresa deixaria um crédito habilitado para usar quando precisasse.
+- Como o MEI paga o fornecedor quando precisa de prazo: boleto a prazo, cartão PJ, cartão PF, Pix
+  com crédito no CPF ou cheque especial.
+- Em nome de quem contrata o crédito usado na empresa, e por quê.
+- Valor e dia do mês do último pagamento que gostaria de ter parcelado.
+- Como inicia o pagamento ao fornecedor (chave, dados, QR Code, agendamento) e por qual canal.
+- Se o fornecedor dá desconto à vista, de quanto, e se isso o faria parcelar no banco.
+- Se tem dinheiro aplicado e prefere não mexer nele para pagar a empresa.

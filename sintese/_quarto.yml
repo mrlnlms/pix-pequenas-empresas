@@ -1,0 +1,22 @@
+# Síntese para o time do projeto: projeto Quarto próprio, fora do livro e do site público.
+# Renderizar de dentro desta pasta: QUARTO_PYTHON=../.venv/bin/python quarto render sintese.qmd
+project:
+  type: default
+
+format:
+  html:
+    theme: cosmo
+    css: [../styles.css, sintese.css]
+    embed-resources: true
+    toc: false
+    include-after-body: modo-slides.html
+    fig-column: page
+    fig-width: 8
+    fig-height: 4.2
+    fig-dpi: 150
+
+execute:
+  echo: false
+  warning: false
+
+jupyter: python3
