@@ -86,7 +86,8 @@ Slide 3 · só texto: uma linha por bloco, nas cores que se repetem nos divisore
 
 - **Demanda:** metade das empresas paga via Pix todo mês, sobretudo a fornecedores, em valores que
   cabem nos produtos que já existem. A necessidade não tem mês certo.
-- **Competição:** entre os grandes bancos, só o Itaú oferece crédito à empresa no Pix, mas o MEI já resolve pelo
+- **Competição:** entre os cinco maiores bancos de varejo, só o Itaú parcela um Pix avulso da
+  empresa, mas o MEI já resolve pelo
   CPF, pelo cartão ou pelo boleto a prazo.
 - **Desenho:** a partir de julho de 2027, a empresa precisa autorizar o crédito um dia antes de
   usar. Num golpe, as parcelas continuam.

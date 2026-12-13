@@ -164,7 +164,7 @@ quantidade, mas só `{python} fmt_pct(qr_cobranca["vllanliq"], 0)` do valor. O p
 digitado, e é nessa jornada, inclusive no gerenciador PJ e no internet banking, que o crédito teria
 de aparecer. Segundo o benchmark do time (dez/2026), quase todos oferecem o crédito só no momento
 de pagar, trocando a forma de pagamento; só `{python} len(menu_pix)` das
-`{python} len(BENCH_OFERTA)` ofertas registradas mostram a opção no menu Pix
+`{python} len(BENCH_OFERTA)` ofertas registradas mostram a opção no menu Pix, segundo a síntese do benchmark
 (`{python} " e ".join(menu_pix)`).
 :::
 

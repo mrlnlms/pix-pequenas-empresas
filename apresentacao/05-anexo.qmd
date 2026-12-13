@@ -22,7 +22,9 @@ procurada na origem. As marcadas como não verificáveis não devem ser usadas c
 
 | Afirmação | Fonte citada | Situação | O que as fontes públicas mostram |
 |---|---|---|---|
-| Taxas de 3,5% a 5,5% ao mês, conforme o rating do CNPJ | Nenhuma | **Não verificável** | Nenhum banco publica a taxa do crédito no Pix. A faixa cabe nas faixas do benchmark do time (1,59% a 9,99%), cuja forma de obtenção não foi informada; a relação com o rating não foi encontrada |
+| Taxas de 3,5% a 5,5% ao mês, conforme o rating do CNPJ | Nenhuma | **Não verificável** | Nenhum banco publica a taxa do crédito no Pix, e a faixa não foi encontrada |
+| Faixas de juros por banco no Pix parcelado PJ (Nubank 3,99%–5,99%, Mercado Pago 1,59%–9,99%, Itaú 3%–6%, BB a partir de 2,98%) | Benchmark do time | **Não verificável** | Não aparecem no material de origem do benchmark; nenhum banco publica o preço. As únicas taxas visíveis nas telas do material não batem com elas: Itaú, 7,54% ao mês numa simulação de 2023; BB, Custo Efetivo Total de 10,34% numa imagem de demonstração |
+| Mercado Pago e Inter oferecem Pix parcelado PJ | Benchmark do time | **Não confirmado** | No material de origem, a lista vem sem fonte primária, e as telas do Mercado Pago são de conta de pessoa física; no Inter, a opção não apareceu no teste |
 | Bancos tradicionais preferem linha própria para não travar o limite do cartão | Nenhuma | **Não verificável** | Nas páginas, os bancos usam empréstimo pessoal no PF e cartão ou conta garantida no PJ |
 | Só 44% conseguem formar reserva regularmente | Sebrae/PR | **Não verificável** | O número não aparece nas publicações do Sebrae encontradas |
 | Seguro prestamista pré-selecionado é proibido | CSMV Advogados | **Não verificável** | A venda casada é vedada em geral; a regra específica não foi encontrada |
@@ -92,9 +94,9 @@ Anexo A3 · lista de fontes com links · todas públicas; consultas de 10 e 11/1
 
 **Benchmark**
 
-- Benchmark do time, dezembro de 2026: telas dos apps de BB, Itaú, Bradesco, Santander, Nubank,
-  Inter, PagBank, BTG, Mercado Pago e InfinitePay, com condições, habilitação e onde a opção
-  aparece. Material interno, não publicado.
+- Benchmark do time, dezembro de 2026: compilação com textos das páginas dos bancos, telas de apps
+  (parte de contas de pessoa física) e anotações; síntese em três slides. Material interno, não
+  publicado.
 
 **Pesquisas de mercado**
 

@@ -15,22 +15,21 @@ BENCH_TAXAS = [("Mercado Pago", 1.59, 9.99), ("Nubank", 3.99, 5.99), ("Itaú", 3
 ```
 
 ::: {.abertura}
-Entre os grandes bancos, só o Itaú oferece crédito à empresa no Pix, mas o MEI já resolve pelo CPF, pelo cartão ou
+Entre os cinco maiores bancos de varejo, só o Itaú parcela um Pix avulso da empresa, mas o MEI já resolve pelo CPF, pelo cartão ou
 pelo boleto a prazo.
 :::
 
-## Entre os grandes bancos, só o Itaú oferece crédito à empresa no momento do Pix {#s09}
+## Entre os cinco maiores bancos de varejo, só o Itaú parcela um Pix avulso da empresa {#s09}
 
 ::: {.rotulo}
 Slide 9 · tabela · conciliação das páginas oficiais com o benchmark do time (11 instituições e a
-CAIXA) · ordem: página oficial, visto no app, não confirmado, sem oferta · nomes em texto, sem
-logotipos
+CAIXA) · ordem: página oficial, notícia e benchmark, citado no benchmark, não confirmado, sem
+oferta · nomes em texto, sem logotipos
 :::
 
-Oito instituições emprestam à empresa durante o Pix: cinco com a oferta confirmada em página
-oficial e três vistas no app pelo benchmark do time, uma delas (o BB) só em lojas parceiras. Entre
-os cinco maiores bancos de varejo, só o Itaú parcela um Pix avulso da empresa. A CAIXA oferece o
-Parcelar Pix só a pessoas físicas.
+Cinco instituições têm a oferta para empresas confirmada em página oficial. O BB oferece só em
+lojas parceiras. Mercado Pago e PagBank são citados no benchmark do time, sem confirmação para
+empresas. A CAIXA oferece o Parcelar Pix só a pessoas físicas.
 
 | Instituição | Como funciona para a empresa | Situação |
 |---|---|---|
@@ -39,9 +38,9 @@ Parcelar Pix só a pessoas físicas.
 | Itaú | Limite do cartão, parcelamento próprio para pagar fornecedor ou conta garantida; até 36x | Página oficial |
 | InfinitePay | Limite próprio, sem cartão (debita da conta); até 12x; 1ª parcela em até 30 dias | Página oficial |
 | Sicredi | Limite de crédito pré-aprovado | Página oficial |
-| Banco do Brasil | Só em lojas parceiras (BB Pay, com a Pagaleve), em até 60x | Visto no app (benchmark) |
-| PagBank | Cartão de crédito; até 12x | Visto no app (benchmark) |
-| Mercado Pago | Cartão de crédito; até 12x | Visto no app (benchmark) |
+| Banco do Brasil | Só em lojas parceiras (BB Pay, com a Pagaleve) | Notícia e benchmark |
+| PagBank | Cartão de crédito; até 12x, segundo o benchmark | Citado no benchmark |
+| Mercado Pago | Cartão de crédito; até 12x, segundo o benchmark | Citado no benchmark |
 | Inter | Cartão de crédito; até 18x, segundo o benchmark | Não confirmado |
 | [Santander, Bradesco]{.sem-oferta} | [—]{.sem-oferta} | [Sem oferta para empresas]{.sem-oferta} |
 | [CAIXA]{.sem-oferta} | [—]{.sem-oferta} | [Sem oferta para empresas (Parcelar Pix só para pessoa física)]{.sem-oferta} |
@@ -50,10 +49,14 @@ Parcelar Pix só a pessoas físicas.
 Fontes: páginas de Nu Empresas (Pix), BTG Pactual (Pagamentos Parcelados), Itaú Empresas (Pix e
 conta garantida), InfinitePay (Pix Parcelado) e Sicredi; páginas do Santander PJ e da CAIXA; Let's
 Money e Canaltech (Bradesco, só pessoa física); Mobile Time, 03/08/2026 (BB e Pagaleve); benchmark
-do time, dezembro de 2026 (telas dos apps de 10 instituições). Consultas de 10 e 11/12/2026. Inter:
-a opção não apareceu no teste do app registrado no próprio benchmark, e as páginas oficiais não
-dizem se o Pix Crédito vale para empresas. PagBank: a página de ajuda descreve um empréstimo com
-"limite especial", não o cartão visto no app. Mercado Pago: páginas oficiais não puderam ser lidas.
+do time, compilação do time (dez/2026) com textos das páginas dos bancos, telas e anotações; parte
+das telas é de contas de pessoa física. Consultas de 10 e 11/12/2026. BB: a anotação do benchmark
+registra a opção só para vender, via BB Pay, sem crédito na área Pix do app. Inter: o próprio
+benchmark registrou que a opção não apareceu no teste, feito numa conta MEI, e as páginas oficiais
+não dizem se o Pix Crédito vale para empresas. PagBank: a tela do benchmark mostra o parcelamento
+no cartão, mas não identifica o tipo de conta; a página de ajuda descreve um empréstimo com "limite
+especial". Mercado Pago: as telas do benchmark são de conta de pessoa física, e as páginas oficiais
+não puderam ser lidas.
 :::
 
 ::: {.apresentador}
@@ -99,7 +102,8 @@ paga. Fonte: benchmark do time, dezembro de 2026.
 ::: {.rotulo}
 Slide 10 · três colunas com o número em destaque · minigráfico `figuras/10-boleto-ted-cheque` na
 coluna do boleto · do consolidado (página Concorrência), reduzido, só o boleto em cor · cada número
-com a sua base explícita (donos de negócio, ofertas do benchmark, notas fiscais)
+com a sua base explícita (donos de negócio, saldo de crédito das microempresas, notas fiscais) ·
+na coluna do cartão, frase no lugar do número
 :::
 
 ::: {.destaques}
@@ -109,12 +113,10 @@ com a sua base explícita (donos de negócio, ofertas do benchmark, notas fiscai
 pagam despesas da empresa pela conta pessoal, e a CAIXA já oferece o Parcelar Pix no CPF.
 :::
 ::: {}
-**`{python} n_cartao` de `{python} len(BENCH_OFERTA)`**
-**Pelo cartão PJ.** `{python} n_cartao` das `{python} len(BENCH_OFERTA)` ofertas registradas no
-benchmark do time usam o limite do cartão. É também o crédito imediato mais usado pelas
-microempresas: `{python} fmt_pct(cart_micro, 0)` do saldo de crédito das microempresas, contra
-`{python} fmt_pct(lim_micro, 0)` do cheque especial e da conta garantida somados, e o único sem
-preço publicado.
+**O cartão PJ está por trás da maior parte das ofertas, e é o único crédito sem preço publicado**
+**Pelo cartão PJ.** É o crédito imediato mais usado pelas microempresas:
+`{python} fmt_pct(cart_micro, 0)` do saldo de crédito das microempresas, contra
+`{python} fmt_pct(lim_micro, 0)` do cheque especial e da conta garantida somados.
 :::
 ::: {}
 **`{python} fmt_pct(QIVE_BOLETO, 0)`**
@@ -146,8 +148,10 @@ exportar(fig, "10-boleto-ted-cheque")
 Fontes: Sebrae, Hábitos Financeiros dos Pequenos Negócios 2025 (6.250 entrevistas); BC, SCR.data
 (saldo de crédito das empresas por porte, `{python} fmt_mes(c9["mes_scr"])`); Qive, Panorama do
 Contas a Pagar 2026 (notas fiscais de janeiro a 15 de agosto); BC, Estatísticas de Meios de
-Pagamento, até `{python} fmt_mes(ult11)`; CAIXA, página do Parcelar Pix; benchmark do time
-(dez/2026), uso do cartão em `{python} ", ".join(b["nome"] for b in BENCH_OFERTA if b["cartao"])`. A série do BC não separa boletos pagos por empresas.
+Pagamento, até `{python} fmt_mes(ult11)`; CAIXA, página do Parcelar Pix. Uso do cartão nas ofertas,
+segundo a síntese do benchmark do time (dez/2026): `{python} n_cartao` das
+`{python} len(BENCH_OFERTA)` ofertas para empresas que ela registra
+(`{python} ", ".join(b["nome"] for b in BENCH_OFERTA if b["cartao"])`). A série do BC não separa boletos pagos por empresas.
 :::
 
 ::: {.apresentador}
@@ -159,68 +163,43 @@ fontes.
 
 ::: {.rotulo}
 Slide 11 · figura `figuras/11-taxas-caixa` · do consolidado (página Concorrência), só as quatro
-modalidades do roteiro, com um segundo bloco: as faixas do benchmark do time no mesmo eixo
+modalidades do roteiro
 :::
 
 O crédito pessoal da CAIXA sai a `{python} fmt_num(caixa[PESSOAL], 2)`% ao mês; o cheque especial
 PJ, a `{python} fmt_num(caixa[CHEQUE], 2)`%, entre os mais caros do mercado. O capital de giro é
 mais barato (`{python} fmt_num(caixa[GIRO], 2)`%), mas precisa ser contratado antes. O preço do
-crédito no Pix para empresas não aparece em nenhuma página, mas, segundo o benchmark do time
-(dez/2026), as faixas vão de `{python} fmt_num(min(b[1] for b in BENCH_TAXAS), 2)`% a
-`{python} fmt_num(max(b[2] or 0 for b in BENCH_TAXAS), 2)`% ao mês.
+crédito no Pix para empresas não é publicado por nenhum banco; só aparece simulando no app.
 
 ```{python}
 linhas = [(GIRO, "Capital de giro PJ"), (PESSOAL, "Crédito pessoal PF"),
           (CARTAO, "Cartão parcelado PF"), (CHEQUE, "Cheque especial PJ")]
-fig, ax = plt.subplots(figsize=(8, 5.4))
-n, nb = len(linhas), len(BENCH_TAXAS)
-topo = nb + n + 1  # posição da primeira linha do bloco de cima
+fig, ax = plt.subplots(figsize=(8, 3.2))
+n = len(linhas)
 for i, (m, nome) in enumerate(linhas):
-    yy = topo - i
+    yy = n - i
     ax.plot([rs.loc[m, "25%"], rs.loc[m, "75%"]], [yy, yy], color="#d6d6d6", linewidth=10,
             solid_capstyle="butt", zorder=1)
     ax.plot([med(m)] * 2, [yy - 0.22, yy + 0.22], color=TEXTO_2, linewidth=1.5, zorder=2)
     ax.scatter([caixa[m]], [yy], color=VERMELHO, s=50, zorder=3)
     ax.annotate(f"CAIXA {fmt_num(caixa[m], 2)}%", (caixa[m], yy), xytext=(0, 9),
                 textcoords="offset points", ha="center", fontsize=8.5, color=VERMELHO)
-for i, (nome, a, b) in enumerate(BENCH_TAXAS):
-    yy = nb - i
-    if b is None:
-        ax.scatter([a], [yy], color=LARANJA, s=50, zorder=3)
-        ax.annotate("", xy=(a + 3, yy), xytext=(a + 0.3, yy),
-                    arrowprops=dict(arrowstyle="->", color=LARANJA, linewidth=1.5))
-        ax.text(a + 3.4, yy, f"a partir de {fmt_num(a, 2)}%", va="center", fontsize=8.5,
-                color=LARANJA)
-    else:
-        ax.plot([a, b], [yy, yy], color=LARANJA, linewidth=10, solid_capstyle="butt", alpha=0.75,
-                zorder=2)
-        ax.text(b + 0.4, yy, f"{fmt_num(a, 2)}% a {fmt_num(b, 2)}%", va="center", fontsize=8.5,
-                color=LARANJA)
-ax.axhline(nb + 0.75, color="#cfcfcf", linewidth=0.8)
-ax.text(0.2, topo + 0.75, "Modalidades com taxa publicada pelo BC", fontsize=9, fontweight="bold",
-        color=TEXTO_2, va="center")
-ax.text(0.2, nb + 0.45, "Crédito no Pix para empresas, segundo o benchmark do time (dez/2026)",
-        fontsize=9, fontweight="bold", color=LARANJA, va="center")
-ax.set_yticks(list(range(topo, topo - n, -1)) + list(range(nb, 0, -1)),
-              [l[1] for l in linhas] + [b[0] for b in BENCH_TAXAS])
-ax.set_ylim(0.4, topo + 1.1)
+ax.set_yticks(list(range(n, 0, -1)), [l[1] for l in linhas])
+ax.set_ylim(0.4, n + 0.7)
 ax.set_xlim(0, 20)
 ax.set_xticks(range(0, 21, 5))
 ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"{fmt_num(v, 0)}%"))
 ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
 ax.tick_params(axis="y", length=0)
-ax.set_xlabel("Taxa de juros ao mês (cinza: metade central dos bancos; traço: mediana; "
-              "laranja: faixa do benchmark)")
+ax.set_xlabel("Taxa de juros ao mês (barra: metade central dos bancos; traço: mediana)")
 exportar(fig, "11-taxas-caixa")
 ```
 
 ::: {.nota}
 Taxas prefixadas da semana de `{python} a9["periodo_janela"]`. O BC não informa em que modalidade o
 Parcelar Pix é registrado. As medianas misturam todos os portes e tendem a subestimar o preço para
-o pequeno. Crédito no Pix para empresas: segundo o benchmark do time (dez/2026), sem preço
-publicado; Inter, PagBank, BTG e InfinitePay aparecem com "juros variáveis" e ficaram fora do
-gráfico. Fontes: BC, Taxas de juros por modalidade e instituição (CAIXA incluída); benchmark do
-time.
+o pequeno. O preço do cartão PJ só aparece simulando nos apps. Fonte: BC, Taxas de juros por
+modalidade e instituição (CAIXA incluída).
 :::
 
 ## Como o preço das alternativas evoluiu {#s11a .oculto}
@@ -239,4 +218,45 @@ exportar(c9["_figuras"]["fig-evo"], "11a-taxas-evolucao")
 ::: {.nota}
 Uma semana por mês; medianas de todos os portes. Fonte: BC, Taxas de juros por modalidade e
 instituição.
+:::
+
+## Faixas de juros citadas no benchmark do time {#s11b .oculto}
+
+::: {.rotulo}
+Slide 11b · quando usar: "E o preço do crédito no Pix?" · figura `figuras/11b-faixas-benchmark` ·
+faixas da síntese do benchmark do time, sem ajuste
+:::
+
+```{python}
+fig, ax = plt.subplots(figsize=(8, 2.8))
+nb = len(BENCH_TAXAS)
+for i, (nome, a, b) in enumerate(BENCH_TAXAS):
+    yy = nb - i
+    if b is None:
+        ax.scatter([a], [yy], color=CINZA, s=50, zorder=3)
+        ax.annotate("", xy=(a + 3, yy), xytext=(a + 0.3, yy),
+                    arrowprops=dict(arrowstyle="->", color=CINZA, linewidth=1.5))
+        ax.text(a + 3.4, yy, f"a partir de {fmt_num(a, 2)}%", va="center", fontsize=8.5,
+                color=TEXTO_2)
+    else:
+        ax.plot([a, b], [yy, yy], color=CINZA, linewidth=10, solid_capstyle="butt", zorder=2)
+        ax.text(b + 0.4, yy, f"{fmt_num(a, 2)}% a {fmt_num(b, 2)}%", va="center", fontsize=8.5,
+                color=TEXTO_2)
+ax.set_yticks(list(range(nb, 0, -1)), [b[0] for b in BENCH_TAXAS])
+ax.set_ylim(0.4, nb + 0.6)
+ax.set_xlim(0, 20)
+ax.set_xticks(range(0, 21, 5))
+ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"{fmt_num(v, 0)}%"))
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+ax.set_xlabel("Taxa de juros ao mês, como registrada na síntese do benchmark")
+exportar(fig, "11b-faixas-benchmark")
+```
+
+::: {.nota}
+Faixas registradas na síntese do benchmark, sem fonte rastreável no material de origem (sem tela nem
+página com o percentual). Não usar como dado. As únicas taxas visíveis nas telas do material não
+batem com elas: Itaú, 7,54% ao mês numa simulação de 2023 (fora da faixa de 3% a 6%); BB, Custo
+Efetivo Total de 10,34% numa imagem de demonstração. Inter, PagBank, BTG e InfinitePay aparecem na
+síntese com "juros variáveis".
 :::

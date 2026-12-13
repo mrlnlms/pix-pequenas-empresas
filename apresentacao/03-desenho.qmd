@@ -26,8 +26,8 @@ as parcelas continuam.
 ## A partir de julho de 2027, a empresa precisa autorizar o crédito um dia antes de usar {#s12}
 
 ::: {.rotulo}
-Slide 12 · diagrama simples: caixa "Hoje" (contagem do benchmark do time), três passos, caixa "A
-partir de jul/2027" e duas exceções
+Slide 12 · figura `figuras/12-autorizacao` · diagrama: caixa "Hoje" (benchmark do time), três
+passos que valem para todos a partir de jul/2027 e duas exceções
 :::
 
 Pela Resolução BCB 603, o banco só pode oferecer crédito durante o Pix a quem autorizou a oferta, e
@@ -35,28 +35,47 @@ a autorização só vale 24 horas depois. Vale também para empresas. Somado ao 
 deixa de ser "aparecer na hora" e passa a ser "estar autorizado antes de precisar". A regra nivela
 o mercado: quem já oferece também vai ter de pedir autorização antes.
 
-::: {.passos}
-[**Hoje:** `{python} len(hab["sim"])` das `{python} n_of` ofertas registradas no benchmark exige habilitar; em
-`{python} len(hab["nao"])`, basta trocar a forma de pagamento; `{python} len(hab[None])` sem
-registro]{.hoje} [Empresa autoriza a oferta]{.passo} [→]{.seta} [24 horas]{.passo .espera}
-[→]{.seta} [Crédito aparece no Pix]{.passo} [**A partir de jul/2027:** todos]{.hoje}
-:::
+```{python}
+from matplotlib.patches import FancyBboxPatch
+fig, ax = plt.subplots(figsize=(10, 3.4))
+ax.set_xlim(0, 100); ax.set_ylim(0, 34); ax.axis("off")
 
-::: {.excecoes}
-::: {}
-Não pode no Pix agendado
-:::
-::: {}
-Não pode no Pix Automático (`{python} fmt_pct(forma.loc["AUTO", "vllanliq"], 1)` do valor entre
-empresas)
-:::
-:::
+def caixa(x, y, w, h, texto, fundo="white", borda=None, cor=TEXTO, peso="normal", tam=10):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.2",
+                                facecolor=fundo, edgecolor=borda or fundo, linewidth=1.4))
+    ax.text(x + w / 2, y + h / 2, texto, ha="center", va="center", color=cor, fontsize=tam,
+            fontweight=peso, linespacing=1.35)
+
+def seta(x0, x1, y):
+    ax.annotate("", xy=(x1, y), xytext=(x0, y),
+                arrowprops=dict(arrowstyle="-|>", color=CINZA, linewidth=1.4))
+
+y, h = 15, 16
+caixa(0, y, 24, h, "Hoje, segundo o\nbenchmark do time,\nquase nenhuma oferta\nexige habilitar antes:\n"
+      "basta trocar a forma\nde pagamento", fundo="#f3f3f3", cor=TEXTO_2, tam=8.5)
+ax.plot([26.5, 26.5], [1, y + h], color="#dddddd", linewidth=1)
+ax.text(29, y + h + 1.2, "A partir de jul/2027, para todos", ha="left", va="bottom",
+        color=AZUL, fontsize=9.5, fontweight="bold")
+caixa(29, y + 3, 21, h - 6, "Empresa autoriza\na oferta", borda=AZUL, cor=AZUL, peso="bold")
+seta(50.5, 54.5, y + h / 2)
+caixa(55, y + 3, 13, h - 6, "24 horas", fundo=AZUL, cor="white", peso="bold")
+seta(68.5, 72.5, y + h / 2)
+caixa(73, y + 3, 21, h - 6, "Crédito aparece\nno Pix", borda=AZUL, cor=AZUL, peso="bold")
+
+caixa(29, 1, 27, 9, "Não pode no Pix agendado", fundo="#efefef", cor=TEXTO_2, tam=9.5)
+caixa(58, 1, 36, 9, "Não pode no Pix Automático\n("
+      + fmt_pct(forma.loc["AUTO", "vllanliq"], 1) + " do valor entre empresas)",
+      fundo="#efefef", cor=TEXTO_2, tam=9.5)
+exportar(fig, "12-autorizacao")
+```
 
 ::: {.nota}
 Resolução BCB 603, de 23/10/2026, em vigor em 1º/07/2027 (art. 15-F: "a autorização produz efeito
 vinte e quatro horas após a manifestação de vontade do usuário pagador"). O cliente pode retirar a
-autorização a qualquer momento. "Hoje": benchmark do time (dez/2026), entre as
-`{python} n_of` instituições com oferta para empresas que ele registra. Exige habilitar:
+autorização a qualquer momento. "Hoje", segundo a síntese do benchmark do time (dez/2026), entre
+as `{python} n_of` ofertas para empresas que ela registra: `{python} len(hab["sim"])` exige
+habilitar, `{python} len(hab["nao"])` não exigem e `{python} len(hab[None])` estão sem registro.
+Exige habilitar:
 `{python} ", ".join(hab["sim"])` (habilitar o BB Pay, só em lojas parceiras); não exigem:
 `{python} ", ".join(hab["nao"])`; sem registro: `{python} ", ".join(hab[None])`.
 :::

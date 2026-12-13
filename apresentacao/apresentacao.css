@@ -82,47 +82,6 @@ section.oculto {
   height: 100%;
 }
 
-/* Diagrama de passos do slide 12. */
-.passos {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  flex-wrap: wrap;
-  margin: 1em 0;
-}
-.passos .passo {
-  border: 1px solid #257de0;
-  color: #257de0;
-  border-radius: 6px;
-  padding: 0.6em 0.9em;
-  font-weight: 600;
-}
-.passos .espera {
-  background: #257de0;
-  color: white;
-}
-.passos .hoje {
-  background: #f3f3f3;
-  border-radius: 6px;
-  padding: 0.6em 0.9em;
-  max-width: 16em;
-  font-size: 0.9em;
-}
-.passos .seta {
-  color: #9c9c9c;
-  font-size: 1.4em;
-}
-.excecoes {
-  display: flex;
-  gap: 0.8em;
-  flex-wrap: wrap;
-}
-.excecoes > div {
-  background: #efefef;
-  border-radius: 6px;
-  padding: 0.5em 0.9em;
-}
-
 /* Cores da coluna "Para o MEI" (slide 8). */
 .sustentada { color: #2e7d32; font-weight: 600; }
 .fraca { color: #7a7a7a; font-weight: 600; }

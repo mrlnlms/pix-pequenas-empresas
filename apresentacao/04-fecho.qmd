@@ -65,8 +65,7 @@ Slide 18 · só texto
 - Se existe demanda pelo produto.
 - Se donos de MEI já usam o Parcelar Pix PF para pagar empresas: só os dados internos da CAIXA
   mostram.
-- Quanto custa de fato o crédito no Pix: nenhum banco publica o preço; as faixas existem só por
-  simulação nos apps ou pelo benchmark.
+- Quanto custa de fato o crédito no Pix: nenhum banco publica o preço; só simulando nos apps.
 - Quanto crédito já é contratado no Pix: o BC só passará a identificar essas operações depois de
   julho de 2027.
 
