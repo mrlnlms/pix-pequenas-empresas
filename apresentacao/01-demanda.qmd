@@ -189,7 +189,7 @@ Parcela do valor do Pix entre empresas que é transferência entre contas do mes
 de quem recebe. Fonte: BC, Pix por CNAE e porte do recebedor.
 :::
 
-## Os valores entre empresas cabem nos produtos que já existem {#s06}
+## Os limites de produtos já existentes {#s06}
 
 ::: {.rotulo}
 Slide 6 · figura `figuras/06-valor-por-porte` · do consolidado (página Espaço), sem o título
