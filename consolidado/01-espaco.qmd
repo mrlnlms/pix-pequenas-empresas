@@ -71,12 +71,12 @@ mostrar(fig)
 O Pix médio de uma empresa para outra vai de R\$ `{python} fmt_num(tk.min(), 0)`, quando quem recebe
 é um MEI, a R\$ `{python} fmt_num(tk.max(), 0)`, quando é uma empresa média ou grande. Por setor,
 chega a R\$ `{python} fmt_num(tk_setor.max(), 0)` (`{python} tk_setor.idxmax().lower()`). Todos
-cabem na faixa do Parcelar Pix e abaixo do teto do Nubank PJ. O MEI recebe
+ficam dentro da faixa do Parcelar Pix e abaixo do teto do Nubank PJ. O MEI recebe
 `{python} fmt_pct(porte_b2b.loc["MEI", "qtlanliq"], 0)` dos Pix entre empresas, mas só
 `{python} fmt_pct(porte_b2b.loc["MEI", "vllanliq"], 0)` do valor: o grosso vai para empresas médias
 e grandes, provavelmente onde o MEI compra.
 
 ::: {.nota}
-São médias do lado de quem recebe; o lado de quem paga não é público, e a cauda de valores altos não
-aparece. Detalhes no [capítulo 3](https://mrlnlms.github.io/pix-pequenas-empresas/analises/03-valor-tipico.html).
+São médias por porte da empresa que recebe: o BC só divulga o porte de quem recebe, não de quem
+paga. E, por serem médias, não mostram os pagamentos isolados bem mais altos. Detalhes no [capítulo 3](https://mrlnlms.github.io/pix-pequenas-empresas/analises/03-valor-tipico.html).
 :::

@@ -84,7 +84,7 @@ titulo_fig(fig, f"Só {fmt_pct(sh['Devolvido'], 0)} do valor fraudado volta a qu
 mostrar(fig)
 ```
 
-Houve `{python} fmt_num(a12["taxa12"], 1)` contestações por fraude aceitas a cada 100 mil Pix, e só
+De `{python} a12["periodo12"]`, houve `{python} fmt_num(a12["taxa12"], 1)` contestações por fraude aceitas a cada 100 mil Pix, e só
 `{python} fmt_pct(a12["dev12"], 0)` do valor voltou ao pagador; em
 `{python} fmt_pct(c12["maior_nd_sh"], 0)` do valor, a conta que recebeu já estava sem saldo. A
 Resolução 603 manda usar o valor devolvido para abater o crédito, mas os dados mostram que o
@@ -92,6 +92,7 @@ dinheiro raramente volta: num Pix com crédito, quem cai no golpe segue pagando 
 de 24 horas protege a autorização, não o pagamento.
 
 ::: {.nota}
-Fraudes contestadas pelo MED, sem recorte entre pessoas e empresas, de `{python} a12["periodo12"]`.
+Contestações aceitas pelo mecanismo especial de devolução (MED), somadas nos 12 meses. O BC não
+separa pessoas e empresas: os números valem para o Pix como um todo.
 Detalhes no [capítulo 12](https://mrlnlms.github.io/pix-pequenas-empresas/analises/12-fraudes.html).
 :::

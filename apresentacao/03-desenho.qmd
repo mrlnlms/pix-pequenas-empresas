@@ -118,9 +118,11 @@ Slide 14 · figura `figuras/14-destino-contestado` · do consolidado (página Re
 interno · o número em destaque ao lado
 :::
 
-De cada R\$ 100 contestados como fraude e aceitos, só R\$ `{python} fmt_num(100 * sh["Devolvido"], 0)`
-voltaram a quem pagou. Em `{python} fmt_pct(sh["Não devolvido: conta sem saldo"], 0)` do valor, a
-conta que recebeu já estava vazia. Num Pix com crédito, quem cai no golpe segue pagando as parcelas.
+De `{python} a12["periodo12"]`, de cada R\$ 100 em golpes via Pix contestados e aceitos pelo banco,
+só R\$ `{python} fmt_num(100 * sh["Devolvido"], 0)` voltaram a quem pagou. Em
+`{python} fmt_pct(sh["Não devolvido: conta sem saldo"], 0)` do valor, a conta que recebeu já estava
+vazia. A regra do Pix com crédito manda usar o valor devolvido para abater a dívida. Como pouco
+volta, quem cai no golpe segue pagando as parcelas.
 
 ::: {.destaques}
 ::: {}
@@ -144,9 +146,8 @@ exportar(fig, "14-destino-contestado")
 ```
 
 ::: {.nota}
-Contestações aceitas pelo mecanismo especial de devolução (MED), sem recorte entre pessoas e
-empresas, de `{python} a12["periodo12"]`. A regra manda abater do crédito o valor devolvido, mas o
-valor devolvido é pouco. Fonte: BC, Estatísticas de Fraudes Pix.
+O gráfico mostra as contestações aceitas pelo mecanismo especial de devolução (MED), somadas nos 12
+meses. O BC não separa pessoas e empresas: os números valem para o Pix como um todo. Fonte: BC, Estatísticas de Fraudes Pix.
 :::
 
 ## Quantas fraudes são contestadas e aceitas a cada 100 mil Pix {#s14a .oculto}

@@ -196,9 +196,9 @@ Slide 6 · figura `figuras/06-valor-por-porte` · do consolidado (página Espaç
 interno, com pontos no lugar das barras (escala logarítmica)
 :::
 
-O Pix médio de uma empresa para outra vai de R\$ `{python} fmt_num(tk.min(), 0)` (quando quem
-recebe é um MEI) a R\$ `{python} fmt_num(tk.max(), 0)` (empresa média ou grande). Todos cabem no
-Parcelar Pix PF da CAIXA (R\$ `{python} fmt_num(PARCELAR_PIX["min"], 0)` a
+Um Pix de uma empresa para outra vale, em média, de R\$ `{python} fmt_num(tk.min(), 0)` (quando
+quem recebe é um MEI) a R\$ `{python} fmt_num(tk.max(), 0)` (quando é uma empresa média ou grande).
+Esses valores ficam dentro dos limites do Parcelar Pix PF da CAIXA (R\$ `{python} fmt_num(PARCELAR_PIX["min"], 0)` a
 R\$ `{python} fmt_num(PARCELAR_PIX["max"] / 1e3, 0)` mil) e abaixo do teto do Nubank PJ
 (R\$ `{python} fmt_num(NUBANK_PJ_TETO / 1e3, 0)` mil por fatura).
 
@@ -236,9 +236,10 @@ exportar(fig, "06-valor-por-porte")
 ```
 
 ::: {.nota}
-Médias por porte de quem recebe, de `{python} a3["periodo12"]`, sem transferências entre contas do
-mesmo titular. O lado de quem paga não é público, e os pagamentos muito altos não aparecem na
-média. Fontes: BC, Pix por CNAE e porte do recebedor; CAIXA, página do Parcelar Pix; Nubank, página do
+O gráfico mostra a média por porte da empresa que recebe, de `{python} a3["periodo12"]`, sem contar
+transferências entre contas da própria empresa. Duas ressalvas: o BC só divulga o porte de quem
+recebe, não de quem paga. E, por ser uma média, o número não mostra os pagamentos isolados bem mais
+altos. Fontes: BC, Pix por CNAE e porte do recebedor; CAIXA, página do Parcelar Pix; Nubank, página do
 Pix na conta Nu Empresas (consultadas em dezembro de 2026).
 :::
 
