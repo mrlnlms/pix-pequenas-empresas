@@ -1,0 +1,93 @@
+---
+title: "Pix Parcelado PJ: narrativa da apresentação"
+subtitle: "Três teses e um fecho, slide a slide, para montar no Figma"
+---
+
+```{python}
+from _narrativa import *
+```
+
+::: {.abertura}
+Esta é a apresentação reorganizada em torno do argumento. A versão anterior separava o material por
+assunto (demanda, competição, desenho), e o argumento principal ficava picado entre os blocos. Aqui
+cada bloco defende uma tese, e o fecho diz o que concluir, o que os dados internos da CAIXA precisam
+responder e quem recrutar para a pesquisa.
+:::
+
+::: {.nota}
+Cada seção é um slide: o título (já é a conclusão), o texto da tela, o visual, a nota com fonte e
+ressalva e, quando houver, a fala do apresentador. A abertura de cada página (o quadro azul) é o
+divisor da tese no deck. Os slides marcados como **oculto** ficam escondidos, logo depois do slide
+que complementam, para responder perguntas da plateia. Os números são recalculados a cada
+renderização (Pix até `{python} fmt_mes(a2["ultimo"])`); as figuras saem em `narrativa/figuras/`
+como PNG e SVG. O botão "Ver como slides" mostra uma seção por tela.
+:::
+
+## Pix Parcelado PJ: mercado, regras e dados públicos {#s01}
+
+::: {.rotulo}
+Slide 1 · Capa · só texto
+:::
+
+O que as regras, as ofertas do mercado e os dados públicos mostram, e o que falta responder
+
+Rodapé: dezembro de 2026
+
+## Há uso, mas no MEI o concorrente é o próprio CPF, e a regra exige autorizar antes de precisar {#s02}
+
+::: {.rotulo}
+Slide 2 · só texto: três caixas, uma por tese, e a pergunta embaixo · as cores das caixas se
+repetem nos divisores de cada tese
+:::
+
+:::: {.columns}
+::: {.column width="32%"}
+::: {.caixa}
+**1. Há uso**
+
+`{python} fmt_num(a2["pag_ult"] / 1e6, 1)` milhões de empresas pagam via Pix por mês, sobretudo a
+outras empresas, digitando o destino.
+:::
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="32%"}
+::: {.caixa}
+**2. No MEI, o concorrente é o CPF**
+
+O dono já paga a empresa pela conta pessoal, onde a CAIXA oferece o Parcelar Pix, com crédito mais
+barato e as mesmas regras.
+:::
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="32%"}
+::: {.caixa}
+**3. A regra muda o produto**
+
+A partir de julho de 2027, o crédito no Pix só aparece para quem o autorizou um dia antes, e a
+necessidade não tem mês certo.
+:::
+:::
+::::
+
+**A pergunta que decide:** o que um Pix Parcelado no CNPJ entregaria ao MEI que o CPF não entrega,
+e ele autorizaria o crédito antes de precisar?
+
+::: {.nota}
+Fontes: [BC, Transações Pix por Município](https://dadosabertos.bcb.gov.br/dataset/pix) e
+[BC, Pix por CNAE e porte do recebedor](https://dadosabertos.bcb.gov.br/dataset/pix) (Pix até
+`{python} fmt_mes(a2["ultimo"])`); [Sebrae, Hábitos Financeiros dos Pequenos Negócios 2025](https://datasebrae.com.br/wp-content/uploads/2025/12/Habitos%E2%80%93financeiros.v3-compactado.pdf);
+[CAIXA, Parcelar Pix](https://www.caixa.gov.br/pix/parcelar/Paginas/default.aspx);
+[BC, Taxas de juros por modalidade e instituição](https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito);
+[Resoluções BCB 601](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601),
+[602](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602) e
+[603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603).
+Os dados públicos não separam o MEI como pagador: os números descrevem o conjunto das empresas.
+Elaboração: [Pix e pequenas empresas](https://mrlnlms.github.io/pix-pequenas-empresas/).
+:::
+
+::: {.apresentador}
+Este slide é a apresentação inteira em uma tela. O resto do deck sustenta as três caixas, nessa
+ordem, e o fecho volta à pergunta.
+:::

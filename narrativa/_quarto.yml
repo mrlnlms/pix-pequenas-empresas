@@ -1,0 +1,56 @@
+# Narrativa da apresentação do Pix Parcelado PJ: o mesmo conteúdo da base da apresentação
+# (apresentacao/), reorganizado em três teses e um fecho, com as perguntas para os dados internos
+# da CAIXA e o perfil de recrutamento. Um slide por seção, com texto, visual, nota e fala do
+# apresentador, para montar no Figma. Números via apresentacao/_slides.py e consolidado/_setup.py;
+# perfil do universo em _narrativa.py. Figuras exportadas em figuras/ (PNG e SVG). Uso interno:
+# fora do site público. Renderizar de dentro desta pasta: QUARTO_PYTHON=../.venv/bin/python quarto render
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Pix Parcelado PJ"
+  subtitle: "Narrativa da apresentação"
+  language: pt
+  navbar:
+    left:
+      - text: "Uso"
+        href: 01-uso.qmd
+      - text: "O CPF"
+        href: 02-cpf.qmd
+      - text: "A regra"
+        href: 03-regra.qmd
+      - text: "Fecho"
+        href: 04-fecho.qmd
+      - text: "Anexo"
+        href: 05-anexo.qmd
+  chapters:
+    - index.qmd
+    - 01-uso.qmd
+    - 02-cpf.qmd
+    - 03-regra.qmd
+    - 04-fecho.qmd
+    - 05-anexo.qmd
+
+lang: pt-BR
+
+crossref:
+  chapters: false
+
+format:
+  html:
+    theme: cosmo
+    css: narrativa.css
+    toc: false
+    number-sections: false
+    include-after-body: ../sintese/modo-slides.html
+    fig-column: page
+    fig-width: 8
+    fig-height: 4.2
+    fig-dpi: 150
+
+execute:
+  echo: false
+  warning: false
+
+jupyter: python3

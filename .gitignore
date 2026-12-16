@@ -49,3 +49,8 @@ __pycache__/
 /apresentacao/_book/
 /apresentacao/.quarto/
 /apresentacao/figuras/
+
+# Narrativa da apresentação (narrativa/): livro e figuras exportadas para o Figma são gerados
+/narrativa/_book/
+/narrativa/.quarto/
+/narrativa/figuras/

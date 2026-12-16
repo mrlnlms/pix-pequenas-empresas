@@ -1,0 +1,314 @@
+---
+title: "Fecho: o que concluir, quem ouvir e o que perguntar aos dados"
+---
+
+```{python}
+from _narrativa import *
+
+c1 = capitulo(1)
+P = R["porte"]
+reg = R["regiao_alvo"]
+n_cartao = sum(1 for b in BENCH_OFERTA if b["cartao"])
+```
+
+::: {.abertura}
+Um Pix Parcelado no CNPJ faz sentido se entregar algo que o CPF não entrega e se a empresa
+autorizar o crédito antes de precisar. Isso muda quem a pesquisa deve ouvir, e boa parte das
+respostas está nos dados da própria CAIXA.
+:::
+
+## Duas condições para um Pix Parcelado no CNPJ fazer sentido {#s16}
+
+::: {.rotulo}
+Slide 16 · só texto: duas caixas lado a lado
+:::
+
+:::: {.columns}
+::: {.column width="49%"}
+::: {.caixa}
+**Entregar algo que o CPF não entrega**
+
+O MEI já parcela Pix no CPF, num crédito que cobre os valores entre empresas, custa menos que o
+cheque especial da empresa e segue as mesmas regras. Candidatos: separar as contas, pagar direto da
+conta PJ, limite próprio da empresa, formalidade diante do fornecedor.
+:::
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="49%"}
+::: {.caixa}
+**Ser autorizado antes de ser preciso**
+
+A regra exige autorização 24 horas antes, numa necessidade que não tem mês certo. O momento de pedir
+a autorização passa a ser parte do produto.
+:::
+:::
+::::
+
+::: {.nota}
+Fontes: [CAIXA, Parcelar Pix](https://www.caixa.gov.br/pix/parcelar/Paginas/default.aspx);
+[BC, Pix por CNAE e porte do recebedor](https://dadosabertos.bcb.gov.br/dataset/pix) (valores entre
+empresas); [BC, Taxas de juros por modalidade e instituição](https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito);
+[Resoluções BCB 601](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601),
+[602](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602) e
+[603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603).
+Elaboração: Pix e pequenas empresas,
+[capítulos 3](https://mrlnlms.github.io/pix-pequenas-empresas/analises/03-valor-tipico.html),
+[6](https://mrlnlms.github.io/pix-pequenas-empresas/analises/06-sazonalidade.html) e
+[9](https://mrlnlms.github.io/pix-pequenas-empresas/analises/09-preco-credito.html).
+:::
+
+::: {.apresentador}
+As duas condições resumem as teses 2 e 3. Os próximos slides dizem o que elas mudam no público e o
+que falta medir.
+:::
+
+## O pequeno continua sendo o público; o que muda de um porte para outro é o concorrente {#s17}
+
+::: {.rotulo}
+Slide 17 · tabela, uma coluna por porte · destacar a linha do empresário individual
+:::
+
+O recorte do briefing (MEI, empresário individual e microempresa) segue de pé: em todos eles as
+empresas pagam fornecedor via Pix. A diferença está no concorrente. O MEI já tem o atalho do CPF,
+então o produto no CNPJ precisa entregar algo a mais para ele. Na microempresa e na de pequeno
+porte, a maior parte é sociedade limitada, fora das regras de pessoa física, e imposto e folha
+entram como uso: o produto tem menos concorrência do CPF. É hipótese para a pesquisa, não
+conclusão.
+
+| | MEI | Microempresa | Pequeno porte |
+|---|:-:|:-:|:-:|
+| Empresas ativas | `{python} fmt_num(P.loc["MEI", "empresas"] / 1e6, 1)` milhões | `{python} fmt_num(P.loc["Micro (exceto MEI)", "empresas"] / 1e6, 1)` milhões | `{python} fmt_num(P.loc["Pequeno porte", "empresas"] / 1e6, 1)` milhão |
+| Empresário individual (Res. 601 e 602 valem como para pessoa física) | `{python} fmt_pct(P.loc["MEI", "ei"], 0)` | `{python} fmt_pct(P.loc["Micro (exceto MEI)", "ei"], 0)` | `{python} fmt_pct(P.loc["Pequeno porte", "ei"], 0)` |
+| Pix é o meio preferido para pagar fornecedor | `{python} fmt_pct(SEBRAE_PIX_FORN["MEI"], 0)` | `{python} fmt_pct(SEBRAE_PIX_FORN["ME"], 0)` | `{python} fmt_pct(SEBRAE_PIX_FORN["EPP"], 0)` |
+| Imposto sobre o faturamento e folha | Não (DAS fixo, até um empregado) | Sim | Sim |
+| Em setores que compram de fornecedor | `{python} fmt_pct(P.loc["MEI", "fornecedor"], 0)` | `{python} fmt_pct(P.loc["Micro (exceto MEI)", "fornecedor"], 0)` | `{python} fmt_pct(P.loc["Pequeno porte", "fornecedor"], 0)` |
+
+::: {.nota}
+Empresas ativas (matriz ativa, entidade empresarial) no cadastro da Receita de
+`{python} fmt_mes(R["ref"])`. Empresário individual: natureza jurídica 213-5; os demais são, quase
+todos, sociedades limitadas. Setores que compram de fornecedor: comércio, indústria, alimentação e
+construção (classificação nossa, pela seção CNAE da atividade principal). Fontes: [Receita Federal, dados abertos do CNPJ](https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9);
+[Sebrae, Pix é a forma de pagamento preferida dos pequenos negócios](https://agenciasebrae.com.br/economia-e-politica/pix-e-a-forma-de-pagamento-preferida-por-quase-seis-em-cada-10-donos-de-pequenos-negocios/);
+[Resoluções BCB 601](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601) e [602](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602); [Lei Complementar 123/2006](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm). Elaboração: Pix e pequenas empresas, [capítulo 1](https://mrlnlms.github.io/pix-pequenas-empresas/analises/01-universo-empresas.html).
+:::
+
+::: {.apresentador}
+Isso não tira o MEI da mesa: ele é a maior parte do universo, e o plano o escolheu por ser
+homogêneo e fácil de filtrar no cadastro. Muda o que a pesquisa com o MEI precisa provar: que o
+CNPJ entrega algo que o CPF não entrega. Se a área mantiver o MEI, o próximo slide diz quem
+recrutar.
+:::
+
+## Se o foco continuar no MEI: recrutar quem compra de fornecedor, com 2 anos ou mais {#s18}
+
+::: {.rotulo}
+Slide 18 · três números em destaque, figura `figuras/18-mei-por-setor` e tabela de critérios ·
+se não couber, a tabela vai para as notas do slide
+:::
+
+::: {.destaques}
+::: {}
+**`{python} fmt_pct(R["mei_forn"], 0)`**
+dos MEIs estão em setores que compram de fornecedor; a outra metade presta serviço
+:::
+::: {}
+**`{python} fmt_pct(R["mei_menos2"], 0)`**
+dos MEIs têm menos de 2 anos de empresa
+:::
+::: {}
+**`{python} fmt_num(R["alvo_n"] / 1e6, 1)` milhões**
+de MEIs compram de fornecedor e têm 2 anos ou mais (`{python} fmt_pct(R["alvo_sh"], 0)` do total)
+:::
+:::
+
+```{python}
+sec = R["secao"].head(10)[::-1]
+fig, ax = plt.subplots(figsize=(8, 4))
+cores = [AZUL if s in SECOES_FORNECEDOR else CINZA for s in sec.index]
+ax.barh(range(len(sec)), sec.values, color=cores, height=0.6)
+for i, v in enumerate(sec.values):
+    ax.text(v + 0.003, i, fmt_pct(v, 0), va="center", fontsize=9, color=TEXTO)
+ax.set_yticks(range(len(sec)), [SECOES_CNAE[s] for s in sec.index])
+ax.xaxis.set_major_formatter(mtick.PercentFormatter(1.0, decimals=0))
+ax.set_xlim(0, sec.max() * 1.15)
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+ax.set_xlabel("Participação no total de MEIs ativos (em azul: setores que compram de fornecedor)")
+exportar(fig, "18-mei-por-setor")
+```
+
+| Critério | Por quê | Como filtrar |
+|---|---|---|
+| Setor: comércio, indústria, alimentação ou construção | O uso que se sustenta é pagar fornecedor; a outra metade dos MEIs presta serviço (cabeleireiro, promoção de vendas, entrega, transporte) e compra pouco | CNAE no cadastro, ou pergunta de triagem no questionário |
+| 2 anos ou mais de empresa | Quem abriu há pouco tem pouco histórico para receber limite de crédito | Data de abertura no cadastro |
+| Paga o fornecedor pela conta PJ | Só quem já separa as contas tem motivo para um produto no CNPJ | Movimentação da conta PJ na CAIXA (dados internos) |
+| Região proporcional ao universo | Sudeste `{python} fmt_pct(reg["Sudeste"], 0)`, Sul `{python} fmt_pct(reg["Sul"], 0)`, Nordeste `{python} fmt_pct(reg["Nordeste"], 0)`, Centro-Oeste `{python} fmt_pct(reg["Centro-Oeste"], 0)`, Norte `{python} fmt_pct(reg["Norte"], 0)` dos MEIs que compram de fornecedor e têm 2 anos ou mais | Cotas nas entrevistas; no questionário, comparar a amostra com essa distribuição |
+| Contraponto nas entrevistas | Alguns MEIs que pagam a empresa pela conta pessoal e alguns prestadores de serviço, para testar a hipótese do CPF | Recrutamento dirigido |
+
+::: {.nota}
+MEIs ativos no cadastro da Receita de `{python} fmt_mes(R["ref"])`. Setores que compram de
+fornecedor: seções CNAE de comércio, indústria, alimentação e construção, pela atividade principal
+(classificação nossa). Tempo de empresa contado da data de início da atividade. É o universo de
+MEIs, não o de clientes da CAIXA: a distribuição da base de clientes só os dados internos mostram.
+Fonte: [Receita Federal, dados abertos do CNPJ](https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9). Elaboração: Pix e pequenas empresas, [capítulo 1](https://mrlnlms.github.io/pix-pequenas-empresas/analises/01-universo-empresas.html).
+:::
+
+::: {.apresentador}
+O recorte não depende de dado interno para começar: setor e data de abertura estão no cadastro. O
+terceiro critério, pagar pela conta PJ, é o que separa quem tem motivo para um produto no CNPJ, e
+só a CAIXA consegue aplicar.
+:::
+
+## As atividades mais comuns em cada metade do MEI {#s18a .oculto}
+
+::: {.rotulo}
+Slide 18a · quando usar: "Que MEIs são esses, na prática?" · duas tabelas lado a lado
+:::
+
+```{python}
+def tabela_cnaes(t):
+    linhas = ["| Atividade (CNAE) | Parcela dos MEIs |", "|---|:-:|"]
+    linhas += [f"| {r.descricao} | {fmt_pct(r.sh, 1)} |" for r in t.itertuples()]
+    return "\n".join(linhas)
+```
+
+:::: {.columns}
+::: {.column width="49%"}
+**Compram de fornecedor**
+
+```{python}
+#| output: asis
+print(tabela_cnaes(R["cnaes"]["fornecedor"]))
+```
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="49%"}
+**Prestam serviço**
+
+```{python}
+#| output: asis
+print(tabela_cnaes(R["cnaes"]["servico"]))
+```
+:::
+::::
+
+::: {.nota}
+As seis atividades principais (CNAE) mais comuns em cada grupo, como parcela de todos os MEIs
+ativos, no cadastro de `{python} fmt_mes(R["ref"])`. Fonte: [Receita Federal, dados abertos do CNPJ](https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9). Elaboração: Pix e pequenas empresas, [capítulo 1](https://mrlnlms.github.io/pix-pequenas-empresas/analises/01-universo-empresas.html).
+:::
+
+## MEIs por mil habitantes, por estado {#s18b .oculto}
+
+::: {.rotulo}
+Slide 18b · quando usar: "E a distribuição regional?" · figura `figuras/18b-mei-por-estado` ·
+capítulo 1, figura 2, sem ajuste
+:::
+
+A densidade de MEIs varia entre os estados; as cotas regionais do slide 18 seguem o número absoluto
+de MEIs, não a densidade.
+
+```{python}
+exportar(c1["_figuras"]["fig-uf"], "18b-mei-por-estado")
+```
+
+::: {.nota}
+Fontes: [Receita Federal, dados abertos do CNPJ](https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9); [IBGE, população estimada](https://sidra.ibge.gov.br/tabela/6579). Elaboração: Pix e pequenas empresas, [capítulo 1](https://mrlnlms.github.io/pix-pequenas-empresas/analises/01-universo-empresas.html).
+:::
+
+## Quatro perguntas que só os dados da CAIXA respondem {#s19}
+
+::: {.rotulo}
+Slide 19 · tabela de duas colunas · as duas primeiras linhas em destaque
+:::
+
+Os dados públicos não separam banco, canal, cliente nem ligam o CPF do dono ao CNPJ. Os dados da
+CAIXA fazem isso, e medem o que os clientes fazem, não o que dizem que fariam numa pesquisa.
+
+| Pergunta | O que decide |
+|---|---|
+| **Donos de MEI usam o Parcelar Pix PF para pagar empresas? Quantos, de que valor, para que setores?** | **Se a demanda PJ já existe e passa pelo CPF. É a hipótese 1.3 do plano de pesquisa** |
+| **Quantos Pix de contas PJ deixam a conta no cheque especial?** | **Se a empresa já parcela o Pix, só que pela taxa do cheque especial** |
+| Quantos clientes PF da CAIXA são donos de empresa, e quantos deles não têm conta PJ na CAIXA? | O tamanho do público cuja empresa funciona no CPF |
+| Quantos Pix de contas PJ são recusados ou abandonados por falta de saldo, por porte e dia do mês? | Se existe necessidade de crédito na hora de pagar, e em que dia ela aparece |
+
+::: {.nota}
+Sem fonte pública: são perguntas para os dados da CAIXA. Todas cabem em dados agregados, como o
+plano de pesquisa já prevê, e nenhuma depende de recrutar ninguém.
+:::
+
+::: {.apresentador}
+Se a primeira consulta mostrar muito Parcelar Pix PF pago a empresas, a demanda existe, e a
+pergunta passa a ser se o CNPJ entrega algo a mais. Se mostrar pouco, o MEI talvez não seja o
+público.
+:::
+
+## Outras perguntas que só os dados da CAIXA respondem, para desenhar o produto {#s20}
+
+::: {.rotulo}
+Slide 20 · tabela agrupada em quatro blocos · pode ir para slide oculto se o tempo for curto
+:::
+
+| Bloco | Pergunta | Para quê |
+|---|---|---|
+| Caixa da empresa | Em que dia do mês o saldo PJ chega ao mínimo, por porte e setor? | O dia do aperto, que o dado mensal do BC esconde |
+| | Quanto tempo passa entre receber das vendas e pagar o fornecedor? | O prazo que o parcelamento precisaria cobrir |
+| | Quantas empresas resgatam aplicação logo antes de um Pix grande? | Testa a ideia de oferecer a quem tem dinheiro aplicado |
+| | Quantas antecipam recebíveis de cartão? | Quem antecipa já paga para não ficar sem caixa |
+| Canal e jornada | Por qual canal sai o Pix PJ de valor alto: app, internet banking ou gerenciador? | Onde a oferta precisa aparecer |
+| | A mesma empresa paga o mesmo fornecedor por Pix e por boleto? | Se o produto precisa parcelar também o boleto |
+| Fornecedor e concorrente | A empresa paga sempre os mesmos fornecedores, com intervalo regular? | Se cabe parceria com o fornecedor, além do crédito no Pix |
+| | Quanto os clientes PJ pagam em faturas de cartão e parcelas de crédito em outros bancos? | O uso dos concorrentes dentro da própria base |
+| Risco e preço | O dono de MEI que usa o Parcelar Pix PF paga em dia como os demais clientes? | Se dá para dar limite a esse público |
+| | Quanto do limite do crédito PJ os clientes usam, e qual a inadimplência por porte? | Que taxa a CAIXA conseguiria cobrar |
+| | Qual a conversão do Parcelar Pix PF e quanto saldo tinha quem contratou? | Referência de adesão para dimensionar o produto PJ |
+| | Quantas empresas clientes sofreram golpe no Pix, e de que valor? | O risco do slide 14, só para empresas |
+
+::: {.nota}
+Sem fonte pública: são perguntas para os dados da CAIXA, em dados agregados. Algumas dependem do
+acesso da área a bases de crédito; o que não estiver disponível fica registrado como lacuna.
+:::
+
+## O que só a pesquisa com o empresário responde {#s21}
+
+::: {.rotulo}
+Slide 21 · só texto
+:::
+
+Valor, dia do mês, canal e frequência dos pagamentos estão nos dados da CAIXA (slides 19 e 20). A
+pesquisa com usuários (questionário e entrevistas) fica com o que só a pessoa responde: o porquê.
+
+- Deixaria um crédito autorizado para usar quando precisasse? O que o faria autorizar?
+- Em nome de quem contrata o crédito usado na empresa, e por quê?
+- Quando precisa de prazo para pagar o fornecedor, como resolve: boleto a prazo, cartão PJ, cartão
+  pessoal, Pix com crédito no CPF ou cheque especial?
+- O que um crédito no CNPJ precisaria ter para valer mais que o do CPF: separar as contas, limite
+  próprio da empresa, formalidade diante do fornecedor?
+- O fornecedor dá desconto à vista? Isso o faria parcelar no banco?
+- Tem dinheiro aplicado e prefere não mexer nele para pagar a empresa?
+
+::: {.nota}
+Quanto crédito já é contratado no Pix no mercado não tem estatística pública: o BC passará a
+identificar essas operações depois de julho de 2027 ([Resolução BCB 603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603), art. 15-I). O
+preço real do crédito no Pix para empresas só aparece simulando nos apps.
+:::
+
+## Para decidir com a área {#s22}
+
+::: {.rotulo}
+Slide 22 · lista numerada, só texto
+:::
+
+1. **Público.** Manter o MEI, com o recorte do slide 18, ou incluir a microempresa e a de pequeno
+   porte (slide 17).
+2. **Dados internos.** Pedir as quatro consultas do slide 19, em dados agregados.
+3. **Pesquisa com usuários.** Deixar para os dados da CAIXA o que eles medem e concentrar o
+   questionário e as entrevistas no que só a pessoa responde (slide 21).
+4. **Jurídico.** Confirmar se o simulador obrigatório da Res. 603 alcança o app do MEI.
+
+::: {.apresentador}
+O primeiro item depende do segundo: se o Parcelar Pix PF já é muito usado para pagar empresas, a
+pesquisa com o MEI precisa provar o que o CNPJ acrescenta; se é pouco usado, vale olhar para a
+microempresa.
+:::

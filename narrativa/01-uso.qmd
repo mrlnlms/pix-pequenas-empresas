@@ -1,0 +1,204 @@
+---
+title: "Tese 1: as empresas pagam fornecedor via Pix, digitando o destino"
+---
+
+```{python}
+from _narrativa import *
+
+c1, c2, c5 = capitulo(1), capitulo(2), capitulo(5)
+g5 = c5["g_porte"].dropna().iloc[-1]
+s8 = c8["serie"][ORDEM_PORTE].dropna(how="all").iloc[-1]
+qr_cobranca = forma.loc["QRDN"]
+menu_pix = [b["nome"] for b in BENCH_OFERTA if b["menu_pix"]]
+```
+
+::: {.abertura}
+Metade das empresas paga via Pix todo mês. O uso que sustenta um crédito é pagar outra empresa, e
+esse pagamento é digitado, não lido num QR Code. Imposto e folha pesam pouco no MEI.
+:::
+
+## Metade das empresas já paga via Pix todo mês {#s03}
+
+::: {.rotulo}
+Slide 3 · figura `figuras/03-empresas-pagadoras` · do capítulo 2, figura 1, a partir de 2021
+:::
+
+`{python} fmt_num(a2["pag_ult"] / 1e6, 1)` milhões de empresas pagaram ao menos um Pix em
+`{python} fmt_mes(a2["ultimo"])`, `{python} fmt_pct(a2["pag_ult"] / a2["pag_ano_ant"] - 1, 0)` a
+mais que um ano antes. Um crédito no Pix pegaria carona num hábito consolidado.
+
+::: {.destaques}
+::: {}
+**+`{python} fmt_pct(a2["pag_ult"] / a2["pag_ano_ant"] - 1, 0)`**
+em 12 meses
+:::
+::: {}
+**`{python} fmt_num(100 * a2["taxa_br"], 0)` em cada 100**
+empresas ativas pagam via Pix num mês típico
+:::
+:::
+
+```{python}
+s = a2["serie"]
+s = s[s.index >= "2021-01-01"] / 1e6
+fig, ax = plt.subplots(figsize=(8, 3.8))
+ax.plot(s.index, s, color=AZUL)
+ax.set_ylim(bottom=0)
+eixo_anos(ax, s.index[0], a2["ultimo"], 8)
+rotular_fins(ax, a2["ultimo"], {f"{fmt_num(s.iloc[-1], 1)} mi": s.iloc[-1]})
+ax.set_ylabel("Milhões de empresas")
+exportar(fig, "03-empresas-pagadoras")
+```
+
+::: {.nota}
+Empresas que pagaram ao menos um Pix no mês, de todos os portes; os dados não separam o MEI. A
+proporção por 100 empresas usa as ativas na Receita e tende a ficar acima da real. Fontes:
+[BC, Transações Pix por Município](https://dadosabertos.bcb.gov.br/dataset/pix); [Receita Federal, dados abertos do CNPJ](https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9). Elaboração: Pix e pequenas empresas, [capítulo 2](https://mrlnlms.github.io/pix-pequenas-empresas/analises/02-empresas-pagando.html).
+:::
+
+## O Pix recebido por MEIs de outras empresas é o que mais cresce {#s03a .oculto}
+
+::: {.rotulo}
+Slide 3a · quando usar: "E o MEI, especificamente?" · figura `figuras/03a-crescimento-porte` ·
+capítulo 5, figura 2, sem ajuste
+:::
+
+Em 12 meses, a quantidade de Pix vindos de outras empresas cresceu
+`{python} fmt_pct(g5["MEI"], 0)` para MEIs, contra `{python} fmt_pct(g5["Micro (exceto MEI)"], 0)`
+para microempresas e `{python} fmt_pct(g5["Pequeno porte"], 0)` para as de pequeno porte.
+
+```{python}
+exportar(c5["_figuras"]["fig-porte"], "03a-crescimento-porte")
+```
+
+::: {.nota}
+É o MEI recebendo, não pagando; os dados não mostram o MEI como pagador. Crescimento dos 12 meses
+acumulados contra os 12 anteriores, sem transferências entre contas do mesmo titular. Fonte:
+[BC, Pix por CNAE e porte do recebedor](https://dadosabertos.bcb.gov.br/dataset/pix). Elaboração: Pix e pequenas empresas, [capítulo 5](https://mrlnlms.github.io/pix-pequenas-empresas/analises/05-ritmo-adocao.html).
+:::
+
+## O uso do Pix pelas empresas se espalha pelo país {#s03b .oculto}
+
+::: {.rotulo}
+Slide 3b · quando usar: "Onde estão essas empresas?" · figura `figuras/03b-mapa-pagadoras` ·
+capítulo 2, figura 4, sem ajuste
+:::
+
+Proporção de empresas que pagam via Pix num mês típico, por município.
+
+```{python}
+exportar(c2["_figuras"]["fig-mapa"], "03b-mapa-pagadoras")
+```
+
+::: {.nota}
+A proporção é aproximada e tende a ficar acima da real (o BC conta entidades que a Receita não
+inclui). Fontes: [BC, Transações Pix por Município](https://dadosabertos.bcb.gov.br/dataset/pix); [Receita Federal, dados abertos do CNPJ](https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9); [IBGE, população estimada](https://sidra.ibge.gov.br/tabela/6579). Elaboração: Pix e pequenas empresas, [capítulo 2](https://mrlnlms.github.io/pix-pequenas-empresas/analises/02-empresas-pagando.html).
+:::
+
+## 35% do que as empresas pagam via Pix vai a outras empresas, e quase tudo é digitado {#s04}
+
+::: {.rotulo}
+Slide 4 · figura `figuras/04-destino-valor` · nova, com os dados do capítulo 7 · os três números
+como destaques; o título usa o primeiro número, que é recalculado (conferir se mudou)
+:::
+
+::: {.destaques}
+::: {}
+**`{python} fmt_pct(d7["Outras empresas"], 0)`**
+do valor que as empresas pagam via Pix vai para outras empresas
+:::
+::: {}
+**`{python} fmt_pct(digitado, 0)`**
+do valor pago a outras empresas sai com a chave ou os dados digitados, não por QR Code
+:::
+::: {}
+**`{python} fmt_pct(SEBRAE_PIX_FORN["MEI"], 0)`**
+dos MEIs dizem que o Pix é o meio preferido para pagar fornecedor
+:::
+:::
+
+```{python}
+partes = [("Outras empresas", "Outras empresas", AZUL, "white"),
+          ("Pessoas", "Pessoas", LARANJA, "white"),
+          ("Governo", "Governo", AMARELO, TEXTO),
+          ("Mesmo titular", "Contas próprias", "#dcdcdc", TEXTO_2)]
+fig, ax = plt.subplots(figsize=(8, 1.5))
+esq = 0
+for chave, nome, cor, cor_txt in partes:
+    x = d7[chave]
+    ax.barh([0], [x], left=esq, color=cor, height=0.5)
+    if x >= 0.05:
+        ax.text(esq + x / 2, 0, fmt_pct(x, 0), ha="center", va="center", color=cor_txt,
+                fontsize=11, fontweight="bold")
+        ax.text(esq + x / 2, 0.36, nome, ha="center", va="bottom", fontsize=9, color=TEXTO_2)
+    else:
+        ax.annotate(f"{nome} {fmt_pct(x, 0)}", (esq + x / 2, -0.25), xytext=(0, -12),
+                    textcoords="offset points", ha="center", va="top", fontsize=9, color=TEXTO_2)
+    esq += x
+ax.set_xlim(0, 1); ax.set_ylim(-0.6, 0.6)
+ax.axis("off")
+exportar(fig, "04-destino-valor")
+```
+
+::: {.nota}
+Destino do valor pago via Pix por empresas, de `{python} a7["periodo12"]`. "Outras empresas"
+inclui aluguel e serviços, não só fornecedor; "contas próprias" são transferências entre contas do
+mesmo titular. Fontes: [BC, Pix por CNAE e porte do recebedor](https://dadosabertos.bcb.gov.br/dataset/pix); [Sebrae, Pix é a forma de pagamento preferida dos pequenos
+negócios](https://agenciasebrae.com.br/economia-e-politica/pix-e-a-forma-de-pagamento-preferida-por-quase-seis-em-cada-10-donos-de-pequenos-negocios/). Elaboração: Pix e pequenas empresas, [capítulo 7](https://mrlnlms.github.io/pix-pequenas-empresas/analises/07-destino-finalidade.html).
+:::
+
+::: {.apresentador}
+O QR Code de cobrança é `{python} fmt_pct(qr_cobranca["qtlanliq"], 0)` dos Pix entre empresas em
+quantidade, mas só `{python} fmt_pct(qr_cobranca["vllanliq"], 0)` do valor. O pagamento grande é
+digitado, e é nessa jornada, inclusive no gerenciador PJ e no internet banking, que o crédito teria
+de aparecer. Segundo o benchmark do time (dez/2026), só `{python} len(menu_pix)` das
+`{python} len(BENCH_OFERTA)` ofertas registradas mostram a opção no menu Pix
+(`{python} " e ".join(menu_pix)`); as demais aparecem só no momento de pagar.
+:::
+
+## Quase metade do Pix das empresas é dinheiro movido entre contas próprias, e foi descontado {#s04a .oculto}
+
+::: {.rotulo}
+Slide 4a · quando usar: "Esses números não estão inflados por transferências da empresa para ela
+mesma?" · figura `figuras/04a-contas-proprias` · capítulo 8, figura 1, sem ajuste
+:::
+
+Do valor que as empresas pagam via Pix, `{python} fmt_pct(d7["Mesmo titular"], 0)` vai para contas
+do mesmo titular. Quanto maior a empresa, mais do Pix entre empresas é transferência interna:
+`{python} fmt_pct(s8["MEI"], 0)` nos MEIs, `{python} fmt_pct(s8["Demais"], 0)` nas médias e
+grandes. Os números da apresentação já tiram essa parcela.
+
+```{python}
+exportar(c8["_figuras"]["fig-serie"], "04a-contas-proprias")
+```
+
+::: {.nota}
+Parcela do valor do Pix entre empresas que é transferência entre contas do mesmo titular, por
+porte de quem recebe. Fonte: [BC, Pix por CNAE e porte do recebedor](https://dadosabertos.bcb.gov.br/dataset/pix). Elaboração: Pix e pequenas empresas, [capítulo 8](https://mrlnlms.github.io/pix-pequenas-empresas/analises/08-mesma-titularidade.html).
+:::
+
+## Fornecedor sustenta a demanda; imposto e folha pesam pouco no MEI {#s05}
+
+::: {.rotulo}
+Slide 5 · tabela · última coluna em cor
+:::
+
+| Situação | O que as fontes mostram | Para o MEI |
+|---|---|---|
+| Pagar fornecedor | `{python} fmt_pct(d7["Outras empresas"], 0)` do valor vai a outras empresas; os bancos vendem o produto para isso | [Sustentada]{.sustentada} |
+| Pagar impostos | `{python} fmt_pct(d7["Governo"], 0)` do valor vai ao governo; o DAS é fixo, de R\$ `{python} fmt_num(DAS_MEI[0], 0)` a R\$ `{python} fmt_num(DAS_MEI[1], 0)` por mês | [Fraca]{.fraca} |
+| Pagar folha e 13º | O MEI pode ter no máximo um empregado | [Fraca]{.fraca} |
+| Pagar à vista com desconto e parcelar no banco | Nenhuma fonte mostra se o desconto é comum entre empresas | [A medir]{.a-medir} |
+
+::: {.nota}
+Imposto e folha ganham peso em microempresas e empresas de pequeno porte, que pagam imposto
+sobre o faturamento e têm folha (slide 17). Fontes: [BC, Pix por CNAE e porte do recebedor](https://dadosabertos.bcb.gov.br/dataset/pix); [Receita Federal, valor do DAS-MEI
+2026](https://www8.receita.fazenda.gov.br/simplesnacional/Noticias/NoticiaCompleta.aspx%3Fid%3Dc3b2044c-ff97-432a-b33c-ecf2a3df6dc3); [Lei Complementar 123/2006](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm), art. 18-C (um empregado); páginas de
+[Itaú Empresas](https://www.itau.com.br/empresas/pix), [BTG Pactual](https://empresas.btgpactual.com/pix-parcelado) e [InfinitePay](https://www.infinitepay.io/pix-parcelado) (crédito para pagar
+fornecedor). Elaboração: Pix e pequenas empresas, [capítulo 7](https://mrlnlms.github.io/pix-pequenas-empresas/analises/07-destino-finalidade.html).
+:::
+
+::: {.apresentador}
+Fecha a primeira tese: o uso existe e é um só, pagar fornecedor. A próxima tese mostra com o que
+esse uso já é resolvido.
+:::

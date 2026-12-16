@@ -1,0 +1,355 @@
+---
+title: "Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA"
+---
+
+```{python}
+from _narrativa import *
+
+caixa = cx["taxa_mes"]
+n_cartao = sum(1 for b in BENCH_OFERTA if b["cartao"])
+
+# Faixas do crédito no Pix para empresas, transcritas do benchmark do time (dez/2026).
+# None = só o ponto inicial ("a partir de"). Inter, PagBank, BTG e InfinitePay: "juros variáveis".
+BENCH_TAXAS = [("Mercado Pago", 1.59, 9.99), ("Nubank", 3.99, 5.99), ("Itaú", 3.0, 6.0),
+               ("BB (lojas parceiras)", 2.98, None)]
+```
+
+::: {.abertura}
+Entre os grandes bancos, quase ninguém oferece crédito à empresa no Pix, o que soa como espaço. Mas
+o MEI já resolve no CPF: os valores cabem no Parcelar Pix da CAIXA, o dono já paga a empresa pela
+conta pessoal, o crédito pessoal custa um quarto do cheque especial da empresa, e o Banco Central
+trata o MEI como pessoa física.
+:::
+
+## Entre os cinco maiores bancos de varejo, só o Itaú parcela um Pix avulso da empresa {#s06}
+
+::: {.rotulo}
+Slide 6 · tabela · conciliação das páginas oficiais com o benchmark do time (11 instituições e a
+CAIXA) · nomes em texto, sem logotipos
+:::
+
+Cinco instituições têm a oferta para empresas confirmada em página oficial. O BB oferece só em
+lojas parceiras. A CAIXA oferece o Parcelar Pix só a pessoas físicas.
+
+| Instituição | Como funciona para a empresa | Situação |
+|---|---|---|
+| Nubank | Limite do cartão PJ; até 12x; Pix no crédito até R\$ `{python} fmt_num(NUBANK_PJ_TETO / 1e3, 0)` mil por ciclo de fatura | Página oficial |
+| BTG Pactual | Limite do cartão PJ; parcela Pix e boleto na fatura; até 12x | Página oficial |
+| Itaú | Limite do cartão, parcelamento próprio para pagar fornecedor ou conta garantida; até 36x | Página oficial |
+| InfinitePay | Limite próprio, sem cartão (debita da conta); até 12x; 1ª parcela em até 30 dias | Página oficial |
+| Sicredi | Limite de crédito pré-aprovado | Página oficial |
+| Banco do Brasil | Só em lojas parceiras (BB Pay, com a Pagaleve) | Notícia e benchmark |
+| PagBank | Cartão de crédito; até 12x, segundo o benchmark | Citado no benchmark |
+| Mercado Pago | Cartão de crédito; até 12x, segundo o benchmark | Citado no benchmark |
+| Inter | Cartão de crédito; até 18x, segundo o benchmark | Não confirmado |
+| [Santander, Bradesco]{.sem-oferta} | [—]{.sem-oferta} | [Sem oferta para empresas]{.sem-oferta} |
+| [CAIXA]{.sem-oferta} | [—]{.sem-oferta} | [Sem oferta para empresas (Parcelar Pix só para pessoa física)]{.sem-oferta} |
+
+::: {.nota}
+Fontes: [Nubank](https://nubank.com.br/empresas/conta/pix); [BTG Pactual](https://empresas.btgpactual.com/pix-parcelado); [Itaú Empresas](https://www.itau.com.br/empresas/pix) e
+[conta garantida](https://www.itau.com.br/relacoes-com-investidores/noticias/itau-empresas-e-o-primeiro-banco-a-oferecer-pix-para-pequenas-e-medias-empresas-utilizando-conta-garantida/?lang=en); [InfinitePay](https://www.infinitepay.io/pix-parcelado); [Sicredi](https://www.sicredi.com.br/site/blog/pix/pix-parcelado-como-funciona/); [Santander](https://www.santander.com.br/empresas/pagamentos-e-recebimentos/pix);
+[Let's Money](https://www.letsmoney.com.br/pix/bradesco-lanca-pix-parcelado-fora-limite-cartao/) (Bradesco, só pessoa física); [Mobile Time, 03/08/2026](https://www.mobiletime.com.br/terra-externa/03/08/2026/bb-parcelamento-pix/) (BB e
+Pagaleve); [Inter](https://blog.inter.co/pix-credito/); [PagBank](https://faq.pagbank.com.br/duvida/o-que-e-e-como-funciona-o-pix-com-pagamento-parcelado/3441); [Mercado Pago](https://www.mercadopago.com.br/ajuda/envio-de-Pix-com-credito_31575); [CAIXA, Parcelar Pix](https://www.caixa.gov.br/pix/parcelar/Paginas/default.aspx);
+benchmark do time (material interno, dez/2026, sem link público). Consultas de 10 e 11/12/2026. Inter: a opção não apareceu no teste do benchmark, feito numa
+conta MEI. PagBank e Mercado Pago: as telas do benchmark não identificam conta de empresa.
+:::
+
+::: {.apresentador}
+Este slide soa como oportunidade. Os próximos quatro mostram por que, no MEI, não é tão simples.
+:::
+
+## Do lado de quem vende, só Nubank e BB têm cobrança própria; os demais dependem do banco de quem paga {#s06a .oculto}
+
+::: {.rotulo}
+Slide 6a · quando usar: "E o lado de quem vende?" · tabela · coluna "Oferece como opção de
+pagamento?" do benchmark do time, sem ajuste
+:::
+
+```{python}
+proprio = [b["nome"] for b in BENCH if "depende" not in b["vende"]]
+```
+
+O lojista também pode cobrar com Pix parcelado: `{python} len(proprio)` das
+`{python} len(BENCH)` instituições do benchmark têm cobrança própria
+(`{python} " e ".join(proprio)`); nas demais, a opção só aparece se o banco de quem paga oferecer
+o crédito.
+
+| Instituição | Oferece para quem vende? |
+|---|---|
+| BB | Sim, com BB Pay |
+| Itaú | Sim (Rede), depende do banco do cliente |
+| Bradesco | Sim (Cielo), depende do banco do cliente |
+| Santander | Sim (Getnet), depende do banco do cliente |
+| Nubank | Sim, com Pix Cobrança |
+| Inter | Sim, depende do banco do cliente |
+| PagBank | Sim (PagBank), depende do banco do cliente |
+| BTG | Sim (BTG Pay), depende do banco do cliente |
+| Mercado Pago | Sim (Mercado Pago), depende do banco do cliente |
+| InfinitePay | Sim, depende do banco do cliente |
+
+::: {.nota}
+O lado de quem vende é evolução do produto e está fora do escopo atual, que trata da empresa que
+paga. Fonte: benchmark do time (material interno, dez/2026, sem link público).
+:::
+
+## Os valores entre empresas já cabem no Parcelar Pix PF da CAIXA {#s07}
+
+::: {.rotulo}
+Slide 7 · figura `figuras/07-valor-por-porte` · pontos em escala logarítmica, com a faixa do
+Parcelar Pix PF e o teto do Nubank PJ
+:::
+
+Um Pix de uma empresa para outra vale, em média, de R\$ `{python} fmt_num(tk.min(), 0)` (quando
+quem recebe é um MEI) a R\$ `{python} fmt_num(tk.max(), 0)` (quando é uma empresa média ou grande).
+Todos esses valores cabem no Parcelar Pix que a CAIXA já oferece no CPF (R\$
+`{python} fmt_num(PARCELAR_PIX["min"], 0)` a R\$ `{python} fmt_num(PARCELAR_PIX["max"] / 1e3, 0)`
+mil). Para o dono de MEI, o produto já existe.
+
+```{python}
+fig = pontos_com_faixa(tk.values, ["MEI", "Microempresa", "Pequeno porte", "Médias e grandes"],
+                       (8, 3.4))
+exportar(fig, "07-valor-por-porte")
+```
+
+::: {.nota}
+Média por porte da empresa que recebe, de `{python} a3["periodo12"]`, sem transferências entre
+contas da própria empresa. O BC só divulga o porte de quem recebe, não de quem paga, e a média não
+mostra os pagamentos isolados bem mais altos. Fontes: [BC, Pix por CNAE e porte do recebedor](https://dadosabertos.bcb.gov.br/dataset/pix); [CAIXA, Parcelar Pix](https://www.caixa.gov.br/pix/parcelar/Paginas/default.aspx);
+[Nubank, Pix na conta Nu Empresas](https://nubank.com.br/empresas/conta/pix) (consultadas em dezembro de 2026). Elaboração: Pix e pequenas empresas, [capítulo 3](https://mrlnlms.github.io/pix-pequenas-empresas/analises/03-valor-tipico.html).
+:::
+
+::: {.apresentador}
+Na versão anterior, este gráfico aparecia como sinal de espaço. Ele é o contrário: mostra que o
+produto da própria CAIXA no CPF já cobre esses pagamentos.
+:::
+
+## O valor entre pequenas empresas varia dez vezes conforme o setor {#s07a .oculto}
+
+::: {.rotulo}
+Slide 7a · quando usar: "O valor muda por setor?" · figura `figuras/07a-valor-por-setor` ·
+capítulo 3, figura 2, com a faixa e os pontos do slide 7
+:::
+
+O Pix médio vindo de outra empresa vai de R\$ `{python} fmt_num(tk_setor.min(), 0)`
+(`{python} tk_setor.idxmin().lower()`) a R\$ `{python} fmt_num(tk_setor.max(), 0)`
+(`{python} tk_setor.idxmax().lower()`). Mesmo no topo, cabe no Parcelar Pix.
+
+```{python}
+ts = tk_setor.sort_values(ascending=False)
+fig = pontos_com_faixa(ts.values, list(ts.index), (8, 5.2))
+exportar(fig, "07a-valor-por-setor")
+```
+
+::: {.nota}
+Pequenas empresas (MEI, micro e pequeno porte), lado de quem recebe; os 12 setores com mais
+valor recebido. Fonte: [BC, Pix por CNAE e porte do recebedor](https://dadosabertos.bcb.gov.br/dataset/pix). Elaboração: Pix e pequenas empresas, [capítulo 3](https://mrlnlms.github.io/pix-pequenas-empresas/analises/03-valor-tipico.html).
+:::
+
+## O dono já paga a empresa pela conta pessoal {#s08}
+
+::: {.rotulo}
+Slide 8 · número em destaque, sem gráfico
+:::
+
+::: {.destaques}
+::: {}
+**`{python} fmt_pct(SEBRAE_CONTA_PESSOAL, 0)`**
+dos donos de pequenos negócios pagam despesas da empresa pela conta pessoal
+:::
+:::
+
+A prática é mais comum quanto menor a empresa. Quem já paga a empresa pelo CPF tende a usar o
+crédito do CPF quando falta dinheiro, e no CPF a CAIXA já oferece o Parcelar Pix. Os dados do Banco
+Central não ligam o CPF do dono ao CNPJ do MEI; os dados internos da CAIXA ligam (slide 19).
+
+::: {.nota}
+Fontes: [Sebrae, Hábitos Financeiros dos Pequenos Negócios 2025](https://datasebrae.com.br/wp-content/uploads/2025/12/Habitos%E2%80%93financeiros.v3-compactado.pdf) (6.250
+entrevistas); [Agência Sebrae, 61% dos empreendedores fazem pagamentos da empresa com a conta
+pessoal](https://agenciasebrae.com.br/cultura-empreendedora/61-dos-empreendedores-brasileiros-fazem-pagamentos-da-empresa-com-a-conta-pessoal/); [CAIXA, Parcelar Pix](https://www.caixa.gov.br/pix/parcelar/Paginas/default.aspx).
+:::
+
+::: {.apresentador}
+Vale dizer explicitamente que o CPF não era premissa do projeto: apareceu nas fontes.
+:::
+
+## No CPF, o crédito da CAIXA custa um quarto do cheque especial da empresa {#s09}
+
+::: {.rotulo}
+Slide 9 · figura `figuras/09-taxas-caixa` · do consolidado (página Concorrência), só as quatro
+modalidades do roteiro
+:::
+
+O crédito pessoal da CAIXA sai a `{python} fmt_num(caixa[PESSOAL], 2)`% ao mês; o cheque especial
+PJ, a `{python} fmt_num(caixa[CHEQUE], 2)`%. Para o dono do MEI, o crédito mais barato e mais à mão
+está no CPF. O capital de giro PJ é mais barato (`{python} fmt_num(caixa[GIRO], 2)`%), mas precisa
+ser contratado antes. O preço do crédito no Pix para empresas não é publicado por nenhum banco.
+
+```{python}
+linhas = [(GIRO, "Capital de giro PJ"), (PESSOAL, "Crédito pessoal PF"),
+          (CARTAO, "Cartão parcelado PF"), (CHEQUE, "Cheque especial PJ")]
+fig, ax = plt.subplots(figsize=(8, 3.2))
+n = len(linhas)
+for i, (m, nome) in enumerate(linhas):
+    yy = n - i
+    ax.plot([rs.loc[m, "25%"], rs.loc[m, "75%"]], [yy, yy], color="#d6d6d6", linewidth=10,
+            solid_capstyle="butt", zorder=1)
+    ax.plot([med(m)] * 2, [yy - 0.22, yy + 0.22], color=TEXTO_2, linewidth=1.5, zorder=2)
+    ax.scatter([caixa[m]], [yy], color=VERMELHO, s=50, zorder=3)
+    ax.annotate(f"CAIXA {fmt_num(caixa[m], 2)}%", (caixa[m], yy), xytext=(0, 9),
+                textcoords="offset points", ha="center", fontsize=8.5, color=VERMELHO)
+ax.set_yticks(list(range(n, 0, -1)), [l[1] for l in linhas])
+ax.set_ylim(0.4, n + 0.7)
+ax.set_xlim(0, 20)
+ax.set_xticks(range(0, 21, 5))
+ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"{fmt_num(v, 0)}%"))
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+ax.set_xlabel("Taxa de juros ao mês (barra: metade central dos bancos; traço: mediana)")
+exportar(fig, "09-taxas-caixa")
+```
+
+::: {.nota}
+Taxas prefixadas da semana de `{python} a9["periodo_janela"]`. O BC não informa em que
+modalidade o Parcelar Pix é registrado. As medianas misturam todos os portes e tendem a subestimar o
+preço para o pequeno. O preço do cartão PJ só aparece simulando nos apps. Fonte: [BC, Taxas de juros
+por modalidade e instituição](https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito) (CAIXA incluída). Elaboração: Pix e pequenas empresas, [capítulo 9](https://mrlnlms.github.io/pix-pequenas-empresas/analises/09-preco-credito.html).
+:::
+
+## Como o preço das alternativas evoluiu {#s09a .oculto}
+
+::: {.rotulo}
+Slide 9a · quando usar: "O preço do crédito está subindo?" · figura `figuras/09a-taxas-evolucao`
+· capítulo 9, figura 2, sem ajuste
+:::
+
+Mediana entre os bancos da taxa ao mês, por modalidade, desde 2020.
+
+```{python}
+exportar(c9["_figuras"]["fig-evo"], "09a-taxas-evolucao")
+```
+
+::: {.nota}
+Uma semana por mês; medianas de todos os portes. Fonte: [BC, Taxas de juros por modalidade e
+instituição](https://dadosabertos.bcb.gov.br/dataset/taxas-de-juros-de-operacoes-de-credito). Elaboração: Pix e pequenas empresas, [capítulo 9](https://mrlnlms.github.io/pix-pequenas-empresas/analises/09-preco-credito.html).
+:::
+
+## Faixas de juros citadas no benchmark do time {#s09b .oculto}
+
+::: {.rotulo}
+Slide 9b · quando usar: "E o preço do crédito no Pix?" · figura `figuras/09b-faixas-benchmark` ·
+faixas da síntese do benchmark do time, sem ajuste
+:::
+
+```{python}
+fig, ax = plt.subplots(figsize=(8, 2.8))
+nb = len(BENCH_TAXAS)
+for i, (nome, a, b) in enumerate(BENCH_TAXAS):
+    yy = nb - i
+    if b is None:
+        ax.scatter([a], [yy], color=CINZA, s=50, zorder=3)
+        ax.annotate("", xy=(a + 3, yy), xytext=(a + 0.3, yy),
+                    arrowprops=dict(arrowstyle="->", color=CINZA, linewidth=1.5))
+        ax.text(a + 3.4, yy, f"a partir de {fmt_num(a, 2)}%", va="center", fontsize=8.5,
+                color=TEXTO_2)
+    else:
+        ax.plot([a, b], [yy, yy], color=CINZA, linewidth=10, solid_capstyle="butt", zorder=2)
+        ax.text(b + 0.4, yy, f"{fmt_num(a, 2)}% a {fmt_num(b, 2)}%", va="center", fontsize=8.5,
+                color=TEXTO_2)
+ax.set_yticks(list(range(nb, 0, -1)), [b[0] for b in BENCH_TAXAS])
+ax.set_ylim(0.4, nb + 0.6)
+ax.set_xlim(0, 20)
+ax.set_xticks(range(0, 21, 5))
+ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: f"{fmt_num(v, 0)}%"))
+ax.grid(axis="x", color="#ececec"); ax.grid(axis="y", visible=False)
+ax.tick_params(axis="y", length=0)
+ax.set_xlabel("Taxa de juros ao mês, como registrada na síntese do benchmark")
+exportar(fig, "09b-faixas-benchmark")
+```
+
+::: {.nota}
+Faixas registradas na síntese do benchmark, sem fonte rastreável no material de origem (sem tela
+nem página com o percentual). Não usar como dado. As únicas taxas visíveis nas telas do material não
+batem com elas: Itaú, 7,54% ao mês numa simulação de 2023 (fora da faixa de 3% a 6%); BB, Custo
+Efetivo Total de 10,34% numa imagem de demonstração. Fonte: benchmark do time (material interno, dez/2026, sem link público).
+:::
+
+## Para o Banco Central, o MEI é quase pessoa física {#s10}
+
+::: {.rotulo}
+Slide 10 · tabela com ✓ e ✗ · do consolidado (página Concorrência)
+:::
+
+As resoluções que acompanham a 603 valem para "pessoas naturais, inclusive empresários
+individuais", e o MEI é empresário individual. Um crédito no CNPJ do MEI tende a carregar as mesmas
+exigências de um crédito no CPF: mudar de CPF para CNPJ não muda as regras.
+
+| Regra | O que exige | Vale para empresas | Vale para o MEI |
+|---|---|:-:|:-:|
+| Res. BCB 603: crédito durante o Pix | Autorização prévia, que só vale 24 horas depois; valor devolvido abate o crédito; sem Pix Automático nem agendado | ✓ | ✓ |
+| Simulador obrigatório (603, art. 15-N) | Simulação antes de contratar, "nos aplicativos utilizados por pessoas naturais" | ✗ | a confirmar |
+| Res. BCB 601: painel de dívidas | Dívidas consolidadas; alerta quando as parcelas chegam a 40% da renda | ✗ | ✓ |
+| Res. BCB 602: ofertas ativas | O cliente escolhe de quais produtos aceita ofertas; sem escolha, o banco pode ofertar. Autorização prévia só para quem está em situação de atenção qualificada | ✗ | ✓ |
+
+::: {.nota}
+Fontes: [Resolução BCB 601](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601), [602](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602) e [603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603), de 23/10/2026.
+Vigência: 601 e 603 em 1º/07/2027; 602 em 31/03/2027. Atenção qualificada (602, art. 6º): renda
+insuficiente, fragilidade (idade, escolaridade), rotativo em 3 ou mais faturas em 6 meses ou atraso
+de 90 dias ou mais. Antes de apresentar: confirmar com o jurídico se o simulador obrigatório alcança
+o app do MEI.
+:::
+
+## Fora do CPF, o MEI ainda tem o cartão PJ e o boleto {#s11}
+
+::: {.rotulo}
+Slide 11 · duas colunas com o número em destaque · minigráfico `figuras/11-boleto-ted-cheque` na
+coluna do boleto, só o boleto em cor · cada número com a sua base explícita
+:::
+
+::: {.destaques}
+::: {}
+**`{python} n_cartao` de `{python} len(BENCH_OFERTA)`**
+**Cartão PJ.** ofertas para empresas do benchmark usam o limite do cartão. É também o crédito
+imediato mais usado pelas microempresas (`{python} fmt_pct(cart_micro, 0)` do saldo de crédito
+delas, contra `{python} fmt_pct(lim_micro, 0)` do cheque especial e da conta garantida somados), e o
+único sem preço publicado.
+:::
+::: {}
+**`{python} fmt_pct(QIVE_BOLETO, 0)`**
+**Boleto.** dos pagamentos em notas fiscais entre empresas são por boleto, contra
+`{python} fmt_pct(QIVE_PIX, 0)` do Pix. Desde a chegada do Pix, TED e cheque encolheram; o boleto,
+não.
+:::
+:::
+
+```{python}
+cores3 = {"Boleto": AZUL, "TED": CINZA, "Cheque": CINZA}  # o ponto do slide é o boleto
+fig, ax = plt.subplots(figsize=(4, 2.2))
+for i, c in cores3.items():
+    ax.plot(ind.index, ind[i], color=c, linewidth=1.6)
+    ax.annotate(f"{i} {fmt_num(ind[i].iloc[-1], 0)}", (ind.index[-1], ind[i].iloc[-1]),
+                xytext=(4, 0), textcoords="offset points", va="center", fontsize=8, color=c)
+ax.axhline(100, color="#bdbdbd", linewidth=0.8)
+ax.set_ylim(0, max(ind.max().max(), 100) * 1.15)
+ax.set_xticks([ind.index[0], ind.index[-1]],
+              [str(ind.index[0].year), str(ind.index[-1].year)])
+ax.set_yticks([])
+for lado in ("left", "top", "right"):
+    ax.spines[lado].set_visible(False)
+ax.grid(False)
+ax.set_title("Quantidade em 12 meses (2019 = 100)", fontsize=8, color=TEXTO_2, loc="left")
+exportar(fig, "11-boleto-ted-cheque")
+```
+
+::: {.nota}
+Fontes: benchmark do time (material interno, dez/2026, sem link público), ofertas que usam o cartão:
+`{python} ", ".join(b["nome"] for b in BENCH_OFERTA if b["cartao"])`; [BC, SCR.data](https://www.bcb.gov.br/estabilidadefinanceira/scrdata) (saldo de
+crédito das empresas por porte, `{python} fmt_mes(c9["mes_scr"])`); [Qive, Panorama do Contas a
+Pagar 2026](https://qive.com.br/panorama-do-contas-a-pagar-2026/capitulo-1) (notas fiscais de janeiro a 15 de agosto); [BC, Estatísticas de meios de
+pagamento](https://dadosabertos.bcb.gov.br/dataset/estatisticas-meios-pagamentos), até `{python} fmt_mes(ult11)`. A Qive não mostra o prazo dos boletos, e a série
+do BC não separa boletos pagos por empresas. Elaboração: Pix e pequenas empresas, [capítulo 9](https://mrlnlms.github.io/pix-pequenas-empresas/analises/09-preco-credito.html) e [capítulo 11](https://mrlnlms.github.io/pix-pequenas-empresas/analises/11-substituicao-meios.html).
+:::
+
+::: {.apresentador}
+Fecha a segunda tese: no MEI, um Pix Parcelado no CNPJ disputa com o CPF, com o cartão e com o
+boleto. O CPF é o mais forte, e é da própria CAIXA.
+:::

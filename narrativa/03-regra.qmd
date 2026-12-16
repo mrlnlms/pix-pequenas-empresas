@@ -1,0 +1,222 @@
+---
+title: "Tese 3: a regra transforma o produto em estar autorizado antes de precisar"
+---
+
+```{python}
+from _narrativa import *
+
+pc = a6["p_carn"]["Outras empresas"]  # Carnaval contado como dia não útil (capítulo 6)
+t1, t2 = pc.sort_values().index[-1], pc.sort_values().index[-2]
+
+v12 = c12["v"]
+partes = {
+    "Devolvido": v12[["Devolvido integralmente", "Devolvido (parte devolvida)"]].sum(),
+    "Não devolvido: conta sem saldo": v12["Não devolvido: saldo insuficiente"],
+    "Não devolvido: outros motivos": v12.drop(["Devolvido integralmente", "Devolvido (parte devolvida)",
+                                              "Não devolvido: saldo insuficiente"]).sum(),
+}
+sh = pd.Series(partes) / v12.sum()
+
+hab = {k: [b["nome"] for b in BENCH_OFERTA if b["habilitar"] == k] for k in ("sim", "nao", None)}
+n_of = len(BENCH_OFERTA)
+```
+
+::: {.abertura}
+A necessidade de pagar a outra empresa não tem mês certo, e a partir de julho de 2027 o crédito no
+Pix só aparece para quem o autorizou um dia antes. As duas coisas juntas mudam o centro do produto:
+ganha quem consegue a autorização antes, e as ideias de produto que surgiram na desk research
+ganham outra leitura.
+:::
+
+## A necessidade não tem mês certo {#s12}
+
+::: {.rotulo}
+Slide 12 · figura `figuras/12-sazonalidade` · na versão do capítulo 6 que conta o Carnaval como
+dia não útil
+:::
+
+Os pagamentos entre empresas variam pouco ao longo do ano. O pico de
+`{python} MESES_PT[min(t1, t2) - 1]` e `{python} MESES_PT[max(t1, t2) - 1]` fica
+`{python} fmt_pct(pc.max() - 1, 0)` acima de um mês típico. Não há um mês em que concentrar a
+oferta.
+
+```{python}
+fig, ax = plt.subplots(figsize=(8, 3.8))
+x = range(1, 13)
+cores = [AZUL if m in (t1, t2) else CINZA for m in x]
+ax.axhspan(0.95, 1.05, color="#f0f0f0", zorder=0)
+ax.text(0.6, 1.045, "variação normal (±5%)", fontsize=8, color=TEXTO_2, va="top")
+ax.bar(x, pc - 1, bottom=1, color=cores, width=0.6, zorder=2)
+ax.axhline(1, color="#bdbdbd", linewidth=0.8, zorder=1)
+ax.set_xticks(list(x), MESES_PT)
+ax.set_ylim(0.85, 1.12)
+ax.yaxis.set_major_formatter(mtick.FuncFormatter(lambda v, _: fmt_num(v, 2)))
+ax.set_ylabel("Valor por dia útil (1 = mês típico)")
+exportar(fig, "12-sazonalidade")
+```
+
+::: {.nota}
+Pagamentos a outras empresas, sem transferências entre contas próprias, em valor real e
+corrigidos por dias úteis, com o Carnaval contado como dia não útil. O dado é mensal e não mostra o
+dia do mês (o DAS do MEI vence no dia 20); os dados internos mostram (slide 20). Fontes: [BC, Pix por CNAE e porte do recebedor](https://dadosabertos.bcb.gov.br/dataset/pix);
+[BC, IPCA (série 433)](https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json). Elaboração: Pix e pequenas empresas, [capítulo 6](https://mrlnlms.github.io/pix-pequenas-empresas/analises/06-sazonalidade.html).
+:::
+
+## Por isso a regra pesa: a empresa precisa autorizar o crédito um dia antes de usar {#s13}
+
+::: {.rotulo}
+Slide 13 · figura `figuras/13-autorizacao` · diagrama: caixa "Hoje" (benchmark do time), três
+passos que valem para todos a partir de jul/2027 e duas exceções · vem logo depois do slide 12, de
+propósito
+:::
+
+Pela Resolução BCB 603, o banco só pode oferecer crédito durante o Pix a quem autorizou a oferta, e
+a autorização só vale 24 horas depois. Vale também para empresas. Como não dá para prever quando a
+empresa vai precisar, o produto deixa de ser "aparecer na hora" e passa a ser "estar autorizado
+antes de precisar". A regra nivela o mercado: quem já oferece também vai ter de pedir autorização.
+
+```{python}
+from matplotlib.patches import FancyBboxPatch
+fig, ax = plt.subplots(figsize=(10, 3.4))
+ax.set_xlim(0, 100); ax.set_ylim(0, 34); ax.axis("off")
+
+def caixa(x, y, w, h, texto, fundo="white", borda=None, cor=TEXTO, peso="normal", tam=10):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.2",
+                                facecolor=fundo, edgecolor=borda or fundo, linewidth=1.4))
+    ax.text(x + w / 2, y + h / 2, texto, ha="center", va="center", color=cor, fontsize=tam,
+            fontweight=peso, linespacing=1.35)
+
+def seta(x0, x1, y):
+    ax.annotate("", xy=(x1, y), xytext=(x0, y),
+                arrowprops=dict(arrowstyle="-|>", color=CINZA, linewidth=1.4))
+
+y, h = 15, 16
+caixa(0, y, 24, h, "Hoje, segundo o\nbenchmark do time,\nquase nenhuma oferta\nexige habilitar antes:\n"
+      "basta trocar a forma\nde pagamento", fundo="#f3f3f3", cor=TEXTO_2, tam=8.5)
+ax.plot([26.5, 26.5], [1, y + h], color="#dddddd", linewidth=1)
+ax.text(29, y + h + 1.2, "A partir de jul/2027, para todos", ha="left", va="bottom",
+        color=AZUL, fontsize=9.5, fontweight="bold")
+caixa(29, y + 3, 21, h - 6, "Empresa autoriza\na oferta", borda=AZUL, cor=AZUL, peso="bold")
+seta(50.5, 54.5, y + h / 2)
+caixa(55, y + 3, 13, h - 6, "24 horas", fundo=AZUL, cor="white", peso="bold")
+seta(68.5, 72.5, y + h / 2)
+caixa(73, y + 3, 21, h - 6, "Crédito aparece\nno Pix", borda=AZUL, cor=AZUL, peso="bold")
+
+caixa(29, 1, 27, 9, "Não pode no Pix agendado", fundo="#efefef", cor=TEXTO_2, tam=9.5)
+caixa(58, 1, 36, 9, "Não pode no Pix Automático\n("
+      + fmt_pct(forma.loc["AUTO", "vllanliq"], 1) + " do valor entre empresas)",
+      fundo="#efefef", cor=TEXTO_2, tam=9.5)
+exportar(fig, "13-autorizacao")
+```
+
+::: {.nota}
+Fonte: [Resolução BCB 603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603), de 23/10/2026, em vigor em 1º/07/2027 (art. 15-F: "a
+autorização produz efeito vinte e quatro horas após a manifestação de vontade do usuário pagador").
+O cliente pode retirar a autorização a qualquer momento. "Hoje", segundo o benchmark do time (material interno, dez/2026, sem link público), entre as
+`{python} n_of` ofertas para empresas que ele registra: `{python} len(hab["sim"])` exige habilitar
+(`{python} ", ".join(hab["sim"])`, só em lojas parceiras), `{python} len(hab["nao"])` não exigem e
+`{python} len(hab[None])` estão sem registro.
+:::
+
+::: {.apresentador}
+A pergunta de desenho vira em que momento pedir a autorização: abertura de conta, contratação de
+outro crédito, uso frequente do Pix. A vantagem competitiva passa a ser quem consegue a autorização
+antes, não quem tem a oferta na hora.
+:::
+
+## Num golpe, a empresa segue pagando as parcelas {#s14}
+
+::: {.rotulo}
+Slide 14 · figura `figuras/14-destino-contestado` · o número em destaque ao lado · a linha "Para o
+desenho" em destaque embaixo
+:::
+
+De `{python} a12["periodo12"]`, de cada R\$ 100 em golpes via Pix contestados e aceitos pelo banco,
+só R\$ `{python} fmt_num(100 * sh["Devolvido"], 0)` voltaram a quem pagou. Em
+`{python} fmt_pct(sh["Não devolvido: conta sem saldo"], 0)` do valor, a conta que recebeu já estava
+vazia. A regra manda usar o valor devolvido para abater a dívida, mas pouco volta.
+
+::: {.destaques}
+::: {}
+**`{python} fmt_pct(sh["Devolvido"], 0)`**
+do valor contestado e aceito voltou a quem pagou
+:::
+:::
+
+```{python}
+fig, ax = plt.subplots(figsize=(8, 1.5))
+esq = 0
+for (nome, x), cor in zip(sh.items(), [AZUL, VERMELHO, CINZA]):
+    ax.barh([0], [x], left=esq, color=cor, height=0.5)
+    ax.text(esq + x / 2, 0, fmt_pct(x, 0), ha="center", va="center", color="white", fontsize=11,
+            fontweight="bold")
+    ax.text(esq + x / 2, 0.36, nome, ha="center", va="bottom", fontsize=9, color=TEXTO_2)
+    esq += x
+ax.set_xlim(0, 1); ax.set_ylim(-0.3, 0.6)
+ax.axis("off")
+exportar(fig, "14-destino-contestado")
+```
+
+**Para o desenho:** a janela de 24 horas protege a autorização, não o pagamento. Antes de contratar,
+a empresa precisa saber que, num golpe, a dívida continua.
+
+::: {.nota}
+Contestações aceitas pelo mecanismo especial de devolução (MED), somadas nos 12 meses. O BC não
+separa pessoas e empresas: os números valem para o Pix como um todo. A linha "Para o desenho" é
+leitura nossa a partir da regra e dos dados. Fontes: [BC, Estatísticas de Fraudes Pix](https://dadosabertos.bcb.gov.br/dataset/pix); [Resolução BCB 603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603).
+Elaboração: Pix e pequenas empresas, [capítulo 12](https://mrlnlms.github.io/pix-pequenas-empresas/analises/12-fraudes.html).
+:::
+
+## Quantas fraudes são contestadas e aceitas a cada 100 mil Pix {#s14a .oculto}
+
+::: {.rotulo}
+Slide 14a · quando usar: "A fraude está aumentando?" · figura `figuras/14a-fraudes-por-100mil` ·
+capítulo 12, figura 1, sem ajuste
+:::
+
+`{python} fmt_num(a12["taxa12"], 1)` contestações aceitas a cada 100 mil Pix, na média dos últimos
+12 meses; em `{python} fmt_mes(c12["ultimo"])`, último mês do gráfico,
+`{python} fmt_num(c12["taxa"].iloc[-1], 1)`.
+
+```{python}
+exportar(c12["_figuras"]["fig-taxa"], "14a-fraudes-por-100mil")
+```
+
+::: {.nota}
+Sem recorte entre pessoas e empresas. Fontes: [BC, Estatísticas de Fraudes Pix](https://dadosabertos.bcb.gov.br/dataset/pix); [BC, Estatísticas de Transações Pix](https://dadosabertos.bcb.gov.br/dataset/pix). Elaboração: Pix e pequenas empresas, [capítulo 12](https://mrlnlms.github.io/pix-pequenas-empresas/analises/12-fraudes.html).
+:::
+
+## Ideias que surgiram na desk research, frente à regra e aos dados {#s15}
+
+::: {.rotulo}
+Slide 15 · tabela leve, em tom de conversa, sem destaque em negrito · cabe em um slide; se não
+couber, dividir em dois com o mesmo título
+:::
+
+Na desk research do time surgiram algumas ideias de produto. Não são recomendação nem conclusão
+deste trabalho: o interessante é ver como cada uma se sai quando encontra a regra e os dados, e
+levar esse confronto para quando o design for para a prática.
+
+| Ideia que surgiu na desk | O que a regra e os dados dizem | O que observar no design |
+|---|---|---|
+| Oferecer o parcelamento em todo Pix, não só quando falta saldo | A oferta só aparece para quem autorizou o crédito 24 horas antes | Em que momento pedir essa autorização: abertura de conta, contratação de outro crédito, uso frequente do Pix |
+| Mostrar, na simulação, a vantagem contra o desconto à vista | A simulação com custo total já é exigida; nenhuma fonte mostra se o desconto à vista é comum entre empresas | Se o desconto existe mesmo entre empresas, antes de virar argumento |
+| Oferecer a quem tem dinheiro aplicado, para não resgatar | Vem da experiência da CAIXA com o produto PF. A Res. 602 permite a oferta ativa ao MEI que não a recusou; quem tem dinheiro aplicado dificilmente está em situação de atenção qualificada | Se essa oferta pode ser também o momento de pedir a autorização do crédito no Pix |
+| Primeira parcela em 30 dias | Só a InfinitePay publica carência entre os concorrentes PJ; o valor médio varia muito por setor | Se a carência pesa mais para quem compra estoque para revender |
+
+::: {.nota}
+As ideias vêm da desk research do time (material interno, sem link público). Fontes do confronto:
+[Resolução BCB 602](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602)
+(arts. 4º a 6º) e [603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603)
+(arts. 15-F e 15-N); [InfinitePay, Pix Parcelado](https://www.infinitepay.io/pix-parcelado)
+(carência); [BC, Pix por CNAE e porte do recebedor](https://dadosabertos.bcb.gov.br/dataset/pix)
+(valor por setor). Elaboração: Pix e pequenas empresas,
+[capítulo 3](https://mrlnlms.github.io/pix-pequenas-empresas/analises/03-valor-tipico.html).
+:::
+
+::: {.apresentador}
+Tom de conversa, sem defender as ideias. Elas vieram da desk research, que é limitada para esse
+tema: há pouca informação pública sobre crédito no Pix para empresas. Foram os dados abertos e as
+resoluções que permitiram confrontá-las. O valor do slide é o confronto, para o design testar na
+prática.
+:::

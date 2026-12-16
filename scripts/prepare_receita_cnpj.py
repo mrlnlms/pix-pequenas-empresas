@@ -12,6 +12,7 @@ Saídas:
   4 pessoa física — ex.: produtor rural com CNPJ —, 5 organização internacional).
 - estabelecimentos_municipio.parquet: estabelecimentos ativos (matrizes + filiais) e matrizes
   ativas por município (cada filial conta no município onde está).
+- cnaes.parquet: código CNAE (subclasse, 7 dígitos) e descrição, da tabela de CNAEs da Receita.
 - receita_municipios_sem_ibge.csv (em data/processed/): códigos da Receita que não casaram com o
   IBGE, para conferência.
 
@@ -136,6 +137,10 @@ if __name__ == "__main__":
     pasta = RAW / sys.argv[1] if len(sys.argv) > 1 else pastas[-1]
     TMP.mkdir(parents=True, exist_ok=True)
     print(f"Receita CNPJ {pasta.name}")
+
+    n = ler_zip(pasta / "Cnaes.zip", ["cnae", "descricao"], ["cnae", "descricao"], None,
+                OUT / "cnaes.parquet")
+    print(f"  Cnaes.zip: {n:,} CNAEs", flush=True)
 
     for z in sorted(pasta.glob("Estabelecimentos*.zip")):
         dest = TMP / f"estabativo_{z.stem[-1]}.parquet"

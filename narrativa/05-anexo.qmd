@@ -1,0 +1,117 @@
+---
+title: "Anexo"
+---
+
+```{python}
+from _narrativa import *
+```
+
+::: {.abertura}
+Afirmações em circulação conferidas na fonte, método e a lista completa de referências, com
+links.
+:::
+
+## Afirmações em circulação, conferidas na fonte {#a1}
+
+::: {.rotulo}
+Anexo A1 · tabela, coluna "Situação" em destaque
+:::
+
+Afirmações que circulam no material interno do projeto. Material interno não é fonte: cada uma foi
+procurada na origem. As marcadas como não verificáveis não devem ser usadas como dado.
+
+| Afirmação | Fonte citada | Situação | O que as fontes públicas mostram |
+|---|---|---|---|
+| Taxas de 3,5% a 5,5% ao mês, conforme o rating do CNPJ | Nenhuma | **Não verificável** | Nenhum banco publica a taxa do crédito no Pix, e a faixa não foi encontrada |
+| Faixas de juros por banco no Pix parcelado PJ (Nubank 3,99%–5,99%, Mercado Pago 1,59%–9,99%, Itaú 3%–6%, BB a partir de 2,98%) | Benchmark do time | **Não verificável** | Não aparecem no material de origem do benchmark; nenhum banco publica o preço. As únicas taxas visíveis nas telas do material não batem com elas: Itaú, 7,54% ao mês numa simulação de 2023; BB, Custo Efetivo Total de 10,34% numa imagem de demonstração |
+| Mercado Pago e Inter oferecem Pix parcelado PJ | Benchmark do time | **Não confirmado** | No material de origem, a lista vem sem fonte primária, e as telas do Mercado Pago são de conta de pessoa física; no Inter, a opção não apareceu no teste |
+| Bancos tradicionais preferem linha própria para não travar o limite do cartão | Nenhuma | **Não verificável** | Nas páginas, os bancos usam empréstimo pessoal no PF e cartão ou conta garantida no PJ |
+| Só 44% conseguem formar reserva regularmente | Sebrae/PR | **Não verificável** | O número não aparece nas publicações do Sebrae encontradas |
+| Seguro prestamista pré-selecionado é proibido | CSMV Advogados | **Não verificável** | A venda casada é vedada em geral; a regra específica não foi encontrada |
+| O empresário parcela para não mexer no dinheiro aplicado | Produto PF da CAIXA | **Não verificável** | Experiência interna da CAIXA com o produto PF, não pública; para empresas, é hipótese |
+| Desconto de 1% a 10% para pagamento à vista entre empresas | Antecipa Fácil, Shakers | **Não verificável** | Fontes comerciais, sem pesquisa por trás; a faixa muda conforme o documento |
+| "60% entre MEIs" pagam a empresa pela conta pessoal | Sebrae | **Fora de contexto** | O 60% é o índice geral de 2023, não o do MEI; em 2025, 61% no geral |
+| Queda de 7,4% do boleto | NuvemCommerce | **Fora de contexto** | É a queda das vendas por boleto em lojas on-line, não do pagamento entre empresas |
+| 52% dos vendedores e fornecedores dão desconto para Pix à vista | NuvemCommerce | **Fora de contexto** | São lojistas on-line dando desconto ao consumidor |
+| Prazos de 12x a 18x, até 24x | Páginas dos bancos | **Fora de contexto** | São números de pessoa física; para empresas, nenhum banco publica o número de parcelas |
+| Pelas Res. 601 a 603, todas as instituições exibem simulação antes da senha | Nenhuma | **Exagerada** | O simulador da 603 é exigido nos aplicativos de pessoas naturais, a partir de julho de 2027 |
+| Sem regulação específica; o BC desistiu de regular em 2025 | Agência Brasil, IstoÉ Dinheiro | **Desatualizada** | A Res. 603, de 23/10/2026, regula a oferta a partir de 1º/07/2027 |
+| 61% dos empreendedores pagam despesas da empresa com a conta pessoal | Sebrae | **Confirmada** | Hábitos Financeiros dos Pequenos Negócios 2025, 6.250 entrevistas |
+| 59% dos MEIs preferem o Pix para pagar fornecedor | Sebrae | **Confirmada** | 46% nas microempresas e 38% nas de pequeno porte |
+
+::: {.nota}
+Fontes da conferência: Sebrae, Hábitos Financeiros dos Pequenos Negócios 2025 e pesquisa sobre
+meios de pagamento (Agência Sebrae); E-Commerce Brasil (dados da NuvemCommerce); páginas das
+instituições; Resolução BCB 603; Agência Brasil, 04/12/2025. Links no anexo A3.
+:::
+
+## Método e fontes {#a2}
+
+::: {.rotulo}
+Anexo A2 · só texto
+:::
+
+- **Dados públicos.** Banco Central: Pix por município, por CNAE e porte do recebedor, estatísticas
+  de transações e de fraudes (até `{python} fmt_mes(a2["ultimo"])`); taxas de juros por modalidade e
+  instituição; SCR.data; estatísticas de meios de pagamento. Receita Federal: CNPJ. IBGE: população.
+  Valores ao longo do tempo corrigidos pelo IPCA.
+- **Mercado e regras.** Páginas das instituições, imprensa e Resoluções BCB 601, 602 e 603,
+  consultadas em 10 e 11/12/2026.
+- **Material interno do projeto** (Discovery, Matriz CSD, apresentação e briefing). Não é fonte:
+  serviu como lista de hipóteses e de afirmações a conferir. O que se confirmou aparece citado pela
+  fonte original; o que não se confirmou está no anexo A1.
+- **Limite central.** Os dados públicos não separam o MEI como pagador: os números descrevem o
+  conjunto das empresas, e o MEI aparece só do lado de quem recebe.
+
+## Referências {#a3}
+
+::: {.rotulo}
+Anexo A3 · lista de fontes com links · todas públicas; consultas de 10 e 11/12/2026, salvo outra data
+:::
+
+**Regras**
+
+- Banco Central. [Resolução BCB 601](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601), [602](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602) e [603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603), de 23/10/2026; [Voto 131/2026–BCB](https://normativos.bcb.gov.br/Votos/BCB/2026131/Voto_do_BC_131_2026.pdf).
+- Receita Federal. [Valor do DAS-MEI 2026](https://www8.receita.fazenda.gov.br/simplesnacional/Noticias/NoticiaCompleta.aspx%3Fid%3Dc3b2044c-ff97-432a-b33c-ecf2a3df6dc3); [Manual do Parcelamento de Débitos do MEI](http://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Manual_Parcelamento_MEI.pdf).
+- [Lei Complementar 123/2006](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm), art. 18-C (MEI com um empregado).
+
+**Ofertas das instituições**
+
+- CAIXA. [Parcelar Pix](https://www.caixa.gov.br/pix/parcelar/Paginas/default.aspx).
+- Nubank. [Pix na conta Nu Empresas](https://nubank.com.br/empresas/conta/pix).
+- BTG Pactual. [Pagamentos Parcelados](https://empresas.btgpactual.com/pix-parcelado).
+- Itaú. [Itaú Empresas, Pix](https://www.itau.com.br/empresas/pix); [Pix no cartão de crédito para empresas](https://blog.itau.com.br/empresas/pix-no-cartao-de-credito-para-empresas); [Pix com conta garantida](https://www.itau.com.br/relacoes-com-investidores/noticias/itau-empresas-e-o-primeiro-banco-a-oferecer-pix-para-pequenas-e-medias-empresas-utilizando-conta-garantida/?lang=en).
+- InfinitePay. [Pix Parcelado](https://www.infinitepay.io/pix-parcelado).
+- Sicredi. [Pix parcelado: como funciona](https://www.sicredi.com.br/site/blog/pix/pix-parcelado-como-funciona/).
+- Inter. [Pix Crédito](https://blog.inter.co/pix-credito/) (atualizado em 25/07/2025); [Pix](https://inter.co/pix/).
+- PagBank. [O que é e como funciona o Pix no Crédito](https://faq.pagbank.com.br/duvida/o-que-e-e-como-funciona-o-pix-com-pagamento-parcelado/3441).
+- Mercado Pago. [Como faço um Pix no crédito?](https://www.mercadopago.com.br/ajuda/envio-de-Pix-com-credito_31575).
+- Santander. [Pix para empresas](https://www.santander.com.br/empresas/pagamentos-e-recebimentos/pix).
+- Mobile Time, 03/08/2026. [BB e Pagaleve: parcelamento do Pix para empresas](https://www.mobiletime.com.br/terra-externa/03/08/2026/bb-parcelamento-pix/).
+- Let's Money. [Bradesco lança Pix parcelado fora do limite do cartão](https://www.letsmoney.com.br/pix/bradesco-lanca-pix-parcelado-fora-limite-cartao/); Canaltech, [mesmo tema](https://canaltech.com.br/mercado/bradesco-lanca-pix-parcelado-sem-depender-do-limite-do-cartao-de-credito/).
+- Times Brasil, 21/05/2025. [BTG Pactual lança Pix parcelado para empresas](https://timesbrasil.com.br/brasil/btg-pactual-lanca-pix-parcelado-para-empresas-com-debito-no-limite-do-cartao/).
+- Agência Brasil via O Povo, 04/12/2025. [Banco Central desiste de regular Pix Parcelado](https://www.opovo.com.br/noticias/economia/2025/12/04/apos-adiamentos-banco-central-desiste-de-regular-pix-parcelado.html).
+
+**Benchmark**
+
+- Benchmark do time, dezembro de 2026: compilação com textos das páginas dos bancos, telas de apps
+  (parte de contas de pessoa física) e anotações; síntese em três slides. Material interno, não
+  publicado.
+
+**Pesquisas de mercado**
+
+- Sebrae. [Hábitos Financeiros dos Pequenos Negócios 2025](https://datasebrae.com.br/wp-content/uploads/2025/12/Habitos%E2%80%93financeiros.v3-compactado.pdf); Agência Sebrae, [61% dos empreendedores fazem pagamentos da empresa com a conta pessoal](https://agenciasebrae.com.br/cultura-empreendedora/61-dos-empreendedores-brasileiros-fazem-pagamentos-da-empresa-com-a-conta-pessoal/).
+- Agência Sebrae. [Pix é a forma de pagamento preferida por quase seis em cada 10 donos de pequenos negócios](https://agenciasebrae.com.br/economia-e-politica/pix-e-a-forma-de-pagamento-preferida-por-quase-seis-em-cada-10-donos-de-pequenos-negocios/).
+- Qive. [Panorama do Contas a Pagar 2026](https://qive.com.br/panorama-do-contas-a-pagar-2026/capitulo-1); [boleto perde espaço no B2B, mas Pix não é o substituto](https://qive.com.br/sala-de-imprensa/boleto-perde-espaco-no-b2b-mas-pix-nao-e-o-substituto-depositos-bancarios-lideram-avanco).
+- E-Commerce Brasil. [Pix ou cartão? Dados mostram como o brasileiro paga no comércio eletrônico](https://www.ecommercebrasil.com.br/noticias/pix-ou-cartao-dados-mostram-como-o-brasileiro-paga-no-comercio-eletronico) (dados da NuvemCommerce).
+
+**Dados públicos**
+
+- Banco Central. [Pix: dados abertos](https://dadosabertos.bcb.gov.br/dataset/pix) (transações por município, por CNAE e porte do recebedor, estatísticas de transações e de fraudes), até `{python} fmt_mes(a2["ultimo"])`.
+- Banco Central. [Taxas de juros por modalidade e instituição](https://olinda.bcb.gov.br/olinda/servico/taxaJuros/versao/v2/odata/), semana de `{python} a9["periodo_janela"]` e série desde 2020.
+- Banco Central. [SCR.data](https://www.bcb.gov.br/estabilidadefinanceira/scrdata) (crédito por porte do tomador).
+- Banco Central. [Estatísticas de meios de pagamento](https://olinda.bcb.gov.br/olinda/servico/MPV_DadosAbertos/versao/v1/odata/) (boleto, TED, cheque).
+- Banco Central. [IPCA, série SGS 433](https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json) (correção de valores).
+- Receita Federal. [Dados abertos do CNPJ](https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9) (empresas ativas, MEI).
+- IBGE. [População estimada por município](https://servicodados.ibge.gov.br/api/v3/agregados/6579) (agregado 6579).
+- Análise completa dos dados abertos, com método e limites por pergunta: [Pix e pequenas empresas](https://mrlnlms.github.io/pix-pequenas-empresas/).
