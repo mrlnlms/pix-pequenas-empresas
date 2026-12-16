@@ -1,0 +1,453 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Pix Parcelado PJ",
+    "section": "",
+    "text": "Pix Parcelado PJ: mercado, regras e dados públicos\nO que as regras, as ofertas do mercado e os dados públicos mostram, e o que falta responder\nRodapé: dezembro de 2026",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pix Parcelado PJ: narrativa da apresentação</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#s01",
+    "href": "index.html#s01",
+    "title": "Pix Parcelado PJ",
+    "section": "",
+    "text": "Slide 1 · Capa · só texto",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pix Parcelado PJ: narrativa da apresentação</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#s02",
+    "href": "index.html#s02",
+    "title": "Pix Parcelado PJ",
+    "section": "Há uso, mas no MEI o concorrente é o próprio CPF, e a regra exige autorizar antes de precisar",
+    "text": "Há uso, mas no MEI o concorrente é o próprio CPF, e a regra exige autorizar antes de precisar\n\nSlide 2 · só texto: três caixas, uma por tese, e a pergunta embaixo · as cores das caixas se repetem nos divisores de cada tese\n\n\n\n\n1. Há uso\n13,5 milhões de empresas pagam via Pix por mês, sobretudo a outras empresas, digitando o destino.\n\n\n\n\n\n2. No MEI, o concorrente é o CPF\nO dono já paga a empresa pela conta pessoal, onde a CAIXA oferece o Parcelar Pix, com crédito mais barato e as mesmas regras.\n\n\n\n\n\n3. A regra muda o produto\nA partir de julho de 2027, o crédito no Pix só aparece para quem o autorizou um dia antes, e a necessidade não tem mês certo.\n\n\n\nA pergunta que decide: o que um Pix Parcelado no CNPJ entregaria ao MEI que o CPF não entrega, e ele autorizaria o crédito antes de precisar?\n\nFontes: BC, Transações Pix por Município e BC, Pix por CNAE e porte do recebedor (Pix até nov/2026); Sebrae, Hábitos Financeiros dos Pequenos Negócios 2025; CAIXA, Parcelar Pix; BC, Taxas de juros por modalidade e instituição; Resoluções BCB 601, 602 e 603. Os dados públicos não separam o MEI como pagador: os números descrevem o conjunto das empresas. Elaboração: Pix e pequenas empresas.\n\n\nEste slide é a apresentação inteira em uma tela. O resto do deck sustenta as três caixas, nessa ordem, e o fecho volta à pergunta.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Pix Parcelado PJ: narrativa da apresentação</span>"
+    ]
+  },
+  {
+    "objectID": "01-uso.html",
+    "href": "01-uso.html",
+    "title": "Tese 1: as empresas pagam fornecedor via Pix, digitando o destino",
+    "section": "",
+    "text": "Metade das empresas já paga via Pix todo mês\n13,5 milhões de empresas pagaram ao menos um Pix em nov/2026, 16% a mais que um ano antes. Um crédito no Pix pegaria carona num hábito consolidado.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Tese 1: as empresas pagam fornecedor via Pix, digitando o destino</span>"
+    ]
+  },
+  {
+    "objectID": "01-uso.html#s03",
+    "href": "01-uso.html#s03",
+    "title": "Tese 1: as empresas pagam fornecedor via Pix, digitando o destino",
+    "section": "",
+    "text": "Slide 3 · figura figuras/03-empresas-pagadoras · do capítulo 2, figura 1, a partir de 2021\n\n\n\n\n+16% em 12 meses\n\n\n50 em cada 100 empresas ativas pagam via Pix num mês típico\n\n\n\n\nEmpresas que pagaram ao menos um Pix no mês, de todos os portes; os dados não separam o MEI. A proporção por 100 empresas usa as ativas na Receita e tende a ficar acima da real. Fontes: BC, Transações Pix por Município; Receita Federal, dados abertos do CNPJ. Elaboração: Pix e pequenas empresas, capítulo 2.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Tese 1: as empresas pagam fornecedor via Pix, digitando o destino</span>"
+    ]
+  },
+  {
+    "objectID": "01-uso.html#s03a",
+    "href": "01-uso.html#s03a",
+    "title": "Tese 1: as empresas pagam fornecedor via Pix, digitando o destino",
+    "section": "O Pix recebido por MEIs de outras empresas é o que mais cresce",
+    "text": "O Pix recebido por MEIs de outras empresas é o que mais cresce\n\nSlide 3a · quando usar: “E o MEI, especificamente?” · figura figuras/03a-crescimento-porte · capítulo 5, figura 2, sem ajuste\n\nEm 12 meses, a quantidade de Pix vindos de outras empresas cresceu 58% para MEIs, contra 45% para microempresas e 34% para as de pequeno porte.\n\n\n\n\n\n\n\n\n\n\nÉ o MEI recebendo, não pagando; os dados não mostram o MEI como pagador. Crescimento dos 12 meses acumulados contra os 12 anteriores, sem transferências entre contas do mesmo titular. Fonte: BC, Pix por CNAE e porte do recebedor. Elaboração: Pix e pequenas empresas, capítulo 5.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Tese 1: as empresas pagam fornecedor via Pix, digitando o destino</span>"
+    ]
+  },
+  {
+    "objectID": "01-uso.html#s03b",
+    "href": "01-uso.html#s03b",
+    "title": "Tese 1: as empresas pagam fornecedor via Pix, digitando o destino",
+    "section": "O uso do Pix pelas empresas se espalha pelo país",
+    "text": "O uso do Pix pelas empresas se espalha pelo país\n\nSlide 3b · quando usar: “Onde estão essas empresas?” · figura figuras/03b-mapa-pagadoras · capítulo 2, figura 4, sem ajuste\n\nProporção de empresas que pagam via Pix num mês típico, por município.\n\n\n\n\n\n\n\n\n\n\nA proporção é aproximada e tende a ficar acima da real (o BC conta entidades que a Receita não inclui). Fontes: BC, Transações Pix por Município; Receita Federal, dados abertos do CNPJ; IBGE, população estimada. Elaboração: Pix e pequenas empresas, capítulo 2.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Tese 1: as empresas pagam fornecedor via Pix, digitando o destino</span>"
+    ]
+  },
+  {
+    "objectID": "01-uso.html#s04",
+    "href": "01-uso.html#s04",
+    "title": "Tese 1: as empresas pagam fornecedor via Pix, digitando o destino",
+    "section": "35% do que as empresas pagam via Pix vai a outras empresas, e quase tudo é digitado",
+    "text": "35% do que as empresas pagam via Pix vai a outras empresas, e quase tudo é digitado\n\nSlide 4 · figura figuras/04-destino-valor · nova, com os dados do capítulo 7 · os três números como destaques; o título usa o primeiro número, que é recalculado (conferir se mudou)\n\n\n\n35% do valor que as empresas pagam via Pix vai para outras empresas\n\n\n88% do valor pago a outras empresas sai com a chave ou os dados digitados, não por QR Code\n\n\n59% dos MEIs dizem que o Pix é o meio preferido para pagar fornecedor\n\n\n\n\n\n\n\n\n\n\n\n\nDestino do valor pago via Pix por empresas, de dez/2025 a nov/2026. “Outras empresas” inclui aluguel e serviços, não só fornecedor; “contas próprias” são transferências entre contas do mesmo titular. Fontes: BC, Pix por CNAE e porte do recebedor; Sebrae, Pix é a forma de pagamento preferida dos pequenos negócios. Elaboração: Pix e pequenas empresas, capítulo 7.\n\n\nO QR Code de cobrança é 47% dos Pix entre empresas em quantidade, mas só 9% do valor. O pagamento grande é digitado, e é nessa jornada, inclusive no gerenciador PJ e no internet banking, que o crédito teria de aparecer. Segundo o benchmark do time (dez/2026), só 2 das 8 ofertas registradas mostram a opção no menu Pix (Mercado Pago e InfinitePay); as demais aparecem só no momento de pagar.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Tese 1: as empresas pagam fornecedor via Pix, digitando o destino</span>"
+    ]
+  },
+  {
+    "objectID": "01-uso.html#s04a",
+    "href": "01-uso.html#s04a",
+    "title": "Tese 1: as empresas pagam fornecedor via Pix, digitando o destino",
+    "section": "Quase metade do Pix das empresas é dinheiro movido entre contas próprias, e foi descontado",
+    "text": "Quase metade do Pix das empresas é dinheiro movido entre contas próprias, e foi descontado\n\nSlide 4a · quando usar: “Esses números não estão inflados por transferências da empresa para ela mesma?” · figura figuras/04a-contas-proprias · capítulo 8, figura 1, sem ajuste\n\nDo valor que as empresas pagam via Pix, 46% vai para contas do mesmo titular. Quanto maior a empresa, mais do Pix entre empresas é transferência interna: 14% nos MEIs, 63% nas médias e grandes. Os números da apresentação já tiram essa parcela.\n\n\n\n\n\n\n\n\n\n\nParcela do valor do Pix entre empresas que é transferência entre contas do mesmo titular, por porte de quem recebe. Fonte: BC, Pix por CNAE e porte do recebedor. Elaboração: Pix e pequenas empresas, capítulo 8.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Tese 1: as empresas pagam fornecedor via Pix, digitando o destino</span>"
+    ]
+  },
+  {
+    "objectID": "01-uso.html#s05",
+    "href": "01-uso.html#s05",
+    "title": "Tese 1: as empresas pagam fornecedor via Pix, digitando o destino",
+    "section": "Fornecedor sustenta a demanda; imposto e folha pesam pouco no MEI",
+    "text": "Fornecedor sustenta a demanda; imposto e folha pesam pouco no MEI\n\nSlide 5 · tabela · última coluna em cor\n\n\n\n\n\n\n\n\n\nSituação\nO que as fontes mostram\nPara o MEI\n\n\n\n\nPagar fornecedor\n35% do valor vai a outras empresas; os bancos vendem o produto para isso\nSustentada\n\n\nPagar impostos\n1% do valor vai ao governo; o DAS é fixo, de R$ 82 a R$ 87 por mês\nFraca\n\n\nPagar folha e 13º\nO MEI pode ter no máximo um empregado\nFraca\n\n\nPagar à vista com desconto e parcelar no banco\nNenhuma fonte mostra se o desconto é comum entre empresas\nA medir\n\n\n\n\nImposto e folha ganham peso em microempresas e empresas de pequeno porte, que pagam imposto sobre o faturamento e têm folha (slide 17). Fontes: BC, Pix por CNAE e porte do recebedor; Receita Federal, valor do DAS-MEI 2026; Lei Complementar 123/2006, art. 18-C (um empregado); páginas de Itaú Empresas, BTG Pactual e InfinitePay (crédito para pagar fornecedor). Elaboração: Pix e pequenas empresas, capítulo 7.\n\n\nFecha a primeira tese: o uso existe e é um só, pagar fornecedor. A próxima tese mostra com o que esse uso já é resolvido.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Tese 1: as empresas pagam fornecedor via Pix, digitando o destino</span>"
+    ]
+  },
+  {
+    "objectID": "02-cpf.html",
+    "href": "02-cpf.html",
+    "title": "Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA",
+    "section": "",
+    "text": "Entre os cinco maiores bancos de varejo, só o Itaú parcela um Pix avulso da empresa\nCinco instituições têm a oferta para empresas confirmada em página oficial. O BB oferece só em lojas parceiras. A CAIXA oferece o Parcelar Pix só a pessoas físicas.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA</span>"
+    ]
+  },
+  {
+    "objectID": "02-cpf.html#s06",
+    "href": "02-cpf.html#s06",
+    "title": "Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA",
+    "section": "",
+    "text": "Slide 6 · tabela · conciliação das páginas oficiais com o benchmark do time (11 instituições e a CAIXA) · nomes em texto, sem logotipos\n\n\n\n\n\n\n\n\n\n\nInstituição\nComo funciona para a empresa\nSituação\n\n\n\n\nNubank\nLimite do cartão PJ; até 12x; Pix no crédito até R$ 15 mil por ciclo de fatura\nPágina oficial\n\n\nBTG Pactual\nLimite do cartão PJ; parcela Pix e boleto na fatura; até 12x\nPágina oficial\n\n\nItaú\nLimite do cartão, parcelamento próprio para pagar fornecedor ou conta garantida; até 36x\nPágina oficial\n\n\nInfinitePay\nLimite próprio, sem cartão (debita da conta); até 12x; 1ª parcela em até 30 dias\nPágina oficial\n\n\nSicredi\nLimite de crédito pré-aprovado\nPágina oficial\n\n\nBanco do Brasil\nSó em lojas parceiras (BB Pay, com a Pagaleve)\nNotícia e benchmark\n\n\nPagBank\nCartão de crédito; até 12x, segundo o benchmark\nCitado no benchmark\n\n\nMercado Pago\nCartão de crédito; até 12x, segundo o benchmark\nCitado no benchmark\n\n\nInter\nCartão de crédito; até 18x, segundo o benchmark\nNão confirmado\n\n\nSantander, Bradesco\n—\nSem oferta para empresas\n\n\nCAIXA\n—\nSem oferta para empresas (Parcelar Pix só para pessoa física)\n\n\n\n\nFontes: Nubank; BTG Pactual; Itaú Empresas e conta garantida; InfinitePay; Sicredi; Santander; Let’s Money (Bradesco, só pessoa física); Mobile Time, 03/08/2026 (BB e Pagaleve); Inter; PagBank; Mercado Pago; CAIXA, Parcelar Pix; benchmark do time (material interno, dez/2026, sem link público). Consultas de 10 e 11/12/2026. Inter: a opção não apareceu no teste do benchmark, feito numa conta MEI. PagBank e Mercado Pago: as telas do benchmark não identificam conta de empresa.\n\n\nEste slide soa como oportunidade. Os próximos quatro mostram por que, no MEI, não é tão simples.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA</span>"
+    ]
+  },
+  {
+    "objectID": "02-cpf.html#s06a",
+    "href": "02-cpf.html#s06a",
+    "title": "Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA",
+    "section": "Do lado de quem vende, só Nubank e BB têm cobrança própria; os demais dependem do banco de quem paga",
+    "text": "Do lado de quem vende, só Nubank e BB têm cobrança própria; os demais dependem do banco de quem paga\n\nSlide 6a · quando usar: “E o lado de quem vende?” · tabela · coluna “Oferece como opção de pagamento?” do benchmark do time, sem ajuste\n\nO lojista também pode cobrar com Pix parcelado: 2 das 10 instituições do benchmark têm cobrança própria (BB e Nubank); nas demais, a opção só aparece se o banco de quem paga oferecer o crédito.\n\n\n\nInstituição\nOferece para quem vende?\n\n\n\n\nBB\nSim, com BB Pay\n\n\nItaú\nSim (Rede), depende do banco do cliente\n\n\nBradesco\nSim (Cielo), depende do banco do cliente\n\n\nSantander\nSim (Getnet), depende do banco do cliente\n\n\nNubank\nSim, com Pix Cobrança\n\n\nInter\nSim, depende do banco do cliente\n\n\nPagBank\nSim (PagBank), depende do banco do cliente\n\n\nBTG\nSim (BTG Pay), depende do banco do cliente\n\n\nMercado Pago\nSim (Mercado Pago), depende do banco do cliente\n\n\nInfinitePay\nSim, depende do banco do cliente\n\n\n\n\nO lado de quem vende é evolução do produto e está fora do escopo atual, que trata da empresa que paga. Fonte: benchmark do time (material interno, dez/2026, sem link público).",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA</span>"
+    ]
+  },
+  {
+    "objectID": "02-cpf.html#s07",
+    "href": "02-cpf.html#s07",
+    "title": "Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA",
+    "section": "Os valores entre empresas já cabem no Parcelar Pix PF da CAIXA",
+    "text": "Os valores entre empresas já cabem no Parcelar Pix PF da CAIXA\n\nSlide 7 · figura figuras/07-valor-por-porte · pontos em escala logarítmica, com a faixa do Parcelar Pix PF e o teto do Nubank PJ\n\nUm Pix de uma empresa para outra vale, em média, de R$ 679 (quando quem recebe é um MEI) a R$ 4.847 (quando é uma empresa média ou grande). Todos esses valores cabem no Parcelar Pix que a CAIXA já oferece no CPF (R$ 300 a R$ 50 mil). Para o dono de MEI, o produto já existe.\n\n\n\n\n\n\n\n\n\n\nMédia por porte da empresa que recebe, de dez/2025 a nov/2026, sem transferências entre contas da própria empresa. O BC só divulga o porte de quem recebe, não de quem paga, e a média não mostra os pagamentos isolados bem mais altos. Fontes: BC, Pix por CNAE e porte do recebedor; CAIXA, Parcelar Pix; Nubank, Pix na conta Nu Empresas (consultadas em dezembro de 2026). Elaboração: Pix e pequenas empresas, capítulo 3.\n\n\nNa versão anterior, este gráfico aparecia como sinal de espaço. Ele é o contrário: mostra que o produto da própria CAIXA no CPF já cobre esses pagamentos.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA</span>"
+    ]
+  },
+  {
+    "objectID": "02-cpf.html#s07a",
+    "href": "02-cpf.html#s07a",
+    "title": "Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA",
+    "section": "O valor entre pequenas empresas varia dez vezes conforme o setor",
+    "text": "O valor entre pequenas empresas varia dez vezes conforme o setor\n\nSlide 7a · quando usar: “O valor muda por setor?” · figura figuras/07a-valor-por-setor · capítulo 3, figura 2, com a faixa e os pontos do slide 7\n\nO Pix médio vindo de outra empresa vai de R$ 483 (alojamento e alimentação) a R$ 5.182 (construção). Mesmo no topo, cabe no Parcelar Pix.\n\n\n\n\n\n\n\n\n\n\nPequenas empresas (MEI, micro e pequeno porte), lado de quem recebe; os 12 setores com mais valor recebido. Fonte: BC, Pix por CNAE e porte do recebedor. Elaboração: Pix e pequenas empresas, capítulo 3.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA</span>"
+    ]
+  },
+  {
+    "objectID": "02-cpf.html#s08",
+    "href": "02-cpf.html#s08",
+    "title": "Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA",
+    "section": "O dono já paga a empresa pela conta pessoal",
+    "text": "O dono já paga a empresa pela conta pessoal\n\nSlide 8 · número em destaque, sem gráfico\n\n\n\n61% dos donos de pequenos negócios pagam despesas da empresa pela conta pessoal\n\n\nA prática é mais comum quanto menor a empresa. Quem já paga a empresa pelo CPF tende a usar o crédito do CPF quando falta dinheiro, e no CPF a CAIXA já oferece o Parcelar Pix. Os dados do Banco Central não ligam o CPF do dono ao CNPJ do MEI; os dados internos da CAIXA ligam (slide 19).\n\nFontes: Sebrae, Hábitos Financeiros dos Pequenos Negócios 2025 (6.250 entrevistas); Agência Sebrae, 61% dos empreendedores fazem pagamentos da empresa com a conta pessoal; CAIXA, Parcelar Pix.\n\n\nVale dizer explicitamente que o CPF não era premissa do projeto: apareceu nas fontes.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA</span>"
+    ]
+  },
+  {
+    "objectID": "02-cpf.html#s09",
+    "href": "02-cpf.html#s09",
+    "title": "Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA",
+    "section": "No CPF, o crédito da CAIXA custa um quarto do cheque especial da empresa",
+    "text": "No CPF, o crédito da CAIXA custa um quarto do cheque especial da empresa\n\nSlide 9 · figura figuras/09-taxas-caixa · do consolidado (página Concorrência), só as quatro modalidades do roteiro\n\nO crédito pessoal da CAIXA sai a 3,78% ao mês; o cheque especial PJ, a 15,11%. Para o dono do MEI, o crédito mais barato e mais à mão está no CPF. O capital de giro PJ é mais barato (2,42%), mas precisa ser contratado antes. O preço do crédito no Pix para empresas não é publicado por nenhum banco.\n\n\n\n\n\n\n\n\n\n\nTaxas prefixadas da semana de 19/11/2026 a 26/11/2026. O BC não informa em que modalidade o Parcelar Pix é registrado. As medianas misturam todos os portes e tendem a subestimar o preço para o pequeno. O preço do cartão PJ só aparece simulando nos apps. Fonte: BC, Taxas de juros por modalidade e instituição (CAIXA incluída). Elaboração: Pix e pequenas empresas, capítulo 9.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA</span>"
+    ]
+  },
+  {
+    "objectID": "02-cpf.html#s09a",
+    "href": "02-cpf.html#s09a",
+    "title": "Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA",
+    "section": "Como o preço das alternativas evoluiu",
+    "text": "Como o preço das alternativas evoluiu\n\nSlide 9a · quando usar: “O preço do crédito está subindo?” · figura figuras/09a-taxas-evolucao · capítulo 9, figura 2, sem ajuste\n\nMediana entre os bancos da taxa ao mês, por modalidade, desde 2020.\n\n\n\n\n\n\n\n\n\n\nUma semana por mês; medianas de todos os portes. Fonte: BC, Taxas de juros por modalidade e instituição. Elaboração: Pix e pequenas empresas, capítulo 9.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA</span>"
+    ]
+  },
+  {
+    "objectID": "02-cpf.html#s09b",
+    "href": "02-cpf.html#s09b",
+    "title": "Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA",
+    "section": "Faixas de juros citadas no benchmark do time",
+    "text": "Faixas de juros citadas no benchmark do time\n\nSlide 9b · quando usar: “E o preço do crédito no Pix?” · figura figuras/09b-faixas-benchmark · faixas da síntese do benchmark do time, sem ajuste\n\n\n\n\n\n\n\n\n\n\n\nFaixas registradas na síntese do benchmark, sem fonte rastreável no material de origem (sem tela nem página com o percentual). Não usar como dado. As únicas taxas visíveis nas telas do material não batem com elas: Itaú, 7,54% ao mês numa simulação de 2023 (fora da faixa de 3% a 6%); BB, Custo Efetivo Total de 10,34% numa imagem de demonstração. Fonte: benchmark do time (material interno, dez/2026, sem link público).",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA</span>"
+    ]
+  },
+  {
+    "objectID": "02-cpf.html#s10",
+    "href": "02-cpf.html#s10",
+    "title": "Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA",
+    "section": "Para o Banco Central, o MEI é quase pessoa física",
+    "text": "Para o Banco Central, o MEI é quase pessoa física\n\nSlide 10 · tabela com ✓ e ✗ · do consolidado (página Concorrência)\n\nAs resoluções que acompanham a 603 valem para “pessoas naturais, inclusive empresários individuais”, e o MEI é empresário individual. Um crédito no CNPJ do MEI tende a carregar as mesmas exigências de um crédito no CPF: mudar de CPF para CNPJ não muda as regras.\n\n\n\n\n\n\n\n\n\nRegra\nO que exige\nVale para empresas\nVale para o MEI\n\n\n\n\nRes. BCB 603: crédito durante o Pix\nAutorização prévia, que só vale 24 horas depois; valor devolvido abate o crédito; sem Pix Automático nem agendado\n✓\n✓\n\n\nSimulador obrigatório (603, art. 15-N)\nSimulação antes de contratar, “nos aplicativos utilizados por pessoas naturais”\n✗\na confirmar\n\n\nRes. BCB 601: painel de dívidas\nDívidas consolidadas; alerta quando as parcelas chegam a 40% da renda\n✗\n✓\n\n\nRes. BCB 602: ofertas ativas\nO cliente escolhe de quais produtos aceita ofertas; sem escolha, o banco pode ofertar. Autorização prévia só para quem está em situação de atenção qualificada\n✗\n✓\n\n\n\n\nFontes: Resolução BCB 601, 602 e 603, de 23/10/2026. Vigência: 601 e 603 em 1º/07/2027; 602 em 31/03/2027. Atenção qualificada (602, art. 6º): renda insuficiente, fragilidade (idade, escolaridade), rotativo em 3 ou mais faturas em 6 meses ou atraso de 90 dias ou mais. Antes de apresentar: confirmar com o jurídico se o simulador obrigatório alcança o app do MEI.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA</span>"
+    ]
+  },
+  {
+    "objectID": "02-cpf.html#s11",
+    "href": "02-cpf.html#s11",
+    "title": "Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA",
+    "section": "Fora do CPF, o MEI ainda tem o cartão PJ e o boleto",
+    "text": "Fora do CPF, o MEI ainda tem o cartão PJ e o boleto\n\nSlide 11 · duas colunas com o número em destaque · minigráfico figuras/11-boleto-ted-cheque na coluna do boleto, só o boleto em cor · cada número com a sua base explícita\n\n\n\n6 de 8 Cartão PJ. ofertas para empresas do benchmark usam o limite do cartão. É também o crédito imediato mais usado pelas microempresas (9% do saldo de crédito delas, contra 3% do cheque especial e da conta garantida somados), e o único sem preço publicado.\n\n\n73% Boleto. dos pagamentos em notas fiscais entre empresas são por boleto, contra 2% do Pix. Desde a chegada do Pix, TED e cheque encolheram; o boleto, não.\n\n\n\n\n\n\n\n\n\n\n\n\nFontes: benchmark do time (material interno, dez/2026, sem link público), ofertas que usam o cartão: Itaú, Nubank, Inter, PagBank, BTG, Mercado Pago; BC, SCR.data (saldo de crédito das empresas por porte, out/2026); Qive, Panorama do Contas a Pagar 2026 (notas fiscais de janeiro a 15 de agosto); BC, Estatísticas de meios de pagamento, até out/2026. A Qive não mostra o prazo dos boletos, e a série do BC não separa boletos pagos por empresas. Elaboração: Pix e pequenas empresas, capítulo 9 e capítulo 11.\n\n\nFecha a segunda tese: no MEI, um Pix Parcelado no CNPJ disputa com o CPF, com o cartão e com o boleto. O CPF é o mais forte, e é da própria CAIXA.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA</span>"
+    ]
+  },
+  {
+    "objectID": "03-regra.html",
+    "href": "03-regra.html",
+    "title": "Tese 3: a regra transforma o produto em estar autorizado antes de precisar",
+    "section": "",
+    "text": "A necessidade não tem mês certo\nOs pagamentos entre empresas variam pouco ao longo do ano. O pico de nov e dez fica 6% acima de um mês típico. Não há um mês em que concentrar a oferta.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Tese 3: a regra transforma o produto em estar autorizado antes de precisar</span>"
+    ]
+  },
+  {
+    "objectID": "03-regra.html#s12",
+    "href": "03-regra.html#s12",
+    "title": "Tese 3: a regra transforma o produto em estar autorizado antes de precisar",
+    "section": "",
+    "text": "Slide 12 · figura figuras/12-sazonalidade · na versão do capítulo 6 que conta o Carnaval como dia não útil\n\n\n\n\nPagamentos a outras empresas, sem transferências entre contas próprias, em valor real e corrigidos por dias úteis, com o Carnaval contado como dia não útil. O dado é mensal e não mostra o dia do mês (o DAS do MEI vence no dia 20); os dados internos mostram (slide 20). Fontes: BC, Pix por CNAE e porte do recebedor; BC, IPCA (série 433). Elaboração: Pix e pequenas empresas, capítulo 6.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Tese 3: a regra transforma o produto em estar autorizado antes de precisar</span>"
+    ]
+  },
+  {
+    "objectID": "03-regra.html#s13",
+    "href": "03-regra.html#s13",
+    "title": "Tese 3: a regra transforma o produto em estar autorizado antes de precisar",
+    "section": "Por isso a regra pesa: a empresa precisa autorizar o crédito um dia antes de usar",
+    "text": "Por isso a regra pesa: a empresa precisa autorizar o crédito um dia antes de usar\n\nSlide 13 · figura figuras/13-autorizacao · diagrama: caixa “Hoje” (benchmark do time), três passos que valem para todos a partir de jul/2027 e duas exceções · vem logo depois do slide 12, de propósito\n\nPela Resolução BCB 603, o banco só pode oferecer crédito durante o Pix a quem autorizou a oferta, e a autorização só vale 24 horas depois. Vale também para empresas. Como não dá para prever quando a empresa vai precisar, o produto deixa de ser “aparecer na hora” e passa a ser “estar autorizado antes de precisar”. A regra nivela o mercado: quem já oferece também vai ter de pedir autorização.\n\n\n\n\n\n\n\n\n\n\nFonte: Resolução BCB 603, de 23/10/2026, em vigor em 1º/07/2027 (art. 15-F: “a autorização produz efeito vinte e quatro horas após a manifestação de vontade do usuário pagador”). O cliente pode retirar a autorização a qualquer momento. “Hoje”, segundo o benchmark do time (material interno, dez/2026, sem link público), entre as 8 ofertas para empresas que ele registra: 1 exige habilitar (BB, só em lojas parceiras), 4 não exigem e 3 estão sem registro.\n\n\nA pergunta de desenho vira em que momento pedir a autorização: abertura de conta, contratação de outro crédito, uso frequente do Pix. A vantagem competitiva passa a ser quem consegue a autorização antes, não quem tem a oferta na hora.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Tese 3: a regra transforma o produto em estar autorizado antes de precisar</span>"
+    ]
+  },
+  {
+    "objectID": "03-regra.html#s14",
+    "href": "03-regra.html#s14",
+    "title": "Tese 3: a regra transforma o produto em estar autorizado antes de precisar",
+    "section": "Num golpe, a empresa segue pagando as parcelas",
+    "text": "Num golpe, a empresa segue pagando as parcelas\n\nSlide 14 · figura figuras/14-destino-contestado · o número em destaque ao lado · a linha “Para o desenho” em destaque embaixo\n\nDe nov/2025 a out/2026, de cada R$ 100 em golpes via Pix contestados e aceitos pelo banco, só R$ 12 voltaram a quem pagou. Em 48% do valor, a conta que recebeu já estava vazia. A regra manda usar o valor devolvido para abater a dívida, mas pouco volta.\n\n\n12% do valor contestado e aceito voltou a quem pagou\n\n\n\n\n\n\n\n\n\n\n\nPara o desenho: a janela de 24 horas protege a autorização, não o pagamento. Antes de contratar, a empresa precisa saber que, num golpe, a dívida continua.\n\nContestações aceitas pelo mecanismo especial de devolução (MED), somadas nos 12 meses. O BC não separa pessoas e empresas: os números valem para o Pix como um todo. A linha “Para o desenho” é leitura nossa a partir da regra e dos dados. Fontes: BC, Estatísticas de Fraudes Pix; Resolução BCB 603. Elaboração: Pix e pequenas empresas, capítulo 12.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Tese 3: a regra transforma o produto em estar autorizado antes de precisar</span>"
+    ]
+  },
+  {
+    "objectID": "03-regra.html#s14a",
+    "href": "03-regra.html#s14a",
+    "title": "Tese 3: a regra transforma o produto em estar autorizado antes de precisar",
+    "section": "Quantas fraudes são contestadas e aceitas a cada 100 mil Pix",
+    "text": "Quantas fraudes são contestadas e aceitas a cada 100 mil Pix\n\nSlide 14a · quando usar: “A fraude está aumentando?” · figura figuras/14a-fraudes-por-100mil · capítulo 12, figura 1, sem ajuste\n\n4,2 contestações aceitas a cada 100 mil Pix, na média dos últimos 12 meses; em out/2026, último mês do gráfico, 4,8.\n\n\n\n\n\n\n\n\n\n\nSem recorte entre pessoas e empresas. Fontes: BC, Estatísticas de Fraudes Pix; BC, Estatísticas de Transações Pix. Elaboração: Pix e pequenas empresas, capítulo 12.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Tese 3: a regra transforma o produto em estar autorizado antes de precisar</span>"
+    ]
+  },
+  {
+    "objectID": "03-regra.html#s15",
+    "href": "03-regra.html#s15",
+    "title": "Tese 3: a regra transforma o produto em estar autorizado antes de precisar",
+    "section": "Ideias que surgiram na desk research, frente à regra e aos dados",
+    "text": "Ideias que surgiram na desk research, frente à regra e aos dados\n\nSlide 15 · tabela leve, em tom de conversa, sem destaque em negrito · cabe em um slide; se não couber, dividir em dois com o mesmo título\n\nNa desk research do time surgiram algumas ideias de produto. Não são recomendação nem conclusão deste trabalho: o interessante é ver como cada uma se sai quando encontra a regra e os dados, e levar esse confronto para quando o design for para a prática.\n\n\n\n\n\n\n\n\nIdeia que surgiu na desk\nO que a regra e os dados dizem\nO que observar no design\n\n\n\n\nOferecer o parcelamento em todo Pix, não só quando falta saldo\nA oferta só aparece para quem autorizou o crédito 24 horas antes\nEm que momento pedir essa autorização: abertura de conta, contratação de outro crédito, uso frequente do Pix\n\n\nMostrar, na simulação, a vantagem contra o desconto à vista\nA simulação com custo total já é exigida; nenhuma fonte mostra se o desconto à vista é comum entre empresas\nSe o desconto existe mesmo entre empresas, antes de virar argumento\n\n\nOferecer a quem tem dinheiro aplicado, para não resgatar\nVem da experiência da CAIXA com o produto PF. A Res. 602 permite a oferta ativa ao MEI que não a recusou; quem tem dinheiro aplicado dificilmente está em situação de atenção qualificada\nSe essa oferta pode ser também o momento de pedir a autorização do crédito no Pix\n\n\nPrimeira parcela em 30 dias\nSó a InfinitePay publica carência entre os concorrentes PJ; o valor médio varia muito por setor\nSe a carência pesa mais para quem compra estoque para revender\n\n\n\n\nAs ideias vêm da desk research do time (material interno, sem link público). Fontes do confronto: Resolução BCB 602 (arts. 4º a 6º) e 603 (arts. 15-F e 15-N); InfinitePay, Pix Parcelado (carência); BC, Pix por CNAE e porte do recebedor (valor por setor). Elaboração: Pix e pequenas empresas, capítulo 3.\n\n\nTom de conversa, sem defender as ideias. Elas vieram da desk research, que é limitada para esse tema: há pouca informação pública sobre crédito no Pix para empresas. Foram os dados abertos e as resoluções que permitiram confrontá-las. O valor do slide é o confronto, para o design testar na prática.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Tese 3: a regra transforma o produto em estar autorizado antes de precisar</span>"
+    ]
+  },
+  {
+    "objectID": "04-fecho.html",
+    "href": "04-fecho.html",
+    "title": "Fecho: o que concluir, quem ouvir e o que perguntar aos dados",
+    "section": "",
+    "text": "Duas condições para um Pix Parcelado no CNPJ fazer sentido",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fecho: o que concluir, quem ouvir e o que perguntar aos dados</span>"
+    ]
+  },
+  {
+    "objectID": "04-fecho.html#s16",
+    "href": "04-fecho.html#s16",
+    "title": "Fecho: o que concluir, quem ouvir e o que perguntar aos dados",
+    "section": "",
+    "text": "Slide 16 · só texto: duas caixas lado a lado\n\n\n\n\nEntregar algo que o CPF não entrega\nO MEI já parcela Pix no CPF, num crédito que cobre os valores entre empresas, custa menos que o cheque especial da empresa e segue as mesmas regras. Candidatos: separar as contas, pagar direto da conta PJ, limite próprio da empresa, formalidade diante do fornecedor.\n\n\n\n\n\nSer autorizado antes de ser preciso\nA regra exige autorização 24 horas antes, numa necessidade que não tem mês certo. O momento de pedir a autorização passa a ser parte do produto.\n\n\n\n\nFontes: CAIXA, Parcelar Pix; BC, Pix por CNAE e porte do recebedor (valores entre empresas); BC, Taxas de juros por modalidade e instituição; Resoluções BCB 601, 602 e 603. Elaboração: Pix e pequenas empresas, capítulos 3, 6 e 9.\n\n\nAs duas condições resumem as teses 2 e 3. Os próximos slides dizem o que elas mudam no público e o que falta medir.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fecho: o que concluir, quem ouvir e o que perguntar aos dados</span>"
+    ]
+  },
+  {
+    "objectID": "04-fecho.html#s17",
+    "href": "04-fecho.html#s17",
+    "title": "Fecho: o que concluir, quem ouvir e o que perguntar aos dados",
+    "section": "O pequeno continua sendo o público; o que muda de um porte para outro é o concorrente",
+    "text": "O pequeno continua sendo o público; o que muda de um porte para outro é o concorrente\n\nSlide 17 · tabela, uma coluna por porte · destacar a linha do empresário individual\n\nO recorte do briefing (MEI, empresário individual e microempresa) segue de pé: em todos eles as empresas pagam fornecedor via Pix. A diferença está no concorrente. O MEI já tem o atalho do CPF, então o produto no CNPJ precisa entregar algo a mais para ele. Na microempresa e na de pequeno porte, a maior parte é sociedade limitada, fora das regras de pessoa física, e imposto e folha entram como uso: o produto tem menos concorrência do CPF. É hipótese para a pesquisa, não conclusão.\n\n\n\n\n\n\n\n\n\n\nMEI\nMicroempresa\nPequeno porte\n\n\n\n\nEmpresas ativas\n13,9 milhões\n8,7 milhões\n1,5 milhão\n\n\nEmpresário individual (Res. 601 e 602 valem como para pessoa física)\n100%\n32%\n6%\n\n\nPix é o meio preferido para pagar fornecedor\n59%\n46%\n38%\n\n\nImposto sobre o faturamento e folha\nNão (DAS fixo, até um empregado)\nSim\nSim\n\n\nEm setores que compram de fornecedor\n50%\n50%\n54%\n\n\n\n\nEmpresas ativas (matriz ativa, entidade empresarial) no cadastro da Receita de nov/2026. Empresário individual: natureza jurídica 213-5; os demais são, quase todos, sociedades limitadas. Setores que compram de fornecedor: comércio, indústria, alimentação e construção (classificação nossa, pela seção CNAE da atividade principal). Fontes: Receita Federal, dados abertos do CNPJ; Sebrae, Pix é a forma de pagamento preferida dos pequenos negócios; Resoluções BCB 601 e 602; Lei Complementar 123/2006. Elaboração: Pix e pequenas empresas, capítulo 1.\n\n\nIsso não tira o MEI da mesa: ele é a maior parte do universo, e o plano o escolheu por ser homogêneo e fácil de filtrar no cadastro. Muda o que a pesquisa com o MEI precisa provar: que o CNPJ entrega algo que o CPF não entrega. Se a área mantiver o MEI, o próximo slide diz quem recrutar.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fecho: o que concluir, quem ouvir e o que perguntar aos dados</span>"
+    ]
+  },
+  {
+    "objectID": "04-fecho.html#s18",
+    "href": "04-fecho.html#s18",
+    "title": "Fecho: o que concluir, quem ouvir e o que perguntar aos dados",
+    "section": "Se o foco continuar no MEI: recrutar quem compra de fornecedor, com 2 anos ou mais",
+    "text": "Se o foco continuar no MEI: recrutar quem compra de fornecedor, com 2 anos ou mais\n\nSlide 18 · três números em destaque, figura figuras/18-mei-por-setor e tabela de critérios · se não couber, a tabela vai para as notas do slide\n\n\n\n50% dos MEIs estão em setores que compram de fornecedor; a outra metade presta serviço\n\n\n44% dos MEIs têm menos de 2 anos de empresa\n\n\n4,2 milhões de MEIs compram de fornecedor e têm 2 anos ou mais (30% do total)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCritério\nPor quê\nComo filtrar\n\n\n\n\nSetor: comércio, indústria, alimentação ou construção\nO uso que se sustenta é pagar fornecedor; a outra metade dos MEIs presta serviço (cabeleireiro, promoção de vendas, entrega, transporte) e compra pouco\nCNAE no cadastro, ou pergunta de triagem no questionário\n\n\n2 anos ou mais de empresa\nQuem abriu há pouco tem pouco histórico para receber limite de crédito\nData de abertura no cadastro\n\n\nPaga o fornecedor pela conta PJ\nSó quem já separa as contas tem motivo para um produto no CNPJ\nMovimentação da conta PJ na CAIXA (dados internos)\n\n\nRegião proporcional ao universo\nSudeste 50%, Sul 19%, Nordeste 18%, Centro-Oeste 9%, Norte 5% dos MEIs que compram de fornecedor e têm 2 anos ou mais\nCotas nas entrevistas; no questionário, comparar a amostra com essa distribuição\n\n\nContraponto nas entrevistas\nAlguns MEIs que pagam a empresa pela conta pessoal e alguns prestadores de serviço, para testar a hipótese do CPF\nRecrutamento dirigido\n\n\n\n\nMEIs ativos no cadastro da Receita de nov/2026. Setores que compram de fornecedor: seções CNAE de comércio, indústria, alimentação e construção, pela atividade principal (classificação nossa). Tempo de empresa contado da data de início da atividade. É o universo de MEIs, não o de clientes da CAIXA: a distribuição da base de clientes só os dados internos mostram. Fonte: Receita Federal, dados abertos do CNPJ. Elaboração: Pix e pequenas empresas, capítulo 1.\n\n\nO recorte não depende de dado interno para começar: setor e data de abertura estão no cadastro. O terceiro critério, pagar pela conta PJ, é o que separa quem tem motivo para um produto no CNPJ, e só a CAIXA consegue aplicar.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fecho: o que concluir, quem ouvir e o que perguntar aos dados</span>"
+    ]
+  },
+  {
+    "objectID": "04-fecho.html#s18a",
+    "href": "04-fecho.html#s18a",
+    "title": "Fecho: o que concluir, quem ouvir e o que perguntar aos dados",
+    "section": "As atividades mais comuns em cada metade do MEI",
+    "text": "As atividades mais comuns em cada metade do MEI\n\nSlide 18a · quando usar: “Que MEIs são esses, na prática?” · duas tabelas lado a lado\n\n\n\nCompram de fornecedor\n\n\n\n\n\n\n\nAtividade (CNAE)\nParcela dos MEIs\n\n\n\n\nComércio varejista de artigos do vestuário e acessórios\n4,7%\n\n\nObras de alvenaria\n3,8%\n\n\nFornecimento de alimentos preparados preponderantemente para consumo domiciliar\n2,3%\n\n\nLanchonetes, casas de chá, de sucos e similares\n2,0%\n\n\nInstalação e manutenção elétrica\n1,7%\n\n\nComércio varejista de mercadorias em geral, com predominância de produtos alimentícios - minimercados, mercearias e armazéns\n1,5%\n\n\n\n\n\n\nPrestam serviço\n\n\n\n\n\n\n\nAtividade (CNAE)\nParcela dos MEIs\n\n\n\n\nCabeleireiros, manicure e pedicure\n6,0%\n\n\nPromoção de vendas\n4,7%\n\n\nPreparação de documentos e serviços especializados de apoio administrativo não especificados anteriormente\n3,8%\n\n\nTransporte rodoviário de carga, exceto produtos perigosos e mudanças, municipal.\n3,1%\n\n\nServiços de malote não realizados pelo Correio Nacional\n2,5%\n\n\nServiço de transporte de passageiros - locação de automóveis com motorista\n2,3%\n\n\n\n\n\n\nAs seis atividades principais (CNAE) mais comuns em cada grupo, como parcela de todos os MEIs ativos, no cadastro de nov/2026. Fonte: Receita Federal, dados abertos do CNPJ. Elaboração: Pix e pequenas empresas, capítulo 1.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fecho: o que concluir, quem ouvir e o que perguntar aos dados</span>"
+    ]
+  },
+  {
+    "objectID": "04-fecho.html#s18b",
+    "href": "04-fecho.html#s18b",
+    "title": "Fecho: o que concluir, quem ouvir e o que perguntar aos dados",
+    "section": "MEIs por mil habitantes, por estado",
+    "text": "MEIs por mil habitantes, por estado\n\nSlide 18b · quando usar: “E a distribuição regional?” · figura figuras/18b-mei-por-estado · capítulo 1, figura 2, sem ajuste\n\nA densidade de MEIs varia entre os estados; as cotas regionais do slide 18 seguem o número absoluto de MEIs, não a densidade.\n\n\n\n\n\n\n\n\n\n\nFontes: Receita Federal, dados abertos do CNPJ; IBGE, população estimada. Elaboração: Pix e pequenas empresas, capítulo 1.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fecho: o que concluir, quem ouvir e o que perguntar aos dados</span>"
+    ]
+  },
+  {
+    "objectID": "04-fecho.html#s19",
+    "href": "04-fecho.html#s19",
+    "title": "Fecho: o que concluir, quem ouvir e o que perguntar aos dados",
+    "section": "Quatro perguntas que só os dados da CAIXA respondem",
+    "text": "Quatro perguntas que só os dados da CAIXA respondem\n\nSlide 19 · tabela de duas colunas · as duas primeiras linhas em destaque\n\nOs dados públicos não separam banco, canal, cliente nem ligam o CPF do dono ao CNPJ. Os dados da CAIXA fazem isso, e medem o que os clientes fazem, não o que dizem que fariam numa pesquisa.\n\n\n\n\n\n\n\nPergunta\nO que decide\n\n\n\n\nDonos de MEI usam o Parcelar Pix PF para pagar empresas? Quantos, de que valor, para que setores?\nSe a demanda PJ já existe e passa pelo CPF. É a hipótese 1.3 do plano de pesquisa\n\n\nQuantos Pix de contas PJ deixam a conta no cheque especial?\nSe a empresa já parcela o Pix, só que pela taxa do cheque especial\n\n\nQuantos clientes PF da CAIXA são donos de empresa, e quantos deles não têm conta PJ na CAIXA?\nO tamanho do público cuja empresa funciona no CPF\n\n\nQuantos Pix de contas PJ são recusados ou abandonados por falta de saldo, por porte e dia do mês?\nSe existe necessidade de crédito na hora de pagar, e em que dia ela aparece\n\n\n\n\nSem fonte pública: são perguntas para os dados da CAIXA. Todas cabem em dados agregados, como o plano de pesquisa já prevê, e nenhuma depende de recrutar ninguém.\n\n\nSe a primeira consulta mostrar muito Parcelar Pix PF pago a empresas, a demanda existe, e a pergunta passa a ser se o CNPJ entrega algo a mais. Se mostrar pouco, o MEI talvez não seja o público.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fecho: o que concluir, quem ouvir e o que perguntar aos dados</span>"
+    ]
+  },
+  {
+    "objectID": "04-fecho.html#s20",
+    "href": "04-fecho.html#s20",
+    "title": "Fecho: o que concluir, quem ouvir e o que perguntar aos dados",
+    "section": "Outras perguntas que só os dados da CAIXA respondem, para desenhar o produto",
+    "text": "Outras perguntas que só os dados da CAIXA respondem, para desenhar o produto\n\nSlide 20 · tabela agrupada em quatro blocos · pode ir para slide oculto se o tempo for curto\n\n\n\n\n\n\n\n\n\nBloco\nPergunta\nPara quê\n\n\n\n\nCaixa da empresa\nEm que dia do mês o saldo PJ chega ao mínimo, por porte e setor?\nO dia do aperto, que o dado mensal do BC esconde\n\n\n\nQuanto tempo passa entre receber das vendas e pagar o fornecedor?\nO prazo que o parcelamento precisaria cobrir\n\n\n\nQuantas empresas resgatam aplicação logo antes de um Pix grande?\nTesta a ideia de oferecer a quem tem dinheiro aplicado\n\n\n\nQuantas antecipam recebíveis de cartão?\nQuem antecipa já paga para não ficar sem caixa\n\n\nCanal e jornada\nPor qual canal sai o Pix PJ de valor alto: app, internet banking ou gerenciador?\nOnde a oferta precisa aparecer\n\n\n\nA mesma empresa paga o mesmo fornecedor por Pix e por boleto?\nSe o produto precisa parcelar também o boleto\n\n\nFornecedor e concorrente\nA empresa paga sempre os mesmos fornecedores, com intervalo regular?\nSe cabe parceria com o fornecedor, além do crédito no Pix\n\n\n\nQuanto os clientes PJ pagam em faturas de cartão e parcelas de crédito em outros bancos?\nO uso dos concorrentes dentro da própria base\n\n\nRisco e preço\nO dono de MEI que usa o Parcelar Pix PF paga em dia como os demais clientes?\nSe dá para dar limite a esse público\n\n\n\nQuanto do limite do crédito PJ os clientes usam, e qual a inadimplência por porte?\nQue taxa a CAIXA conseguiria cobrar\n\n\n\nQual a conversão do Parcelar Pix PF e quanto saldo tinha quem contratou?\nReferência de adesão para dimensionar o produto PJ\n\n\n\nQuantas empresas clientes sofreram golpe no Pix, e de que valor?\nO risco do slide 14, só para empresas\n\n\n\n\nSem fonte pública: são perguntas para os dados da CAIXA, em dados agregados. Algumas dependem do acesso da área a bases de crédito; o que não estiver disponível fica registrado como lacuna.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fecho: o que concluir, quem ouvir e o que perguntar aos dados</span>"
+    ]
+  },
+  {
+    "objectID": "04-fecho.html#s21",
+    "href": "04-fecho.html#s21",
+    "title": "Fecho: o que concluir, quem ouvir e o que perguntar aos dados",
+    "section": "O que só a pesquisa com o empresário responde",
+    "text": "O que só a pesquisa com o empresário responde\n\nSlide 21 · só texto\n\nValor, dia do mês, canal e frequência dos pagamentos estão nos dados da CAIXA (slides 19 e 20). A pesquisa com usuários (questionário e entrevistas) fica com o que só a pessoa responde: o porquê.\n\nDeixaria um crédito autorizado para usar quando precisasse? O que o faria autorizar?\nEm nome de quem contrata o crédito usado na empresa, e por quê?\nQuando precisa de prazo para pagar o fornecedor, como resolve: boleto a prazo, cartão PJ, cartão pessoal, Pix com crédito no CPF ou cheque especial?\nO que um crédito no CNPJ precisaria ter para valer mais que o do CPF: separar as contas, limite próprio da empresa, formalidade diante do fornecedor?\nO fornecedor dá desconto à vista? Isso o faria parcelar no banco?\nTem dinheiro aplicado e prefere não mexer nele para pagar a empresa?\n\n\nQuanto crédito já é contratado no Pix no mercado não tem estatística pública: o BC passará a identificar essas operações depois de julho de 2027 (Resolução BCB 603, art. 15-I). O preço real do crédito no Pix para empresas só aparece simulando nos apps.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fecho: o que concluir, quem ouvir e o que perguntar aos dados</span>"
+    ]
+  },
+  {
+    "objectID": "04-fecho.html#s22",
+    "href": "04-fecho.html#s22",
+    "title": "Fecho: o que concluir, quem ouvir e o que perguntar aos dados",
+    "section": "Para decidir com a área",
+    "text": "Para decidir com a área\n\nSlide 22 · lista numerada, só texto\n\n\nPúblico. Manter o MEI, com o recorte do slide 18, ou incluir a microempresa e a de pequeno porte (slide 17).\nDados internos. Pedir as quatro consultas do slide 19, em dados agregados.\nPesquisa com usuários. Deixar para os dados da CAIXA o que eles medem e concentrar o questionário e as entrevistas no que só a pessoa responde (slide 21).\nJurídico. Confirmar se o simulador obrigatório da Res. 603 alcança o app do MEI.\n\n\nO primeiro item depende do segundo: se o Parcelar Pix PF já é muito usado para pagar empresas, a pesquisa com o MEI precisa provar o que o CNPJ acrescenta; se é pouco usado, vale olhar para a microempresa.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fecho: o que concluir, quem ouvir e o que perguntar aos dados</span>"
+    ]
+  },
+  {
+    "objectID": "05-anexo.html",
+    "href": "05-anexo.html",
+    "title": "Anexo",
+    "section": "",
+    "text": "Afirmações em circulação, conferidas na fonte\nAfirmações que circulam no material interno do projeto. Material interno não é fonte: cada uma foi procurada na origem. As marcadas como não verificáveis não devem ser usadas como dado.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Anexo</span>"
+    ]
+  },
+  {
+    "objectID": "05-anexo.html#a1",
+    "href": "05-anexo.html#a1",
+    "title": "Anexo",
+    "section": "",
+    "text": "Anexo A1 · tabela, coluna “Situação” em destaque\n\n\n\n\n\n\n\n\n\n\n\nAfirmação\nFonte citada\nSituação\nO que as fontes públicas mostram\n\n\n\n\nTaxas de 3,5% a 5,5% ao mês, conforme o rating do CNPJ\nNenhuma\nNão verificável\nNenhum banco publica a taxa do crédito no Pix, e a faixa não foi encontrada\n\n\nFaixas de juros por banco no Pix parcelado PJ (Nubank 3,99%–5,99%, Mercado Pago 1,59%–9,99%, Itaú 3%–6%, BB a partir de 2,98%)\nBenchmark do time\nNão verificável\nNão aparecem no material de origem do benchmark; nenhum banco publica o preço. As únicas taxas visíveis nas telas do material não batem com elas: Itaú, 7,54% ao mês numa simulação de 2023; BB, Custo Efetivo Total de 10,34% numa imagem de demonstração\n\n\nMercado Pago e Inter oferecem Pix parcelado PJ\nBenchmark do time\nNão confirmado\nNo material de origem, a lista vem sem fonte primária, e as telas do Mercado Pago são de conta de pessoa física; no Inter, a opção não apareceu no teste\n\n\nBancos tradicionais preferem linha própria para não travar o limite do cartão\nNenhuma\nNão verificável\nNas páginas, os bancos usam empréstimo pessoal no PF e cartão ou conta garantida no PJ\n\n\nSó 44% conseguem formar reserva regularmente\nSebrae/PR\nNão verificável\nO número não aparece nas publicações do Sebrae encontradas\n\n\nSeguro prestamista pré-selecionado é proibido\nCSMV Advogados\nNão verificável\nA venda casada é vedada em geral; a regra específica não foi encontrada\n\n\nO empresário parcela para não mexer no dinheiro aplicado\nProduto PF da CAIXA\nNão verificável\nExperiência interna da CAIXA com o produto PF, não pública; para empresas, é hipótese\n\n\nDesconto de 1% a 10% para pagamento à vista entre empresas\nAntecipa Fácil, Shakers\nNão verificável\nFontes comerciais, sem pesquisa por trás; a faixa muda conforme o documento\n\n\n“60% entre MEIs” pagam a empresa pela conta pessoal\nSebrae\nFora de contexto\nO 60% é o índice geral de 2023, não o do MEI; em 2025, 61% no geral\n\n\nQueda de 7,4% do boleto\nNuvemCommerce\nFora de contexto\nÉ a queda das vendas por boleto em lojas on-line, não do pagamento entre empresas\n\n\n52% dos vendedores e fornecedores dão desconto para Pix à vista\nNuvemCommerce\nFora de contexto\nSão lojistas on-line dando desconto ao consumidor\n\n\nPrazos de 12x a 18x, até 24x\nPáginas dos bancos\nFora de contexto\nSão números de pessoa física; para empresas, nenhum banco publica o número de parcelas\n\n\nPelas Res. 601 a 603, todas as instituições exibem simulação antes da senha\nNenhuma\nExagerada\nO simulador da 603 é exigido nos aplicativos de pessoas naturais, a partir de julho de 2027\n\n\nSem regulação específica; o BC desistiu de regular em 2025\nAgência Brasil, IstoÉ Dinheiro\nDesatualizada\nA Res. 603, de 23/10/2026, regula a oferta a partir de 1º/07/2027\n\n\n61% dos empreendedores pagam despesas da empresa com a conta pessoal\nSebrae\nConfirmada\nHábitos Financeiros dos Pequenos Negócios 2025, 6.250 entrevistas\n\n\n59% dos MEIs preferem o Pix para pagar fornecedor\nSebrae\nConfirmada\n46% nas microempresas e 38% nas de pequeno porte\n\n\n\n\nFontes da conferência: Sebrae, Hábitos Financeiros dos Pequenos Negócios 2025 e pesquisa sobre meios de pagamento (Agência Sebrae); E-Commerce Brasil (dados da NuvemCommerce); páginas das instituições; Resolução BCB 603; Agência Brasil, 04/12/2025. Links no anexo A3.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Anexo</span>"
+    ]
+  },
+  {
+    "objectID": "05-anexo.html#a2",
+    "href": "05-anexo.html#a2",
+    "title": "Anexo",
+    "section": "Método e fontes",
+    "text": "Método e fontes\n\nAnexo A2 · só texto\n\n\nDados públicos. Banco Central: Pix por município, por CNAE e porte do recebedor, estatísticas de transações e de fraudes (até nov/2026); taxas de juros por modalidade e instituição; SCR.data; estatísticas de meios de pagamento. Receita Federal: CNPJ. IBGE: população. Valores ao longo do tempo corrigidos pelo IPCA.\nMercado e regras. Páginas das instituições, imprensa e Resoluções BCB 601, 602 e 603, consultadas em 10 e 11/12/2026.\nMaterial interno do projeto (Discovery, Matriz CSD, apresentação e briefing). Não é fonte: serviu como lista de hipóteses e de afirmações a conferir. O que se confirmou aparece citado pela fonte original; o que não se confirmou está no anexo A1.\nLimite central. Os dados públicos não separam o MEI como pagador: os números descrevem o conjunto das empresas, e o MEI aparece só do lado de quem recebe.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Anexo</span>"
+    ]
+  },
+  {
+    "objectID": "05-anexo.html#a3",
+    "href": "05-anexo.html#a3",
+    "title": "Anexo",
+    "section": "Referências",
+    "text": "Referências\n\nAnexo A3 · lista de fontes com links · todas públicas; consultas de 10 e 11/12/2026, salvo outra data\n\nRegras\n\nBanco Central. Resolução BCB 601, 602 e 603, de 23/10/2026; Voto 131/2026–BCB.\nReceita Federal. Valor do DAS-MEI 2026; Manual do Parcelamento de Débitos do MEI.\nLei Complementar 123/2006, art. 18-C (MEI com um empregado).\n\nOfertas das instituições\n\nCAIXA. Parcelar Pix.\nNubank. Pix na conta Nu Empresas.\nBTG Pactual. Pagamentos Parcelados.\nItaú. Itaú Empresas, Pix; Pix no cartão de crédito para empresas; Pix com conta garantida.\nInfinitePay. Pix Parcelado.\nSicredi. Pix parcelado: como funciona.\nInter. Pix Crédito (atualizado em 25/07/2025); Pix.\nPagBank. O que é e como funciona o Pix no Crédito.\nMercado Pago. Como faço um Pix no crédito?.\nSantander. Pix para empresas.\nMobile Time, 03/08/2026. BB e Pagaleve: parcelamento do Pix para empresas.\nLet’s Money. Bradesco lança Pix parcelado fora do limite do cartão; Canaltech, mesmo tema.\nTimes Brasil, 21/05/2025. BTG Pactual lança Pix parcelado para empresas.\nAgência Brasil via O Povo, 04/12/2025. Banco Central desiste de regular Pix Parcelado.\n\nBenchmark\n\nBenchmark do time, dezembro de 2026: compilação com textos das páginas dos bancos, telas de apps (parte de contas de pessoa física) e anotações; síntese em três slides. Material interno, não publicado.\n\nPesquisas de mercado\n\nSebrae. Hábitos Financeiros dos Pequenos Negócios 2025; Agência Sebrae, 61% dos empreendedores fazem pagamentos da empresa com a conta pessoal.\nAgência Sebrae. Pix é a forma de pagamento preferida por quase seis em cada 10 donos de pequenos negócios.\nQive. Panorama do Contas a Pagar 2026; boleto perde espaço no B2B, mas Pix não é o substituto.\nE-Commerce Brasil. Pix ou cartão? Dados mostram como o brasileiro paga no comércio eletrônico (dados da NuvemCommerce).\n\nDados públicos\n\nBanco Central. Pix: dados abertos (transações por município, por CNAE e porte do recebedor, estatísticas de transações e de fraudes), até nov/2026.\nBanco Central. Taxas de juros por modalidade e instituição, semana de 19/11/2026 a 26/11/2026 e série desde 2020.\nBanco Central. SCR.data (crédito por porte do tomador).\nBanco Central. Estatísticas de meios de pagamento (boleto, TED, cheque).\nBanco Central. IPCA, série SGS 433 (correção de valores).\nReceita Federal. Dados abertos do CNPJ (empresas ativas, MEI).\nIBGE. População estimada por município (agregado 6579).\nAnálise completa dos dados abertos, com método e limites por pergunta: Pix e pequenas empresas.",
+    "crumbs": [
+      "Uso",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Anexo</span>"
+    ]
+  }
+]
