@@ -111,7 +111,7 @@ cada uma usa as anteriores.
 | `relatorio/` | `relatorio-final.html` | Relatório + material do time + hipóteses e perfis para a pesquisa com usuários |
 | `consolidado/` | `_book/index.html` | O relatório final reorganizado em 4 temas + pesquisa (livro Quarto; `_setup.py` concentra dados e constantes) |
 | `apresentacao/` | `_book/index.html` | Base de conteúdo dos slides (montados no Figma): um slide por seção, com texto, visual, nota e fala do apresentador. Números via `consolidado/_setup.py` (`_slides.py`); figuras do livro via `capitulo(n)["_figuras"]`; toda figura exportada em `figuras/` (PNG e SVG) |
-| `narrativa/` | `_book/index.html` | A apresentação reorganizada em três teses (uso, o CPF como concorrente do MEI, a regra) e um fecho com o público, o perfil de recrutamento, as perguntas para os dados internos da CAIXA e as da pesquisa. Reusa `apresentacao/_slides.py` (`_narrativa.py`, que também calcula o perfil do universo na Receita); figuras em `figuras/` (PNG e SVG) |
+| `narrativa/` | `_book/index.html` | A apresentação reorganizada em três teses (uso, o CPF como concorrente do empresário individual, a regra) e um fecho com o público em dois grupos por natureza jurídica (empresário individual, que inclui todo MEI, e sociedade), os dois perfis de recrutamento, as perguntas para os dados internos da CAIXA e as da pesquisa. Reusa `apresentacao/_slides.py` (`_narrativa.py`, que também calcula o perfil do universo na Receita, por grupo); figuras em `figuras/` (PNG e SVG) |
 
 Renderizar: de dentro da pasta, `QUARTO_PYTHON=../.venv/bin/python quarto render <arquivo>.qmd`; no
 `consolidado/`, no `apresentacao/` e na `narrativa/`, `quarto render` (saída em `_book/`). Os HTML gerados ficam fora do git.
@@ -122,7 +122,7 @@ ficaram publicados de 11/12/2026 até a retirada no mesmo dia (commit `1f42648` 
 são de uso interno: não publicar sem pedido explícito. Exceção em vigor: `apresentacao/_book/` (e `sintese/sintese.css`, que o estilo dele importa)
 está publicado temporariamente desde 11/12/2026, a pedido (commit `6941f49` em `gh-pages`); para tirar do ar,
 remover as duas pastas do `gh-pages`, como no `1f42648`. Também `narrativa/_book/`, publicado
-temporariamente em 16/12/2026, a pedido, para compartilhar (commit `532a8b3` em `gh-pages`; usa o
+temporariamente em 16/12/2026, a pedido, para compartilhar (commit `532a8b3` em `gh-pages`, atualizado em 17/12/2026 no `062a27d`; usa o
 mesmo `sintese/sintese.css`); para tirar do ar, remover a pasta `narrativa/` do `gh-pages`. `docs/` (PDFs do time, briefing, plano)
 nunca vai para o repositório nem para o site.
 

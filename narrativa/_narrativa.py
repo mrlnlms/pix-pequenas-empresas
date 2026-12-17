@@ -3,7 +3,8 @@
 Cada página faz `from _narrativa import *`. Reaproveita a base da apresentação
 (apresentacao/_slides.py, que por sua vez traz os números do consolidado e o benchmark do time) e
 só troca a pasta de exportação das figuras: aqui elas vão para narrativa/figuras/. O que é novo
-nesta pasta é o perfil do universo de empresas para recrutamento (Receita Federal, CNPJ), em R.
+nesta pasta é o perfil do universo de empresas para recrutamento (Receita Federal, CNPJ), em R,
+separado em empresário individual e sociedade (EI e SOC).
 """
 import os
 import sys
@@ -76,34 +77,48 @@ def _universo():
     e["regiao"] = e["uf"].map({u: r for r, v in REGIOES.items() for u in v.split()})
 
     portes = ["MEI", "Micro (exceto MEI)", "Pequeno porte"]
-    por_porte = e[e["porte_classe"].isin(portes)].groupby("porte_classe")
+    e = e[e["porte_classe"].isin(portes)]
+    por_porte = e.groupby("porte_classe")
     porte = pd.DataFrame({
         "empresas": por_porte.size(),
         "ei": por_porte["natureza_juridica"].apply(lambda s: (s == EMPRESARIO_INDIVIDUAL).mean()),
         "fornecedor": por_porte["fornecedor"].mean(),
     }).reindex(portes)
 
-    m = e[e["porte_classe"] == "MEI"]
-    alvo = m[m["fornecedor"] & (m["anos"] >= 2)]
-    secao = m["secao"].value_counts(normalize=True)
-    cnaes = {}
-    for grupo, sub in (("fornecedor", m[m["fornecedor"]]), ("servico", m[~m["fornecedor"]])):
-        t = sub["cnae"].value_counts().head(6)
-        cnaes[grupo] = pd.DataFrame({"descricao": cn.reindex(t.index).values,
-                                     "sh": (t / len(m)).values}, index=t.index)
+    # O eixo da narrativa: empresário individual (todo MEI e parte das micro e pequenas, a mesma
+    # pessoa no CPF e no CNPJ, sob as Res. 601 e 602 como pessoa física) contra sociedade (quase
+    # toda limitada, com patrimônio separado do dono e fora dessas regras).
+    e["grupo"] = e["natureza_juridica"].eq(EMPRESARIO_INDIVIDUAL).map(
+        {True: "Empresário individual", False: "Sociedade"})
+    grupo, secao, regiao_alvo, cnaes = {}, {}, {}, {}
+    for nome, g in e.groupby("grupo"):
+        alvo = g[g["fornecedor"] & (g["anos"] >= 2)]
+        grupo[nome] = {
+            "empresas": len(g),
+            "mei": (g["porte_classe"] == "MEI").sum(),
+            "micro": (g["porte_classe"] == "Micro (exceto MEI)").sum(),
+            "pequeno": (g["porte_classe"] == "Pequeno porte").sum(),
+            "fornecedor": g["fornecedor"].mean(),
+            "menos2": (g["anos"] < 2).mean(),
+            "alvo_n": len(alvo),
+            "alvo_sh": len(alvo) / len(g),
+        }
+        secao[nome] = g["secao"].value_counts(normalize=True)
+        regiao_alvo[nome] = alvo["regiao"].value_counts(normalize=True)
+        cnaes[nome] = {}
+        for metade, sub in (("fornecedor", g[g["fornecedor"]]), ("servico", g[~g["fornecedor"]])):
+            t = sub["cnae"].value_counts().head(6)
+            cnaes[nome][metade] = pd.DataFrame({"descricao": cn.reindex(t.index).values,
+                                                "sh": (t / len(g)).values}, index=t.index)
     return {
         "porte": porte,
-        "n_mei": len(m),
-        "mei_forn": m["fornecedor"].mean(),
-        "mei_menos2": (m["anos"] < 2).mean(),
-        "mei_menos1": (m["anos"] < 1).mean(),
-        "alvo_n": len(alvo),
-        "alvo_sh": len(alvo) / len(m),
-        "secao": secao,
+        "grupo": pd.DataFrame(grupo).T,
+        "secao": pd.DataFrame(secao).fillna(0),
+        "regiao_alvo": regiao_alvo,
         "cnaes": cnaes,
-        "regiao_alvo": alvo["regiao"].value_counts(normalize=True),
         "ref": ref,
     }
 
 
 R = _universo()
+EI, SOC = R["grupo"].loc["Empresário individual"], R["grupo"].loc["Sociedade"]

@@ -14,7 +14,8 @@ menu_pix = [b["nome"] for b in BENCH_OFERTA if b["menu_pix"]]
 
 ::: {.abertura}
 Metade das empresas paga via Pix todo mês. O uso que sustenta um crédito é pagar outra empresa, e
-esse pagamento é digitado, não lido num QR Code. Imposto e folha pesam pouco no MEI.
+esse pagamento é digitado, não lido num QR Code. Na micro e na pequena empresa, imposto e folha
+somam usos que o MEI não tem.
 :::
 
 ## Metade das empresas já paga via Pix todo mês {#s03}
@@ -51,7 +52,7 @@ exportar(fig, "03-empresas-pagadoras")
 ```
 
 ::: {.nota}
-Empresas que pagaram ao menos um Pix no mês, de todos os portes; os dados não separam o MEI. A
+Empresas que pagaram ao menos um Pix no mês, de todos os portes; os dados não separam o porte de quem paga. A
 proporção por 100 empresas usa as ativas na Receita e tende a ficar acima da real. Fontes:
 [BC, Transações Pix por Município](https://dadosabertos.bcb.gov.br/dataset/pix); [Receita Federal, dados abertos do CNPJ](https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9). Elaboração: Pix e pequenas empresas, [capítulo 2](https://mrlnlms.github.io/pix-pequenas-empresas/analises/02-empresas-pagando.html).
 :::
@@ -112,8 +113,9 @@ do valor que as empresas pagam via Pix vai para outras empresas
 do valor pago a outras empresas sai com a chave ou os dados digitados, não por QR Code
 :::
 ::: {}
-**`{python} fmt_pct(SEBRAE_PIX_FORN["MEI"], 0)`**
-dos MEIs dizem que o Pix é o meio preferido para pagar fornecedor
+**`{python} fmt_pct(SEBRAE_PIX_FORN["MEI"], 0)`, `{python} fmt_pct(SEBRAE_PIX_FORN["ME"], 0)` e `{python} fmt_pct(SEBRAE_PIX_FORN["EPP"], 0)`**
+dos MEIs, das microempresas e das de pequeno porte dizem que o Pix é o meio preferido para pagar
+fornecedor
 :::
 :::
 
@@ -177,28 +179,31 @@ Parcela do valor do Pix entre empresas que é transferência entre contas do mes
 porte de quem recebe. Fonte: [BC, Pix por CNAE e porte do recebedor](https://dadosabertos.bcb.gov.br/dataset/pix). Elaboração: Pix e pequenas empresas, [capítulo 8](https://mrlnlms.github.io/pix-pequenas-empresas/analises/08-mesma-titularidade.html).
 :::
 
-## Fornecedor sustenta a demanda; imposto e folha pesam pouco no MEI {#s05}
+## Fornecedor sustenta a demanda em todos os portes; imposto e folha, só fora do MEI {#s05}
 
 ::: {.rotulo}
-Slide 5 · tabela · última coluna em cor
+Slide 5 · tabela · as duas últimas colunas em cor
 :::
 
-| Situação | O que as fontes mostram | Para o MEI |
-|---|---|---|
-| Pagar fornecedor | `{python} fmt_pct(d7["Outras empresas"], 0)` do valor vai a outras empresas; os bancos vendem o produto para isso | [Sustentada]{.sustentada} |
-| Pagar impostos | `{python} fmt_pct(d7["Governo"], 0)` do valor vai ao governo; o DAS é fixo, de R\$ `{python} fmt_num(DAS_MEI[0], 0)` a R\$ `{python} fmt_num(DAS_MEI[1], 0)` por mês | [Fraca]{.fraca} |
-| Pagar folha e 13º | O MEI pode ter no máximo um empregado | [Fraca]{.fraca} |
-| Pagar à vista com desconto e parcelar no banco | Nenhuma fonte mostra se o desconto é comum entre empresas | [A medir]{.a-medir} |
+| Situação | O que as fontes mostram | MEI | Micro e pequeno porte |
+|---|---|:-:|:-:|
+| Pagar fornecedor | `{python} fmt_pct(d7["Outras empresas"], 0)` do valor vai a outras empresas; os bancos vendem o produto para isso | [Sustentada]{.sustentada} | [Sustentada]{.sustentada} |
+| Pagar impostos | `{python} fmt_pct(d7["Governo"], 0)` do valor vai ao governo; no MEI o DAS é fixo, de R\$ `{python} fmt_num(DAS_MEI[0], 0)` a R\$ `{python} fmt_num(DAS_MEI[1], 0)` por mês; nas demais, o imposto acompanha o faturamento | [Fraca]{.fraca} | [Plausível]{.a-medir} |
+| Pagar folha e 13º | O MEI pode ter no máximo um empregado; as demais têm folha | [Fraca]{.fraca} | [Plausível]{.a-medir} |
+| Pagar à vista com desconto e parcelar no banco | Nenhuma fonte mostra se o desconto é comum entre empresas | [A medir]{.a-medir} | [A medir]{.a-medir} |
 
 ::: {.nota}
-Imposto e folha ganham peso em microempresas e empresas de pequeno porte, que pagam imposto
-sobre o faturamento e têm folha (slide 17). Fontes: [BC, Pix por CNAE e porte do recebedor](https://dadosabertos.bcb.gov.br/dataset/pix); [Receita Federal, valor do DAS-MEI
+"Plausível": o uso existe na micro e na pequena empresa, mas nenhuma fonte pública mostra se elas
+recorrem a crédito para pagar imposto e folha; fica para os dados da CAIXA e para a pesquisa. Os
+dados de pagamento não separam o porte de quem paga: as porcentagens valem para o conjunto das
+empresas. Fontes: [BC, Pix por CNAE e porte do recebedor](https://dadosabertos.bcb.gov.br/dataset/pix); [Receita Federal, valor do DAS-MEI
 2026](https://www8.receita.fazenda.gov.br/simplesnacional/Noticias/NoticiaCompleta.aspx%3Fid%3Dc3b2044c-ff97-432a-b33c-ecf2a3df6dc3); [Lei Complementar 123/2006](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm), art. 18-C (um empregado); páginas de
 [Itaú Empresas](https://www.itau.com.br/empresas/pix), [BTG Pactual](https://empresas.btgpactual.com/pix-parcelado) e [InfinitePay](https://www.infinitepay.io/pix-parcelado) (crédito para pagar
 fornecedor). Elaboração: Pix e pequenas empresas, [capítulo 7](https://mrlnlms.github.io/pix-pequenas-empresas/analises/07-destino-finalidade.html).
 :::
 
 ::: {.apresentador}
-Fecha a primeira tese: o uso existe e é um só, pagar fornecedor. A próxima tese mostra com o que
-esse uso já é resolvido.
+Fecha a primeira tese: o uso existe em todos os portes, e o principal é pagar fornecedor. Fora do
+MEI, imposto e folha podem somar a ele. A próxima tese mostra com o que esse uso já é resolvido, e
+por que a resposta muda entre o empresário individual e a sociedade.
 :::

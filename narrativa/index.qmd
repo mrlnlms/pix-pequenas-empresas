@@ -33,7 +33,7 @@ O que as regras, as ofertas do mercado e os dados públicos mostram, e o que fal
 
 Rodapé: dezembro de 2026
 
-## Há uso, mas no MEI o concorrente é o próprio CPF, e a regra exige autorizar antes de precisar {#s02}
+## Há uso, mas no empresário individual o concorrente é o próprio CPF, e a regra exige autorizar antes de precisar {#s02}
 
 ::: {.rotulo}
 Slide 2 · só texto: três caixas, uma por tese, e a pergunta embaixo · as cores das caixas se
@@ -53,10 +53,11 @@ outras empresas, digitando o destino.
 :::
 ::: {.column width="32%"}
 ::: {.caixa}
-**2. No MEI, o concorrente é o CPF**
+**2. No empresário individual, o concorrente é o CPF**
 
-O dono já paga a empresa pela conta pessoal, onde a CAIXA oferece o Parcelar Pix, com crédito mais
-barato e as mesmas regras.
+É todo MEI e um terço das microempresas: o dono paga a empresa pela conta pessoal, onde a CAIXA
+oferece o Parcelar Pix, mais barato e com as mesmas regras. Na sociedade, o CNPJ tem mais a
+oferecer.
 :::
 :::
 ::: {.column width="2%"}
@@ -71,8 +72,9 @@ necessidade não tem mês certo.
 :::
 ::::
 
-**A pergunta que decide:** o que um Pix Parcelado no CNPJ entregaria ao MEI que o CPF não entrega,
-e ele autorizaria o crédito antes de precisar?
+**A pergunta que decide:** o que um Pix Parcelado no CNPJ entregaria ao empresário individual que o
+CPF não entrega, quanto a sociedade ganharia com ele, e a empresa autorizaria o crédito antes de
+precisar?
 
 ::: {.nota}
 Fontes: [BC, Transações Pix por Município](https://dadosabertos.bcb.gov.br/dataset/pix) e
@@ -83,11 +85,14 @@ Fontes: [BC, Transações Pix por Município](https://dadosabertos.bcb.gov.br/da
 [Resoluções BCB 601](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601),
 [602](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602) e
 [603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603).
-Os dados públicos não separam o MEI como pagador: os números descrevem o conjunto das empresas.
+Os dados públicos de pagamento não separam o porte nem a natureza jurídica de quem paga: os números
+descrevem o conjunto das empresas.
 Elaboração: [Pix e pequenas empresas](https://mrlnlms.github.io/pix-pequenas-empresas/).
 :::
 
 ::: {.apresentador}
-Este slide é a apresentação inteira em uma tela. O resto do deck sustenta as três caixas, nessa
-ordem, e o fecho volta à pergunta.
+Este slide é a apresentação inteira em uma tela. O público é o pequeno (MEI, microempresa e
+pequeno porte), e o que o divide não é o porte, é a natureza jurídica: no empresário individual a
+empresa e o dono são a mesma pessoa, no CPF e diante do Banco Central; na sociedade, não. O resto do
+deck sustenta as três caixas, nessa ordem, e o fecho volta à pergunta.
 :::

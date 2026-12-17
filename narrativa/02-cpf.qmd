@@ -1,5 +1,5 @@
 ---
-title: "Tese 2: no MEI, o concorrente é o CPF, e o CPF é da CAIXA"
+title: "Tese 2: no empresário individual, o concorrente é o CPF, e o CPF é da CAIXA"
 ---
 
 ```{python}
@@ -16,9 +16,10 @@ BENCH_TAXAS = [("Mercado Pago", 1.59, 9.99), ("Nubank", 3.99, 5.99), ("Itaú", 3
 
 ::: {.abertura}
 Entre os grandes bancos, quase ninguém oferece crédito à empresa no Pix, o que soa como espaço. Mas
-o MEI já resolve no CPF: os valores cabem no Parcelar Pix da CAIXA, o dono já paga a empresa pela
-conta pessoal, o crédito pessoal custa um quarto do cheque especial da empresa, e o Banco Central
-trata o MEI como pessoa física.
+o pequeno já resolve no CPF: os valores cabem no Parcelar Pix da CAIXA, o dono já paga a empresa
+pela conta pessoal e o crédito pessoal custa um quarto do cheque especial da empresa. Para o
+empresário individual (todo MEI e um terço das microempresas), o CPF é a mesma pessoa e o Banco
+Central aplica as mesmas regras. Na sociedade, o CNPJ separa o patrimônio e fica fora delas.
 :::
 
 ## Entre os cinco maiores bancos de varejo, só o Itaú parcela um Pix avulso da empresa {#s06}
@@ -55,7 +56,8 @@ conta MEI. PagBank e Mercado Pago: as telas do benchmark não identificam conta 
 :::
 
 ::: {.apresentador}
-Este slide soa como oportunidade. Os próximos quatro mostram por que, no MEI, não é tão simples.
+Este slide soa como oportunidade. Os próximos quatro mostram por que, no empresário individual, não
+é tão simples, e por que na sociedade o espaço é maior.
 :::
 
 ## Do lado de quem vende, só Nubank e BB têm cobrança própria; os demais dependem do banco de quem paga {#s06a .oculto}
@@ -103,7 +105,7 @@ Um Pix de uma empresa para outra vale, em média, de R\$ `{python} fmt_num(tk.mi
 quem recebe é um MEI) a R\$ `{python} fmt_num(tk.max(), 0)` (quando é uma empresa média ou grande).
 Todos esses valores cabem no Parcelar Pix que a CAIXA já oferece no CPF (R\$
 `{python} fmt_num(PARCELAR_PIX["min"], 0)` a R\$ `{python} fmt_num(PARCELAR_PIX["max"] / 1e3, 0)`
-mil). Para o dono de MEI, o produto já existe.
+mil). Para o dono que paga a empresa pelo CPF, o produto já existe.
 
 ```{python}
 fig = pontos_com_faixa(tk.values, ["MEI", "Microempresa", "Pequeno porte", "Médias e grandes"],
@@ -160,7 +162,7 @@ dos donos de pequenos negócios pagam despesas da empresa pela conta pessoal
 
 A prática é mais comum quanto menor a empresa. Quem já paga a empresa pelo CPF tende a usar o
 crédito do CPF quando falta dinheiro, e no CPF a CAIXA já oferece o Parcelar Pix. Os dados do Banco
-Central não ligam o CPF do dono ao CNPJ do MEI; os dados internos da CAIXA ligam (slide 19).
+Central não ligam o CPF do dono ao CNPJ da empresa; os dados internos da CAIXA ligam (slide 19).
 
 ::: {.nota}
 Fontes: [Sebrae, Hábitos Financeiros dos Pequenos Negócios 2025](https://datasebrae.com.br/wp-content/uploads/2025/12/Habitos%E2%80%93financeiros.v3-compactado.pdf) (6.250
@@ -169,7 +171,9 @@ pessoal](https://agenciasebrae.com.br/cultura-empreendedora/61-dos-empreendedore
 :::
 
 ::: {.apresentador}
-Vale dizer explicitamente que o CPF não era premissa do projeto: apareceu nas fontes.
+Vale dizer explicitamente que o CPF não era premissa do projeto: apareceu nas fontes. O número é de
+pequenos negócios em geral, não só do MEI; no empresário individual o hábito pesa mais, porque
+empresa e dono são a mesma pessoa.
 :::
 
 ## No CPF, o crédito da CAIXA custa um quarto do cheque especial da empresa {#s09}
@@ -180,8 +184,8 @@ modalidades do roteiro
 :::
 
 O crédito pessoal da CAIXA sai a `{python} fmt_num(caixa[PESSOAL], 2)`% ao mês; o cheque especial
-PJ, a `{python} fmt_num(caixa[CHEQUE], 2)`%. Para o dono do MEI, o crédito mais barato e mais à mão
-está no CPF. O capital de giro PJ é mais barato (`{python} fmt_num(caixa[GIRO], 2)`%), mas precisa
+PJ, a `{python} fmt_num(caixa[CHEQUE], 2)`%. Para o dono da pequena empresa, o crédito mais barato e
+mais à mão está no CPF. O capital de giro PJ é mais barato (`{python} fmt_num(caixa[GIRO], 2)`%), mas precisa
 ser contratado antes. O preço do crédito no Pix para empresas não é publicado por nenhum banco.
 
 ```{python}
@@ -273,17 +277,30 @@ batem com elas: Itaú, 7,54% ao mês numa simulação de 2023 (fora da faixa de 
 Efetivo Total de 10,34% numa imagem de demonstração. Fonte: benchmark do time (material interno, dez/2026, sem link público).
 :::
 
-## Para o Banco Central, o MEI é quase pessoa física {#s10}
+## Para o Banco Central, o empresário individual é quase pessoa física; a sociedade, não {#s10}
 
 ::: {.rotulo}
-Slide 10 · tabela com ✓ e ✗ · do consolidado (página Concorrência)
+Slide 10 · dois números em destaque e tabela com ✓ e ✗ · do consolidado (página Concorrência)
 :::
 
 As resoluções que acompanham a 603 valem para "pessoas naturais, inclusive empresários
-individuais", e o MEI é empresário individual. Um crédito no CNPJ do MEI tende a carregar as mesmas
-exigências de um crédito no CPF: mudar de CPF para CNPJ não muda as regras.
+individuais". Todo MEI é empresário individual, e boa parte das microempresas também. Para eles, um
+crédito no CNPJ tende a carregar as mesmas exigências de um crédito no CPF. A sociedade, quase
+sempre limitada, fica fora dessas regras.
 
-| Regra | O que exige | Vale para empresas | Vale para o MEI |
+::: {.destaques}
+::: {}
+**`{python} fmt_num(EI["empresas"] / 1e6, 1)` milhões**
+de empresários individuais: `{python} fmt_num(EI["mei"] / 1e6, 1)` milhões de MEIs e
+`{python} fmt_num((EI["micro"] + EI["pequeno"]) / 1e6, 1)` milhões de micro e pequenas empresas
+:::
+::: {}
+**`{python} fmt_num(SOC["empresas"] / 1e6, 1)` milhões**
+de sociedades na micro e na pequena empresa
+:::
+:::
+
+| Regra | O que exige | Vale para a sociedade | Vale para o empresário individual |
 |---|---|:-:|:-:|
 | Res. BCB 603: crédito durante o Pix | Autorização prévia, que só vale 24 horas depois; valor devolvido abate o crédito; sem Pix Automático nem agendado | ✓ | ✓ |
 | Simulador obrigatório (603, art. 15-N) | Simulação antes de contratar, "nos aplicativos utilizados por pessoas naturais" | ✗ | a confirmar |
@@ -291,14 +308,16 @@ exigências de um crédito no CPF: mudar de CPF para CNPJ não muda as regras.
 | Res. BCB 602: ofertas ativas | O cliente escolhe de quais produtos aceita ofertas; sem escolha, o banco pode ofertar. Autorização prévia só para quem está em situação de atenção qualificada | ✗ | ✓ |
 
 ::: {.nota}
-Fontes: [Resolução BCB 601](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601), [602](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602) e [603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603), de 23/10/2026.
+Empresas ativas (matriz ativa, entidade empresarial) de porte MEI, micro e pequeno no cadastro da
+Receita de `{python} fmt_mes(R["ref"])`; empresário individual é a natureza jurídica 213-5. Fontes:
+[Resolução BCB 601](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=601), [602](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=602) e [603](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=603), de 23/10/2026; [Receita Federal, dados abertos do CNPJ](https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9).
 Vigência: 601 e 603 em 1º/07/2027; 602 em 31/03/2027. Atenção qualificada (602, art. 6º): renda
 insuficiente, fragilidade (idade, escolaridade), rotativo em 3 ou mais faturas em 6 meses ou atraso
 de 90 dias ou mais. Antes de apresentar: confirmar com o jurídico se o simulador obrigatório alcança
-o app do MEI.
+o app usado pelo empresário individual.
 :::
 
-## Fora do CPF, o MEI ainda tem o cartão PJ e o boleto {#s11}
+## Fora do CPF, o pequeno tem o cartão PJ e o boleto {#s11}
 
 ::: {.rotulo}
 Slide 11 · duas colunas com o número em destaque · minigráfico `figuras/11-boleto-ted-cheque` na
@@ -350,6 +369,8 @@ do BC não separa boletos pagos por empresas. Elaboração: Pix e pequenas empre
 :::
 
 ::: {.apresentador}
-Fecha a segunda tese: no MEI, um Pix Parcelado no CNPJ disputa com o CPF, com o cartão e com o
-boleto. O CPF é o mais forte, e é da própria CAIXA.
+Fecha a segunda tese: um Pix Parcelado no CNPJ disputa com o CPF, com o cartão PJ e com o boleto.
+No empresário individual, o CPF é o mais forte, e é da própria CAIXA. Na sociedade, o CPF continua
+à mão, mas o crédito da empresa separa o patrimônio do dono, e o concorrente direto passa a ser o
+cartão PJ.
 :::

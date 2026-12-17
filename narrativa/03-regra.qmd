@@ -201,7 +201,7 @@ levar esse confronto para quando o design for para a prática.
 |---|---|---|
 | Oferecer o parcelamento em todo Pix, não só quando falta saldo | A oferta só aparece para quem autorizou o crédito 24 horas antes | Em que momento pedir essa autorização: abertura de conta, contratação de outro crédito, uso frequente do Pix |
 | Mostrar, na simulação, a vantagem contra o desconto à vista | A simulação com custo total já é exigida; nenhuma fonte mostra se o desconto à vista é comum entre empresas | Se o desconto existe mesmo entre empresas, antes de virar argumento |
-| Oferecer a quem tem dinheiro aplicado, para não resgatar | Vem da experiência da CAIXA com o produto PF. A Res. 602 permite a oferta ativa ao MEI que não a recusou; quem tem dinheiro aplicado dificilmente está em situação de atenção qualificada | Se essa oferta pode ser também o momento de pedir a autorização do crédito no Pix |
+| Oferecer a quem tem dinheiro aplicado, para não resgatar | Vem da experiência da CAIXA com o produto PF. A Res. 602 permite a oferta ativa ao empresário individual que não a recusou; à sociedade, a regra não se aplica; quem tem dinheiro aplicado dificilmente está em situação de atenção qualificada | Se essa oferta pode ser também o momento de pedir a autorização do crédito no Pix |
 | Primeira parcela em 30 dias | Só a InfinitePay publica carência entre os concorrentes PJ; o valor médio varia muito por setor | Se a carência pesa mais para quem compra estoque para revender |
 
 ::: {.nota}
